@@ -43,6 +43,14 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-11-27 — Documentation errata (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `2`.
+
+- The current schema file is on [Overview](/docs/overview), [Introduction](/docs/introduction), and [CWR-JSON Schema](/docs/cwr-json-schema). [CWR-JSON Schema](/docs/cwr-json-schema) is the last page in the Docs menu.
+
+---
+
 ## 2026-11-12 — Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `1`.

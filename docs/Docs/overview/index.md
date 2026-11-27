@@ -18,6 +18,13 @@ privacy:
 slug: overview
 title: CWR-JSON Specification
 ---
+<Callout icon="📥" theme="ok">
+  ### Latest schema
+  Format `1.0.1`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
+
+  This file is the current published schema. The filename stays `v1.0` for every `1.0.x` release. Same download on [CWR-JSON Schema](/docs/cwr-json-schema).
+</Callout>
+
 Please click at the bottom right to follow-through to the Introduction or jump directly to the Work metadata, Interested Parties or Sound recording sections below.
 
 <Cards>
