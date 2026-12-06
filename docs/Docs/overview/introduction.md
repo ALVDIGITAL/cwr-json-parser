@@ -11,7 +11,7 @@ privacy:
 slug: introduction
 title: Introduction
 ---
-<Callout icon="📥" theme="ok">
+<Callout icon="📥" theme="info">
   ### Latest schema
   Format `1.0.1`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
 
