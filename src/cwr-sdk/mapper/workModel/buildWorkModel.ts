@@ -2,15 +2,17 @@ import { upsertCollectionTerritory, upsertOwnTerritory } from '../territoryUtils
 import {
   lineToObj,
   parseShares,
+  affiliationSocieties,
   normalizeSequenceKey,
   normalizePartyKey,
+  blankIfZeros,
   isPublisherOwnEligible,
   mapXrfToIdentifier,
   pushIdentifier,
   pushIswc,
 } from './parseHelpers';
 import { formatIswcForValidation } from '../../../validation/normalizeIswc';
-import { PublisherRegistry } from './publisherRegistry';
+import { PublisherRegistry, resolvePwrPublisher } from './publisherRegistry';
 import type {
   WorkModel,
   PartyNode,
@@ -61,11 +63,10 @@ export function buildWorkModel(lines: string[]): WorkModel {
     sequenceOverride?: string
   ): PartyNode => {
     const partyNumber = (obj.InterestedPartyNumber || '').trim();
-    const ipiNameNumber = (obj.IPInameNumber || '').trim();
-    const ip = partyNumber || ipiNameNumber;
+    const ipi = blankIfZeros(obj.IPInameNumber);
+    const ip = partyNumber || ipi;
     const role = obj.PublisherType || 'E';
     const name = obj.PublisherName || '';
-    const ipi = obj.IPInameNumber || obj.IPIBaseNumber || '';
     const sequence = sequenceOverride ?? normalizeSequenceKey(obj.PublisherSequence);
     const agreementNumber =
       obj.SubmitterAgreementNumber || obj.SocietyAssignedAgreementNumber || undefined;
@@ -78,13 +79,13 @@ export function buildWorkModel(lines: string[]): WorkModel {
       'PROwnershipShare',
       'MROwnershipShare',
       'SROwnershipShare',
-      defaultSociety
+      affiliationSocieties(obj)
     );
 
     const party: PartyNode = {
       role,
       name,
-      ipi,
+      ...(ipi ? { ipi } : {}),
       partyId: ip,
       controlled,
       _isPublisher: true,
@@ -191,22 +192,20 @@ export function buildWorkModel(lines: string[]): WorkModel {
       [obj.WriterFirstName, obj.WriterLastName].filter(Boolean).join(' ').trim() ||
       obj.WriterLastName ||
       '';
-    const ipi = obj.IPINameNumber || obj.IPIBaseNumber || obj.IPInameNumber || '';
-    const defaultSociety =
-      obj.PRAffiliationSociety || obj.MRAffiliationSociety || obj.SRAffiliationSociety;
+    const ipi = blankIfZeros(obj.IPINameNumber);
     const controlled = type === 'SWR' ? 'yes' : 'no';
     const ownShares = parseShares(
       obj,
       'PROwnershipShare',
       'MROwnershipShare',
       'SROwnershipShare',
-      defaultSociety
+      affiliationSocieties(obj)
     );
 
     const writer: PartyNode = {
       role,
       name,
-      ipi,
+      ...(ipi ? { ipi } : {}),
       partyId: ip,
       controlled,
       _isPublisher: false,
@@ -247,9 +246,11 @@ export function buildWorkModel(lines: string[]): WorkModel {
     const link: PwrLink = { writerIp, pubIp, publisherSequence };
 
     if (obj.RelinquishmentIndicator === 'Y' && pubIp) {
-      const registry =
-        currentWriterBlock === 'controlled' ? submitterRegistry : otherRegistry;
-      const pub = registry.resolveForPwr(publisherSequence, pubIp);
+      const [primary, secondary] =
+        currentWriterBlock === 'controlled'
+          ? [submitterRegistry, otherRegistry]
+          : [otherRegistry, submitterRegistry];
+      const pub = resolvePwrPublisher(publisherSequence, pubIp, primary, secondary);
       if (pub) {
         const rightsTypes: string[] = [];
         if (obj.RelinquishmentPR === 'Y') rightsTypes.push('pr');
@@ -342,7 +343,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
         title: releaseTitle || undefined,
         catno: catalogNumber || undefined,
         label: obj.RecordLabel || undefined,
-        releaseDate: obj.ReleaseDate || undefined,
+        releaseDate: blankIfZeros(obj.ReleaseDate) || undefined,
       };
       let track = isrc
         ? model.recordings.find((r) => Array.isArray(r.isrc) && r.isrc.includes(isrc))

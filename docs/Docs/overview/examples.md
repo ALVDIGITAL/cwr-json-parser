@@ -256,12 +256,12 @@ CWR-JSON output:
                         {
                           "rightsType": "mr",
                           "value": 50,
-                          "society": "052"
+                          "society": "044"
                         },
                         {
                           "rightsType": "sr",
                           "value": 50,
-                          "society": "052"
+                          "society": "044"
                         }
                       ]
                     }
@@ -419,6 +419,7 @@ What to notice:
 - Writers are top-level `parties[]`. `PWR` links each writer to its original publisher (`E`) in `representedBy[]`. The sub-publisher (`SE`) is nested under the `E` it administers and has `coll` only.
 - The same sub-publisher under a second `E` chain is kept, with an empty `territories[]` because its `SPT` was already merged.
 - Share values of `0` are omitted, so a writer with only PR ownership shows only `pr`.
+- Each share takes its `society` from the field for its own rights type. `TEST PUBLISHING A` has PR society `052` and MR / SR society `044`.
 - Writer `name` is first name, then last name (`SWR` first name `ALPHA` + last name `WRITER ONE`).
 
 ---
@@ -575,7 +576,7 @@ CWR-JSON output:
                         {
                           "rightsType": "mr",
                           "value": 50,
-                          "society": "021"
+                          "society": "099"
                         }
                       ]
                     }
@@ -647,7 +648,7 @@ CWR-JSON output:
                     {
                       "rightsType": "mr",
                       "value": 50,
-                      "society": "010"
+                      "society": "099"
                     }
                   ]
                 }
@@ -662,11 +663,7 @@ CWR-JSON output:
           "isrc": [
             "USLN61400222"
           ],
-          "releases": [
-            {
-              "releaseDate": "00000000"
-            }
-          ]
+          "releases": []
         }
       ]
     }
@@ -679,7 +676,8 @@ What to notice:
 - The `ACK` row fills the flat ACK fields on `messages` (`type: "ack"`, `transactionStatus`, creation numbers, dates).
 - The `MSG` row becomes `messages.msgs[]`.
 - The nested `NWR` fills titles, identifiers, parties and recordings. The submitter work number `source` is the `HDR` sender of the ACK file (GEMA), not the original submitter.
-- `REC` release date `00000000` (unknown) is kept as `releaseDate: "00000000"`.
+- `REC` release date `00000000` means the date is unknown, so `releaseDate` is omitted. This `REC` row has no other release data, so `releases` is empty.
+- `BJ SHAVER MUSIC` and `PAUL GLEASON` have MR society `099` in the EDI, so their `mr` shares carry `"099"`, not the PR society.
 - `PER` (performer) is not mapped.
 
 > The `OWR` writer `PAUL GLEASON` has no IPI in the EDI, so `ipi` is omitted for that party. An empty optional field must be omitted; `"ipi": ""` fails the schema (`IPI_FORMAT`).

@@ -2906,16 +2906,24 @@ function lineToObj(line) {
   }, {});
 }
 __name(lineToObj, "lineToObj");
-function parseShares(obj, prKey, mrKey, srKey, defaultSociety) {
+function affiliationSocieties(obj) {
+  return {
+    pr: obj.PRAffiliationSociety,
+    mr: obj.MRAffiliationSociety,
+    sr: obj.SRAffiliationSociety
+  };
+}
+__name(affiliationSocieties, "affiliationSocieties");
+function parseShares(obj, prKey, mrKey, srKey, societies = {}) {
   const shares = [];
   const toVal = /* @__PURE__ */ __name((v) => {
     if (!v || !v.trim()) return void 0;
     const num = parseFloat(v) / 100;
     return parseFloat(num.toFixed(2));
   }, "toVal");
-  const society = presentSocietyCode(defaultSociety);
   const pushShare = /* @__PURE__ */ __name((rightsType, val) => {
     if (val !== void 0 && !Number.isNaN(val)) {
+      const society = presentSocietyCode(societies[rightsType]);
       shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
     }
   }, "pushShare");
@@ -2925,6 +2933,11 @@ function parseShares(obj, prKey, mrKey, srKey, defaultSociety) {
   return shares;
 }
 __name(parseShares, "parseShares");
+function blankIfZeros(value) {
+  const trimmed = (value || "").trim();
+  return /^0+$/.test(trimmed) ? "" : trimmed;
+}
+__name(blankIfZeros, "blankIfZeros");
 function normalizePartyKey(value) {
   return (value || "").trim().replace(/^0+/, "");
 }
@@ -3047,13 +3060,17 @@ var _PublisherRegistry = class _PublisherRegistry {
     if (!key) return null;
     return this.byIp[key] || this.byIp[normalizePartyKey(key)] || null;
   }
-  resolveForPwr(seq, pubIp) {
+  /** Match on both Publisher Sequence # and Publisher IP #. */
+  resolveExact(seq, pubIp) {
     const seqKey = normalizeSequenceKey(seq);
     const ip = (pubIp || "").trim();
-    if (seqKey && ip) {
-      const byComposite = this.bySeqAndIp[`${seqKey}|${ip}`] || this.bySeqAndIp[`${seqKey}|${normalizePartyKey(ip)}`];
-      if (byComposite) return byComposite;
-    }
+    if (!seqKey || !ip) return null;
+    return this.bySeqAndIp[`${seqKey}|${ip}`] || this.bySeqAndIp[`${seqKey}|${normalizePartyKey(ip)}`] || null;
+  }
+  resolveForPwr(seq, pubIp) {
+    const seqKey = normalizeSequenceKey(seq);
+    const byComposite = this.resolveExact(seq, pubIp);
+    if (byComposite) return byComposite;
     if (seqKey && this.bySequence[seqKey]) {
       return this.bySequence[seqKey];
     }
@@ -3088,6 +3105,10 @@ var _PublisherRegistry = class _PublisherRegistry {
 };
 __name(_PublisherRegistry, "PublisherRegistry");
 var PublisherRegistry = _PublisherRegistry;
+function resolvePwrPublisher(seq, pubIp, primary, secondary) {
+  return primary.resolveExact(seq, pubIp) || secondary.resolveExact(seq, pubIp) || primary.resolveForPwr(seq, pubIp) || secondary.resolveByKey(pubIp);
+}
+__name(resolvePwrPublisher, "resolvePwrPublisher");
 
 // src/cwr-sdk/mapper/workModel/buildWorkModel.ts
 function buildWorkModel(lines) {
@@ -3117,11 +3138,10 @@ function buildWorkModel(lines) {
   const writerGroupsForBlock = /* @__PURE__ */ __name((block) => block === "controlled" ? model.controlledWriterGroups : model.otherWriterGroups, "writerGroupsForBlock");
   const createPublisherParty = /* @__PURE__ */ __name((obj, recordType, sequenceOverride) => {
     const partyNumber = (obj.InterestedPartyNumber || "").trim();
-    const ipiNameNumber = (obj.IPInameNumber || "").trim();
-    const ip = partyNumber || ipiNameNumber;
+    const ipi = blankIfZeros(obj.IPInameNumber);
+    const ip = partyNumber || ipi;
     const role = obj.PublisherType || "E";
     const name = obj.PublisherName || "";
-    const ipi = obj.IPInameNumber || obj.IPIBaseNumber || "";
     const sequence = sequenceOverride ?? normalizeSequenceKey(obj.PublisherSequence);
     const agreementNumber = obj.SubmitterAgreementNumber || obj.SocietyAssignedAgreementNumber || void 0;
     const defaultSociety = obj.PRAffiliationSociety || obj.MRAffiliationSociety || obj.SRAffiliationSociety;
@@ -3131,12 +3151,12 @@ function buildWorkModel(lines) {
       "PROwnershipShare",
       "MROwnershipShare",
       "SROwnershipShare",
-      defaultSociety
+      affiliationSocieties(obj)
     );
     const party = {
       role,
       name,
-      ipi,
+      ...ipi ? { ipi } : {},
       partyId: ip,
       controlled,
       _isPublisher: true,
@@ -3216,20 +3236,19 @@ function buildWorkModel(lines) {
     const ip = obj.InterestedPartyNumber || "";
     const role = obj.WriterDesignationCode || "C";
     const name = [obj.WriterFirstName, obj.WriterLastName].filter(Boolean).join(" ").trim() || obj.WriterLastName || "";
-    const ipi = obj.IPINameNumber || obj.IPIBaseNumber || obj.IPInameNumber || "";
-    const defaultSociety = obj.PRAffiliationSociety || obj.MRAffiliationSociety || obj.SRAffiliationSociety;
+    const ipi = blankIfZeros(obj.IPINameNumber);
     const controlled = type === "SWR" ? "yes" : "no";
     const ownShares = parseShares(
       obj,
       "PROwnershipShare",
       "MROwnershipShare",
       "SROwnershipShare",
-      defaultSociety
+      affiliationSocieties(obj)
     );
     const writer = {
       role,
       name,
-      ipi,
+      ...ipi ? { ipi } : {},
       partyId: ip,
       controlled,
       _isPublisher: false,
@@ -3261,8 +3280,8 @@ function buildWorkModel(lines) {
     const publisherSequence = normalizeSequenceKey(obj.PublisherSequenceNumber);
     const link = { writerIp, pubIp, publisherSequence };
     if (obj.RelinquishmentIndicator === "Y" && pubIp) {
-      const registry = currentWriterBlock === "controlled" ? submitterRegistry : otherRegistry;
-      const pub = registry.resolveForPwr(publisherSequence, pubIp);
+      const [primary, secondary] = currentWriterBlock === "controlled" ? [submitterRegistry, otherRegistry] : [otherRegistry, submitterRegistry];
+      const pub = resolvePwrPublisher(publisherSequence, pubIp, primary, secondary);
       if (pub) {
         const rightsTypes = [];
         if (obj.RelinquishmentPR === "Y") rightsTypes.push("pr");
@@ -3336,7 +3355,7 @@ function buildWorkModel(lines) {
         title: releaseTitle || void 0,
         catno: catalogNumber || void 0,
         label: obj.RecordLabel || void 0,
-        releaseDate: obj.ReleaseDate || void 0
+        releaseDate: blankIfZeros(obj.ReleaseDate) || void 0
       };
       let track = isrc ? model.recordings.find((r) => Array.isArray(r.isrc) && r.isrc.includes(isrc)) : null;
       if (!track) {
@@ -3532,7 +3551,7 @@ function projectCanonicalFromModel(model) {
   const combinedRegistry = createCombinedPublisherRegistry(model);
   const linkedPublishers = /* @__PURE__ */ new Set();
   const interestedParties = [];
-  const linkWriterGroups = /* @__PURE__ */ __name((groups, registry) => {
+  const linkWriterGroups = /* @__PURE__ */ __name((groups, primary, secondary) => {
     for (const group of groups) {
       const writer = group.writer;
       interestedParties.push(writer);
@@ -3540,7 +3559,7 @@ function projectCanonicalFromModel(model) {
         upsertCollectionTerritory(writer, coll);
       }
       for (const link of group.pwrLinks) {
-        const pub = registry.resolveForPwr(link.publisherSequence, link.pubIp);
+        const pub = resolvePwrPublisher(link.publisherSequence, link.pubIp, primary, secondary);
         if (!pub) continue;
         writer.representedBy = writer.representedBy || [];
         if (!writer.representedBy.includes(pub)) {
@@ -3550,8 +3569,8 @@ function projectCanonicalFromModel(model) {
       }
     }
   }, "linkWriterGroups");
-  linkWriterGroups(model.controlledWriterGroups, submitterRegistry);
-  linkWriterGroups(model.otherWriterGroups, otherRegistry);
+  linkWriterGroups(model.controlledWriterGroups, submitterRegistry, otherRegistry);
+  linkWriterGroups(model.otherWriterGroups, otherRegistry, submitterRegistry);
   applyGemaRoleSplits(model, interestedParties);
   attachLocalNames(model, interestedParties, combinedRegistry);
   const cleanupParticipant = /* @__PURE__ */ __name((p) => {

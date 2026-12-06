@@ -3,7 +3,7 @@ import { upsertCollectionTerritory, upsertOwnTerritory } from '../territoryUtils
 import { isPublisherOwnEligible } from './parseHelpers';
 import { buildWorkModel, createCombinedPublisherRegistry } from './buildWorkModel';
 import type { WorkModel, WriterGroup, PartyNode } from './types';
-import { PublisherRegistry } from './publisherRegistry';
+import { PublisherRegistry, resolvePwrPublisher } from './publisherRegistry';
 
 export function projectCanonicalFromModel(model: WorkModel): ParsedCwrFile {
   const submitterRegistry = new PublisherRegistry();
@@ -21,7 +21,8 @@ export function projectCanonicalFromModel(model: WorkModel): ParsedCwrFile {
 
   const linkWriterGroups = (
     groups: WriterGroup[],
-    registry: PublisherRegistry
+    primary: PublisherRegistry,
+    secondary: PublisherRegistry
   ) => {
     for (const group of groups) {
       const writer = group.writer;
@@ -32,7 +33,7 @@ export function projectCanonicalFromModel(model: WorkModel): ParsedCwrFile {
       }
 
       for (const link of group.pwrLinks) {
-        const pub = registry.resolveForPwr(link.publisherSequence, link.pubIp);
+        const pub = resolvePwrPublisher(link.publisherSequence, link.pubIp, primary, secondary);
         if (!pub) continue;
         writer.representedBy = writer.representedBy || [];
         if (!writer.representedBy.includes(pub)) {
@@ -43,8 +44,8 @@ export function projectCanonicalFromModel(model: WorkModel): ParsedCwrFile {
     }
   };
 
-  linkWriterGroups(model.controlledWriterGroups, submitterRegistry);
-  linkWriterGroups(model.otherWriterGroups, otherRegistry);
+  linkWriterGroups(model.controlledWriterGroups, submitterRegistry, otherRegistry);
+  linkWriterGroups(model.otherWriterGroups, otherRegistry, submitterRegistry);
 
   applyGemaRoleSplits(model, interestedParties);
   attachLocalNames(model, interestedParties, combinedRegistry);

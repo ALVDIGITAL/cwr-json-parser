@@ -58,7 +58,7 @@ TIS codes may be copied as they appear in the EDI field (usually 4 digits, zero-
 | ------------ | ------ | --- | -------------------------------------------------------------------------------------------------------------------- |
 | `rightsType` | string | M   | `"pr"`, `"mr"`, or `"sr"`                                                                                            |
 | `value`      | number | M   | Share as a decimal percentage (0–100). Raw CWR share field divided by 100, e.g. CWR `05000` → `50`. Shares with value `0` are omitted |
-| `society`    | string | O   | Affiliation society code for this share (e.g., `"035"` = GEMA, `"052"` = PRS). Present on `own` shares from `SWR`/`OWR`/`SPU`/`OPU`; `coll` shares carry none because territory records have no society fields. Blank and `000` are omitted |
+| `society`    | string | O   | Affiliation society code for this share (e.g., `"035"` = GEMA, `"052"` = PRS). Present on `own` shares from `SWR`/`OWR`/`SPU`/`OPU`; `coll` shares carry none because territory records have no society fields. Each share takes the field for its own rights type: `pr` from `PR Affiliation Society #`, `mr` from `MR Society`, `sr` from `SR Society`. Never fill it from another rights type's field. Blank and `000` are omitted; other codes, including `099`, are copied as they appear |
 
 ***
 

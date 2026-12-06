@@ -51,15 +51,22 @@ export class PublisherRegistry {
     return this.byIp[key] || this.byIp[normalizePartyKey(key)] || null;
   }
 
-  resolveForPwr(seq?: string, pubIp?: string): PartyNode | null {
+  /** Match on both Publisher Sequence # and Publisher IP #. */
+  resolveExact(seq?: string, pubIp?: string): PartyNode | null {
     const seqKey = normalizeSequenceKey(seq);
     const ip = (pubIp || '').trim();
-    if (seqKey && ip) {
-      const byComposite =
-        this.bySeqAndIp[`${seqKey}|${ip}`] ||
-        this.bySeqAndIp[`${seqKey}|${normalizePartyKey(ip)}`];
-      if (byComposite) return byComposite;
-    }
+    if (!seqKey || !ip) return null;
+    return (
+      this.bySeqAndIp[`${seqKey}|${ip}`] ||
+      this.bySeqAndIp[`${seqKey}|${normalizePartyKey(ip)}`] ||
+      null
+    );
+  }
+
+  resolveForPwr(seq?: string, pubIp?: string): PartyNode | null {
+    const seqKey = normalizeSequenceKey(seq);
+    const byComposite = this.resolveExact(seq, pubIp);
+    if (byComposite) return byComposite;
     if (seqKey && this.bySequence[seqKey]) {
       return this.bySequence[seqKey];
     }
@@ -94,4 +101,23 @@ export class PublisherRegistry {
     }
     return out;
   }
+}
+
+/**
+ * Resolve a PWR to its original publisher. A PWR may point to an SPU or an OPU chain,
+ * so the writer's own block is searched first, then the other block. The sequence-only
+ * fallback stays in the own block because SPU and OPU sequence numbers may overlap.
+ */
+export function resolvePwrPublisher(
+  seq: string | undefined,
+  pubIp: string | undefined,
+  primary: PublisherRegistry,
+  secondary: PublisherRegistry
+): PartyNode | null {
+  return (
+    primary.resolveExact(seq, pubIp) ||
+    secondary.resolveExact(seq, pubIp) ||
+    primary.resolveForPwr(seq, pubIp) ||
+    secondary.resolveByKey(pubIp)
+  );
 }

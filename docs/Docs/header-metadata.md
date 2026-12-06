@@ -134,7 +134,7 @@ All field values follow these type rules:
 | ---- | --------- | ------------------------------------------------------------------------------------------------------------------ |
 | A    | string    | Valid UTF-8. Alphabetic codes in UPPER CASE.                                                                       |
 | B    | boolean   | `true` or `false` (not `"Y"` / `"N"`)                                                                              |
-| D    | string    | Date format `YYYYMMDD`. Use `"00000000"` when no date is available.                                                |
+| D    | string    | Date format `YYYYMMDD`. Omit an optional date when the CWR date is blank or `00000000`. Write a mandatory unknown date as `"00000000"`. |
 | N    | number    | Decimal percentage, e.g., `50.00`. Omit if null and optional.                                                      |
 | T    | string    | Time/duration format `HHMMSS` (24-hour). Omit if null and optional.                                                |
 | L    | string    | Lookup value. Valid values from a code table — see [Role Codes & related tables](/docs/role-codes-rights-title-types). |

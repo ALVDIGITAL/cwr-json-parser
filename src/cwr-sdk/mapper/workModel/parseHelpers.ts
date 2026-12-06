@@ -18,12 +18,23 @@ export function lineToObj(line: string): Record<string, string> {
   }, {});
 }
 
+export type ShareSocieties = { pr?: string; mr?: string; sr?: string };
+
+/** Society fields of SPU/OPU/SWR/OWR records, one per rights type. */
+export function affiliationSocieties(obj: Record<string, string>): ShareSocieties {
+  return {
+    pr: obj.PRAffiliationSociety,
+    mr: obj.MRAffiliationSociety,
+    sr: obj.SRAffiliationSociety,
+  };
+}
+
 export function parseShares(
   obj: Record<string, string>,
   prKey: string,
   mrKey: string,
   srKey: string,
-  defaultSociety?: string
+  societies: ShareSocieties = {}
 ): ShareEntry[] {
   const shares: ShareEntry[] = [];
   const toVal = (v?: string) => {
@@ -31,9 +42,9 @@ export function parseShares(
     const num = parseFloat(v) / 100;
     return parseFloat(num.toFixed(2));
   };
-  const society = presentSocietyCode(defaultSociety);
   const pushShare = (rightsType: 'pr' | 'mr' | 'sr', val?: number) => {
     if (val !== undefined && !Number.isNaN(val)) {
+      const society = presentSocietyCode(societies[rightsType]);
       shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
     }
   };
@@ -41,6 +52,12 @@ export function parseShares(
   pushShare('mr', toVal(obj[mrKey]));
   pushShare('sr', toVal(obj[srKey]));
   return shares;
+}
+
+/** CWR fills unknown numeric fields (IPI, dates) with zeros. */
+export function blankIfZeros(value?: string) {
+  const trimmed = (value || '').trim();
+  return /^0+$/.test(trimmed) ? '' : trimmed;
 }
 
 export function normalizePartyKey(value?: string) {

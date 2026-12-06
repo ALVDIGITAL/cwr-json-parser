@@ -1,5 +1,18 @@
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-06
+
+### Fixed
+
+- A `PWR` pointing to an `OPU` publisher now links that publisher to the writer, including controlled (`SWR`) writers, instead of leaving it as a separate top-level party. Applies to `PWR` relinquishment too.
+- `ipi` is omitted when the IPI Name Number is blank or zero-filled. The IPI Base Number is no longer used as a fallback.
+- `releaseDate` is omitted when the `REC` date is blank or `00000000`.
+- Each `own` share takes `society` from the field for its own rights type. A blank field is no longer filled from another rights type.
+
+### Notes
+
+- **CWR-JSON format 1.0.1.** Schema filename stays `cwr-json-schema-v1.0.schema.json`.
+
 ## [1.5.3] - 2026-10-23
 
 ### Added

@@ -43,6 +43,22 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-12-06 — Documentation errata (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `3`.
+
+- [Interested Parties](/docs/interested-parties):
+  - A `PWR` may link a writer to an `SPU` or an `OPU` chain. A controlled writer can be represented by a non-controlled publisher, and the reverse. The resolution order is defined.
+  - `ipi` is omitted when the CWR IPI Name Number is zero-filled (`00000000000`).
+- [Territories & Shares](/docs/territories-shares): each `own` share takes `society` from the society field of its own rights type (`pr` from PR, `mr` from MR, `sr` from SR). A blank field is not filled from another rights type. `099` is copied as it appears.
+- [Sound Recordings](/docs/sound-recordings): `releaseDate` is omitted when the CWR date is blank or `00000000`.
+- [Header Metadata](/docs/header-metadata): an optional date (type `D`) is omitted when unknown. A mandatory unknown date is written as `"00000000"`.
+- [Examples](/docs/examples):
+  - Example 2 and Example 3 show the society of each share's own rights type.
+  - Example 3 has no `releaseDate` for its `REC` row with date `00000000`.
+
+---
+
 ## 2026-11-27 — Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `2`.

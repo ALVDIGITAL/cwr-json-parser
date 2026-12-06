@@ -44,7 +44,7 @@ Used throughout `parties[]` and inside `representedBy[]`.
 | `role`            | string | M   | Role code — see [Role Codes](/docs/role-codes-rights-title-types#role-codes)                           |
 | `roleName`        | string | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it |
 | `name`            | string | O   | Party name. Writers: `WriterFirstName` + space + `WriterLastName` (e.g. `"BILLY JOE SHAVER"`). Publishers: `PublisherName` |
-| `ipi`             | string | O   | IPI Name Number, exactly 11 digits. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Omit `ipi` when the CWR field is blank; do not write `""` or an IPI Base Number |
+| `ipi`             | string | O   | IPI Name Number, exactly 11 digits. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Omit `ipi` when the CWR field is blank or zero-filled (`00000000000`); do not write `""` or an IPI Base Number |
 | `partyId`         | string | O   | Interested Party Number from the source CWR record                                                 |
 | `controlled`      | string | O   | `"yes"` if submitter-controlled (SPU/SWR/SPT/SWT); `"no"` otherwise                                |
 | `nameDomestic`    | string | O   | Non-Roman alphabet name from `NWN` / `NOW` / `NPN` records                                         |
@@ -74,7 +74,14 @@ Converters must place publishers inside `representedBy[]` chains. The only publi
 - `PublisherType` `SE`, `AM` or `PA` goes into the `representedBy[]` of the current chain's `E`. Add the same sub-publisher (same Interested Party Number) only once per chain.
 - `SPU` and `OPU` chains are separate: an `SE` / `AM` / `PA` in an `OPU` block attaches only to an `E` in that block.
 
-**`PWR` records** link a writer to a publisher chain by `PublisherSequenceNumber` and `PublisherIPNumber`. Put the linked `E` (with its sub-publishers) in that writer's `representedBy[]`. Resolve `SWR` writers against `SPU` chains and `OWR` writers against `OPU` chains.
+**`PWR` records** link a writer to a publisher chain by `PublisherSequenceNumber` and `PublisherIPNumber`. Put the linked `E` (with its sub-publishers) in that writer's `representedBy[]`. A `PWR` may point to an `SPU` or an `OPU` chain, so a controlled writer (`SWR`) can be represented by a non-controlled publisher (`controlled: "no"`), and the reverse. Resolve each `PWR` as follows:
+
+1. The chain in the writer's own block (`SPU` for `SWR`, `OPU` for `OWR`) whose sequence number and IP number both match.
+2. The chain in the other block whose sequence number and IP number both match.
+3. The chain in the writer's own block that matches the sequence number alone, then the IP number alone.
+4. The chain in the other block that matches the IP number alone.
+
+Do not match on the sequence number alone in the other block: `SPU` and `OPU` sequence numbers may overlap.
 
 ***
 
