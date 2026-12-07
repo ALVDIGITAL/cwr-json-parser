@@ -1,4 +1,4 @@
-import { S as SchemaId } from './schemaRegistry-BfDIem5d.cjs';
+import { S as SchemaId } from './schemaRegistry-DLefqc-E.cjs';
 
 /**
  * Unified V1 schema asset (merged canonical + V1 output contract).

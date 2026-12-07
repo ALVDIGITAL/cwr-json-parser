@@ -45,7 +45,7 @@ The schema embeds lookup enums and field patterns derived from the lookup table,
 
 `aiUsageIndicators` contains the CISAC values `M`, `T`, `A` plus `B`, `N`, `U`, `Y`. Senders should use only `M`, `T` or `A`; the extra values are under review.
 
-`header.conventions` is not a lookup set. When the object is present, `writerControl` must be `swrOnly` or `swrOwr`, and `publisherShare` must be `summed` or `perWriterChain`.
+`header.conventions` is not a lookup set. When the object is present, `writerControl` must be `swrOnly` or `swrOwr`, and `publisherShare` must be `summed` or `perWriterChain`. `strictEdi` is optional; when present it must be `yes` or `no`.
 
 Additional CISAC reference sets (instruments, work types, transaction types, etc.) are bundled in the lookup JSON for reference. Format `1.0.1` has no fields that use them, so the schema does not enforce them.
 
@@ -146,7 +146,7 @@ AJV-only validation does not run the semantic rules below (territory overlap, su
 - Lookup enums: role codes, TIS codes, title types, message types, AI indicators, character sets, society codes, language codes, revocation/anomalous reasons
 - `identifiers[]` items: `oneOf` the ISWC entry or the namespaced entry (see [Identifiers](#identifiers))
 - Patterns: dates (`YYYYMMDD`), times (`HHMMSS`), IPI (11 digits), ISWC, ISRC, EAN. `ipi` and `releaseDate` also accept `""` (unknown)
-- Optional `header.conventions`: both `writerControl` and `publisherShare` required when present
+- Optional `header.conventions`: `writerControl` and `publisherShare` required when present; optional `strictEdi` (`yes` or `no`)
 - Optional `tags` on `header`, `works[].messages`, recordings, and releases: `name` plus `value` string array (`minItems` 1). Not mapped from CWR EDI.
 - Share percentages `0`–`100`
 - **Conditional:** `own` territories must have empty TIS `include` / `exclude`

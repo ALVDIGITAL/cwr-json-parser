@@ -146,6 +146,7 @@ interface CanonicalWork {
 interface HeaderConventions {
     writerControl: 'swrOnly' | 'swrOwr';
     publisherShare: 'summed' | 'perWriterChain';
+    strictEdi?: 'yes' | 'no';
 }
 interface HdrRecord {
     senderIdentifier?: string;

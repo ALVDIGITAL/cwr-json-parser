@@ -702,7 +702,8 @@ What to notice:
     "creationTime": "120000",
     "conventions": {
       "writerControl": "swrOnly",
-      "publisherShare": "perWriterChain"
+      "publisherShare": "perWriterChain",
+      "strictEdi": "yes"
     },
     "tags": [
       {
@@ -812,5 +813,6 @@ What to notice:
 }
 ```
 
-- `conventions` is optional. When present, both `writerControl` and `publisherShare` are required. Omit `conventions` when the file mixes representations.
+- `conventions` is optional. When present, `writerControl` and `publisherShare` are required. Omit `conventions` when the file mixes representations.
+- `strictEdi` is optional. It is `"yes"` here because every title and name fits CWR EDI lengths and the CIS character set. A file that keeps longer titles or other characters from the source sets `"no"`.
 - `tags` are allowed on `header`, `works[].messages`, `recordings[]` and `recordings[].releases[]`. Each tag is a `name` plus a `value` array with at least one string.

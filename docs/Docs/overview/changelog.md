@@ -43,6 +43,18 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-12-07 — Optional `header.conventions.strictEdi` (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. Additive optional field. Every file that validated before still validates. A validator that has not picked up this schema rejects files that include `strictEdi`. Document revision `5`.
+
+- [Header Metadata](/docs/header-metadata#strictedi): `header.conventions.strictEdi` is `"yes"` or `"no"`. `"yes"`: the file follows CWR EDI field lengths and the CIS character set. `"no"`: the file keeps the source share picture, including work titles longer than 60 characters and any characters in titles and names. Omitted: no claim.
+- `writerControl` and `publisherShare` stay required when `conventions` is present. `strictEdi` is optional.
+- The schema does not check lengths or character sets for either value.
+- Not mapped from the CWR `HDR` record. The sender sets it on the JSON file.
+- [Examples](/docs/examples): Example 4 sets `"strictEdi": "yes"`.
+
+---
+
 ## 2026-12-07 — Unknown `ipi` and `releaseDate` are `""` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. The schema accepts `""` for `ipi` and `releaseDate`; nothing else in the schema or lookup table changes. Every file that validated before still validates. Document revision `4`. Supersedes the `ipi` and `releaseDate` rules of the 2026-12-06 entry.

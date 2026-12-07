@@ -1,5 +1,5 @@
-import { a as SchemaV1Output, S as SchemaId } from './schemaRegistry-BfDIem5d.cjs';
-export { H as HdrRecord, b as HeaderConventions, P as Participant, R as Recording, c as SchemaV1Messages, d as SchemaV1WorkOutput, W as WorkIdentifier, e as WorkTitle } from './schemaRegistry-BfDIem5d.cjs';
+import { a as SchemaV1Output, S as SchemaId } from './schemaRegistry-DLefqc-E.cjs';
+export { H as HdrRecord, b as HeaderConventions, P as Participant, R as Recording, c as SchemaV1Messages, d as SchemaV1WorkOutput, W as WorkIdentifier, e as WorkTitle } from './schemaRegistry-DLefqc-E.cjs';
 
 type ValidationMode = 'strict' | 'advisory';
 interface ValidationOptions {

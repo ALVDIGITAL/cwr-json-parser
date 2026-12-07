@@ -50,7 +50,7 @@ A CWR-JSON file contains:
 | Section | What it represents |
 |---|---|
 | `header` | File-level metadata from the CWR `HDR` record (sender, dates, CWR version, software) |
-| `header.conventions` | Optional. How the file represents writers and publisher shares. Supplied by the sender, not mapped from CWR EDI |
+| `header.conventions` | Optional. How the file represents writers and publisher shares, and whether it follows CWR EDI limits (`strictEdi`). Supplied by the sender, not mapped from CWR EDI |
 | `header.tags`, `works[].messages.tags`, `recordings[].tags`, `releases[].tags` | Optional `{ name, value[] }` labels. Supplied by the sender, not mapped from CWR EDI |
 | `works[].titles` | All titles — original, alternate, non-Roman |
 | `works[].identifiers` | One `{ iswc: string[] }` entry, plus `{ type, value, source? }` entries for the submitter work number (`NWR`/`REV`) and `XRF` cross-references |
@@ -82,7 +82,7 @@ Territorial **collection** data from `SWT` / `OWT` / `SPT` / `OPT` records is re
 | Technical format version | `1.0.1` |
 | Technical format status | Published (interchange format released in the [Changelog](/docs/changelog)) |
 | SPF formal approval status | Pending SPF confirmation |
-| Document revision | `4` |
+| Document revision | `5` |
 | JSON Schema file | [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) (filename unchanged for format `1.0.1`) |
 | Lookup table file | [`cwr_lookup_data_types_v1.0_r0.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/lookups/cwr_lookup_data_types_v1.0_r0.json) |
 | Prepared by | Society Publisher Forum (SPF) |

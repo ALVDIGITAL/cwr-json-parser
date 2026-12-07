@@ -2461,6 +2461,13 @@
             "perWriterChain"
           ]
         },
+        "strictEdi": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
         "writerControl": {
           "type": "string",
           "enum": [

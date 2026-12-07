@@ -130,6 +130,7 @@ schema.definitions.Conventions = {
   additionalProperties: false,
   properties: {
     publisherShare: { type: 'string', enum: ['summed', 'perWriterChain'] },
+    strictEdi: { type: 'string', enum: ['yes', 'no'] },
     writerControl: { type: 'string', enum: ['swrOnly', 'swrOwr'] },
   },
   required: ['publisherShare', 'writerControl'],

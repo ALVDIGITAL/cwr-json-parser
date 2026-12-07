@@ -200,6 +200,7 @@ export interface CanonicalWork {
 export interface HeaderConventions {
   writerControl: 'swrOnly' | 'swrOwr';
   publisherShare: 'summed' | 'perWriterChain';
+  strictEdi?: 'yes' | 'no';
 }
 
 export interface HdrRecord {

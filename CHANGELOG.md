@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Added
+
+- Optional `header.conventions.strictEdi`: `"yes"` or `"no"`. `"yes"` declares that the file follows CWR EDI lengths and character sets. `"no"` declares that it keeps the source share picture, such as long work titles and any characters in titles and names. The schema does not enforce either. `writerControl` and `publisherShare` stay required. Not mapped from the CWR `HDR` record.
+
+### Notes
+
+- **CWR-JSON format 1.0.1.** Schema filename stays `cwr-json-schema-v1.0.schema.json`.
+
 ## [1.5.5] - 2026-12-07
 
 ### Changed

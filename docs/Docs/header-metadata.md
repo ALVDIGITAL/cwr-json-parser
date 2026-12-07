@@ -59,7 +59,7 @@ The `header` object is derived from the CWR `HDR` record. Converters map these f
 | `creationTime`     | string | O   | `CreationTime`     | Format: `HHMMSS`                                                                                   |
 | `version`          | string | O   | `Version`          | **CWR EDI version** from the source file (e.g. `"2.1"`, `"2.2"`) — not the CWR-JSON format version |
 | `softwarePackage`  | string | O   | `SoftwarePackage`  | Software that generated the source file                                                            |
-| `conventions`      | object | O   | —                  | File-level writer and publisher representation. Not mapped from `HDR`. Set on the JSON file.       |
+| `conventions`      | object | O   | —                  | File-level writer and publisher representation, and whether the file follows CWR EDI limits. Not mapped from `HDR`. Set on the JSON file. |
 | `tags`             | array  | O   | —                  | File-level tags. `{ name, value[] }`. Not mapped from `HDR`. Set on the JSON file.                 |
 
 Write each `HDR` field only when it is present in the source `HDR`. A short (CWR 2.1-length) `HDR` has no `version` or `softwarePackage`, so those keys are absent.
@@ -76,7 +76,7 @@ The schema also allows `transmissionDate`, `characterSet`, `revision` and `softw
 
 ### `header.conventions`
 
-Optional. When present, both fields are required. Not mapped from CWR EDI; the sender sets it on the JSON file.
+Optional. When present, `writerControl` and `publisherShare` are required; `strictEdi` is optional. Not mapped from CWR EDI; the sender sets it on the JSON file.
 
 Omit `conventions` when the file mixes representations, for example when some works list a writer as both `SWR` and `OWR` and others do not. A file without `conventions` makes no claim about how writers and publisher shares are represented; the recipient reads each work as it is.
 
@@ -84,15 +84,25 @@ Omit `conventions` when the file mixes representations, for example when some wo
 | ----------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `writerControl`   | `swrOnly`, `swrOwr`                 | `swrOnly`: writer is SWR only, with publisher relationships on that writer. `swrOwr`: the same writer may also appear as OWR. |
 | `publisherShare`  | `summed`, `perWriterChain`          | `summed`: one publisher share can cover several writers. `perWriterChain`: one publisher share per writer chain. |
+| `strictEdi`       | `yes`, `no`                         | `yes`: the file follows CWR EDI limits. `no`: the file keeps the source share picture beyond those limits. See below. |
 
 ```json
 "header": {
   "conventions": {
     "writerControl": "swrOnly",
-    "publisherShare": "perWriterChain"
+    "publisherShare": "perWriterChain",
+    "strictEdi": "yes"
   }
 }
 ```
+
+#### `strictEdi`
+
+Declares whether the free text in the file stays within CWR EDI limits. The schema accepts the same values either way; it does not check lengths or character sets.
+
+- `"yes"`: the file follows CWR EDI. Free text stays within the EDI field lengths and the CIS character set (ASCII, or the set named in `header.characterSet`). Work titles fit the 60-character title fields. Party names fit writer first name (30), writer last name (45) and publisher name (45), and use the Names section of that character set. Non-Roman titles and names are in `NAT` titles and in `nameDomestic` / `nameScript`, not in the Roman title and `name` fields.
+- `"no"`: the file keeps the source share picture as it is. Work titles may be longer than 60 characters. Work titles and party names may use any characters. The same applies to every other free-text field that CWR EDI limits by length or character set (alternate titles, recording and album titles, display artist, sender name, and the rest). A recipient cannot write such a file back to CWR EDI without truncating or replacing characters.
+- Omitted: no claim. The recipient reads each field as it is.
 
 ### `header.tags`
 

@@ -6424,6 +6424,13 @@ var cwr_json_schema_v1_0_schema_default = {
             "perWriterChain"
           ]
         },
+        strictEdi: {
+          type: "string",
+          enum: [
+            "yes",
+            "no"
+          ]
+        },
         writerControl: {
           type: "string",
           enum: [

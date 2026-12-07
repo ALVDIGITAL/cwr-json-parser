@@ -280,6 +280,52 @@ describe('schema validation (deep)', () => {
     assert.ok(r.errors.some((e) => e.includes('writerControl')));
   });
 
+  for (const strictEdi of ['yes', 'no']) {
+    it(`accepts strictEdi "${strictEdi}" in conventions`, () => {
+      const r = validateCwrJson(
+        {
+          header: {
+            conventions: { writerControl: 'swrOwr', publisherShare: 'summed', strictEdi },
+          },
+          works: [validWork],
+        },
+        'strict',
+        'cwr-json-v1-0',
+        { normalize: false }
+      );
+      assert.equal(r.valid, true, r.errors.join('\n'));
+    });
+  }
+
+  it('rejects an unknown strictEdi value', () => {
+    const r = validateCwrJson(
+      {
+        header: {
+          conventions: { writerControl: 'swrOnly', publisherShare: 'summed', strictEdi: 'true' },
+        },
+        works: [validWork],
+      },
+      'strict',
+      'cwr-json-v1-0',
+      { normalize: false }
+    );
+    assert.equal(r.valid, false);
+    assert.ok(r.errors.some((e) => e.includes('strictEdi')));
+  });
+
+  it('rejects conventions with only strictEdi', () => {
+    const r = validateCwrJson(
+      {
+        header: { conventions: { strictEdi: 'no' } },
+        works: [validWork],
+      },
+      'strict',
+      'cwr-json-v1-0',
+      { normalize: false }
+    );
+    assert.equal(r.valid, false);
+  });
+
   it('rejects conventions that set only one field', () => {
     const r = validateCwrJson(
       {
