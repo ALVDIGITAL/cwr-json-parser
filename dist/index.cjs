@@ -3156,7 +3156,7 @@ function buildWorkModel(lines) {
     const party = {
       role,
       name,
-      ...ipi ? { ipi } : {},
+      ipi,
       partyId: ip,
       controlled,
       _isPublisher: true,
@@ -3248,7 +3248,7 @@ function buildWorkModel(lines) {
     const writer = {
       role,
       name,
-      ...ipi ? { ipi } : {},
+      ipi,
       partyId: ip,
       controlled,
       _isPublisher: false,
@@ -3355,7 +3355,7 @@ function buildWorkModel(lines) {
         title: releaseTitle || void 0,
         catno: catalogNumber || void 0,
         label: obj.RecordLabel || void 0,
-        releaseDate: blankIfZeros(obj.ReleaseDate) || void 0
+        releaseDate: blankIfZeros(obj.ReleaseDate)
       };
       let track = isrc ? model.recordings.find((r) => Array.isArray(r.isrc) && r.isrc.includes(isrc)) : null;
       if (!track) {
@@ -3372,10 +3372,8 @@ function buildWorkModel(lines) {
         if (!track.version && trackVersion) track.version = trackVersion;
       }
       if (ean) release.ean = [ean];
-      if (release.title || ean || catalogNumber || release.label || release.releaseDate) {
-        track.releases = track.releases || [];
-        track.releases.push(release);
-      }
+      track.releases = track.releases || [];
+      track.releases.push(release);
       continue;
     }
     if (type === "NWR" || type === "REV") {
@@ -4286,7 +4284,7 @@ var cwr_json_schema_v1_0_schema_default = {
         },
         ipi: {
           type: "string",
-          pattern: "^\\d{11}$"
+          pattern: "^(\\d{11})?$"
         },
         name: {
           type: "string"
@@ -4484,7 +4482,7 @@ var cwr_json_schema_v1_0_schema_default = {
         },
         releaseDate: {
           type: "string",
-          pattern: "^\\d{8}$"
+          pattern: "^(\\d{8})?$"
         },
         title: {
           type: "string"
@@ -6578,7 +6576,7 @@ var AJV_RULE_HINTS = {
       return {
         path,
         code: "IPI_FORMAT",
-        message: "IPI must be an 11-digit numeric string"
+        message: 'IPI must be an 11-digit numeric string, or "" when unknown'
       };
     }
     if (path.includes("/isrc")) {

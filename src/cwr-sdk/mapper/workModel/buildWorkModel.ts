@@ -85,7 +85,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
     const party: PartyNode = {
       role,
       name,
-      ...(ipi ? { ipi } : {}),
+      ipi,
       partyId: ip,
       controlled,
       _isPublisher: true,
@@ -205,7 +205,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
     const writer: PartyNode = {
       role,
       name,
-      ...(ipi ? { ipi } : {}),
+      ipi,
       partyId: ip,
       controlled,
       _isPublisher: false,
@@ -338,12 +338,12 @@ export function buildWorkModel(lines: string[]): WorkModel {
         ean?: string[];
         catno?: string;
         label?: string;
-        releaseDate?: string;
+        releaseDate: string;
       } = {
         title: releaseTitle || undefined,
         catno: catalogNumber || undefined,
         label: obj.RecordLabel || undefined,
-        releaseDate: blankIfZeros(obj.ReleaseDate) || undefined,
+        releaseDate: blankIfZeros(obj.ReleaseDate),
       };
       let track = isrc
         ? model.recordings.find((r) => Array.isArray(r.isrc) && r.isrc.includes(isrc))
@@ -362,10 +362,8 @@ export function buildWorkModel(lines: string[]): WorkModel {
         if (!track.version && trackVersion) track.version = trackVersion;
       }
       if (ean) release.ean = [ean];
-      if (release.title || ean || catalogNumber || release.label || release.releaseDate) {
-        track.releases = track.releases || [];
-        track.releases.push(release);
-      }
+      track.releases = track.releases || [];
+      track.releases.push(release);
       continue;
     }
 

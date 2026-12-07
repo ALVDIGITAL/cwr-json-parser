@@ -22,7 +22,7 @@ const AJV_RULE_HINTS: Record<string, (err: ErrorObject, path: string) => Validat
       return {
         path,
         code: 'IPI_FORMAT',
-        message: 'IPI must be an 11-digit numeric string',
+        message: 'IPI must be an 11-digit numeric string, or "" when unknown',
       };
     }
     if (path.includes('/isrc')) {

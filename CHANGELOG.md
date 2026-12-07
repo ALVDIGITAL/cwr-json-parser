@@ -1,5 +1,17 @@
 ## [Unreleased]
 
+## [1.5.5] - 2026-12-07
+
+### Changed
+
+- `ipi` is written as `""` when the IPI Name Number is blank or zero-filled, instead of being omitted.
+- Each `REC` row adds one release, and `releaseDate` is written as `""` when the `REC` date is blank or `00000000`, instead of being omitted.
+- The schema accepts `""` for `ipi` and `releaseDate`. Files that validated before still validate.
+
+### Notes
+
+- **CWR-JSON format 1.0.1.** Schema filename stays `cwr-json-schema-v1.0.schema.json`.
+
 ## [1.5.4] - 2026-12-06
 
 ### Fixed

@@ -145,7 +145,7 @@ AJV-only validation does not run the semantic rules below (territory overlap, su
 - Required on every work: `messages`, with `messages.schema` and `messages.schemaDescription`
 - Lookup enums: role codes, TIS codes, title types, message types, AI indicators, character sets, society codes, language codes, revocation/anomalous reasons
 - `identifiers[]` items: `oneOf` the ISWC entry or the namespaced entry (see [Identifiers](#identifiers))
-- Patterns: dates (`YYYYMMDD`), times (`HHMMSS`), IPI (11 digits), ISWC, ISRC, EAN
+- Patterns: dates (`YYYYMMDD`), times (`HHMMSS`), IPI (11 digits), ISWC, ISRC, EAN. `ipi` and `releaseDate` also accept `""` (unknown)
 - Optional `header.conventions`: both `writerControl` and `publisherShare` required when present
 - Optional `tags` on `header`, `works[].messages`, recordings, and releases: `name` plus `value` string array (`minItems` 1). Not mapped from CWR EDI.
 - Share percentages `0`–`100`

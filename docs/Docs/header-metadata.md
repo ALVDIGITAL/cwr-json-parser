@@ -134,14 +134,14 @@ All field values follow these type rules:
 | ---- | --------- | ------------------------------------------------------------------------------------------------------------------ |
 | A    | string    | Valid UTF-8. Alphabetic codes in UPPER CASE.                                                                       |
 | B    | boolean   | `true` or `false` (not `"Y"` / `"N"`)                                                                              |
-| D    | string    | Date format `YYYYMMDD`. Omit an optional date when the CWR date is blank or `00000000`. Write a mandatory unknown date as `"00000000"`. |
+| D    | string    | Date format `YYYYMMDD`. An unknown `releaseDate` (CWR date blank or `00000000`) is `""`. Omit other optional dates when unknown. Write a mandatory unknown date as `"00000000"`. |
 | N    | number    | Decimal percentage, e.g., `50.00`. Omit if null and optional.                                                      |
 | T    | string    | Time/duration format `HHMMSS` (24-hour). Omit if null and optional.                                                |
 | L    | string    | Lookup value. Valid values from a code table — see [Role Codes & related tables](/docs/role-codes-rights-title-types). |
 
 ### Optional fields
 
-Optional fields (Req = **O**) **must be omitted** from the JSON object if they have no value — do not include them as `null`.
+Optional fields (Req = **O**) **must be omitted** from the JSON object if they have no value — do not include them as `null`. Two fields are the exception: a party's `ipi` and a release's `releaseDate` are written as `""` when the CWR value is blank or zero-filled.
 
 ```jsonc
 // ✅ Correct — omit optional fields with no value

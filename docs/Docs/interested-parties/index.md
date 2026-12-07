@@ -44,7 +44,7 @@ Used throughout `parties[]` and inside `representedBy[]`.
 | `role`            | string | M   | Role code — see [Role Codes](/docs/role-codes-rights-title-types#role-codes)                           |
 | `roleName`        | string | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it |
 | `name`            | string | O   | Party name. Writers: `WriterFirstName` + space + `WriterLastName` (e.g. `"BILLY JOE SHAVER"`). Publishers: `PublisherName` |
-| `ipi`             | string | O   | IPI Name Number, exactly 11 digits. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Omit `ipi` when the CWR field is blank or zero-filled (`00000000000`); do not write `""` or an IPI Base Number |
+| `ipi`             | string | O   | IPI Name Number: exactly 11 digits, or `""` when unknown. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Write `""` when the CWR field is blank or zero-filled (`00000000000`); do not write zeros or an IPI Base Number |
 | `partyId`         | string | O   | Interested Party Number from the source CWR record                                                 |
 | `controlled`      | string | O   | `"yes"` if submitter-controlled (SPU/SWR/SPT/SWT); `"no"` otherwise                                |
 | `nameDomestic`    | string | O   | Non-Roman alphabet name from `NWN` / `NOW` / `NPN` records                                         |

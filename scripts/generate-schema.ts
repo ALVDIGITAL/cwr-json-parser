@@ -16,8 +16,9 @@ const territoryOverlayPath = join(
 
 const PATTERNS = {
   date8: '^\\d{8}$',
+  date8OrBlank: '^(\\d{8})?$',
   time6: '^\\d{6}$',
-  ipi11: '^\\d{11}$',
+  ipi11OrBlank: '^(\\d{11})?$',
   iswc: '^(?:T-\\d{3}\\.\\d{3}\\.\\d{3}-\\d|T\\d{10}|T-\\d{9}-\\d)$',
   isrc: '^[A-Z]{2}[A-Z0-9]{3}\\d{7}$',
   ean13: '^\\d{13}$',
@@ -85,7 +86,7 @@ const participant = schema.definitions.Participant as JsonSchema;
 };
 (participant.properties as Record<string, JsonSchema>).ipi = {
   type: 'string',
-  pattern: PATTERNS.ipi11,
+  pattern: PATTERNS.ipi11OrBlank,
 };
 (participant.properties as Record<string, JsonSchema>).roleSplitM = {
   type: 'number',
@@ -263,7 +264,7 @@ releaseProps.tags = {
 };
 (release.properties as Record<string, JsonSchema>).releaseDate = {
   type: 'string',
-  pattern: PATTERNS.date8,
+  pattern: PATTERNS.date8OrBlank,
 };
 
 writeFileSync(schemaPath, `${JSON.stringify(schema, null, 2)}\n`, 'utf8');

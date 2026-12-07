@@ -15,7 +15,7 @@ title: Sound Recordings
 ---
 ## Deduplication by ISRC
 
-A recording is the same recording when any stored ISRC matches the incoming `REC.ISRC`. Those rows merge into one entry with multiple releases. An `XRF` `R` ISRC that matches a stored ISRC is not copied again.
+A recording is the same recording when any stored ISRC matches the incoming `REC.ISRC`. Those rows merge into one entry with multiple releases. Each `REC` row adds one release with `releaseDate`, even when the row has no other release data; a `REC` with an unknown date and nothing else gives `{ "releaseDate": "" }`. An `XRF` `R` ISRC that matches a stored ISRC is not copied again.
 
 An `XRF` `R` ISRC that matches no recording becomes its own recording, `{ "isrc": ["GBEMI7500001"] }`, with no title or releases. Each unmatched code is a separate recording. An `XRF` `P` EAN that matches no release becomes its own recording, `{ "releases": [{ "ean": ["5099996897027"] }] }`, and is not attached to the other recordings. A later `REC` with the same ISRC fills the empty title and version on that shell.
 
@@ -40,7 +40,7 @@ An `XRF` `R` ISRC that matches no recording becomes its own recording, `{ "isrc"
 | ------------- | ------ | --- | ----------------- | ------------------------------- |
 | `title`       | string   | O   | `REC.AlbumTitle`           | Album or release title |
 | `label`       | string   | O   | `REC.RecordLabel`          | Record label name |
-| `releaseDate` | string   | O   | `REC.ReleaseDate`          | Format: `YYYYMMDD`. Omit `releaseDate` when the CWR date is blank or `00000000` (unknown) |
+| `releaseDate` | string   | O   | `REC.ReleaseDate`          | Format: `YYYYMMDD`, or `""` when the CWR date is blank or `00000000` (unknown). Do not write zeros |
 | `ean`         | string[] | O   | `REC.EAN` / `Ean` / `EanCode` / `EanNumber` | EAN barcodes |
 | `catno`       | string   | O   | `REC.ReleaseCatalogNumber` | Catalogue number. Not an identifier triple. |
 | `identifiers` | array    | O   | —                          | Other release ids. EAN is not copied here. |

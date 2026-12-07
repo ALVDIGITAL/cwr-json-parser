@@ -15,7 +15,7 @@ Every page states rules about the JSON: what a valid file contains, and how CWR 
 | "The parser emits / writes X" | "A CWR-JSON file contains X" or "Converters must / should write X" |
 | "Parser source: `FIELD`" | "From CWR: `RECORD.FIELD`" |
 | "Allowed by the schema; the parser does not emit it" | "Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it." |
-| "The current parser outputs `""` here (bug)" | The intended rule, e.g. "Omit `ipi` when the CWR field is blank" |
+| "The current parser outputs zeros here (bug)" | The intended rule, e.g. "Write `ipi` as `""` when the CWR field is blank or zero-filled" |
 | "Parser output (passes the schema)" | "CWR-JSON (passes the schema)" or "Example document" |
 
 - **must**: enforced by the JSON Schema or the semantic rules, or required for correct meaning.
@@ -52,7 +52,7 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
 - "draft-07" in the schema file is the name of the JSON Schema language version. It does not mean CWR-JSON is a draft. Say so whenever you mention it.
 - `flags.aiUsage`: document `M` / `T` / `A` (CISAC). The schema also accepts `B`/`N`/`U`/`Y`, which are under review.
 - `own` territory entries have empty `include` / `exclude` and exactly one share type. Only writers and `E` publishers carry `own`.
-- Empty optional fields are omitted, never written as `null` or `""`.
+- Empty optional fields are omitted, never written as `null` or `""`. Exceptions: a party's `ipi` and a release's `releaseDate` are `""` when unknown (CWR blank or zero-filled), never zeros.
 - `messages.schema` and `messages.schemaDescription` are required on every work. Both are free-text labels.
 
 ## 7. ReadMe conventions
@@ -70,7 +70,7 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
 
 - Every ` ```json ` block must pass the published schema and the strict semantic rules (`TIS_OVERLAP`, `OWN_EMPTY_TIS`, `SUBPUB_NO_OWN`, `PUB_OWN_E_ONLY`, `ID_UNIQUE_SUBMITTER`, `TIS_UNKNOWN`), on its own or wrapped in a minimal document.
 - Base example data on real CWR EDI and show the EDI next to the JSON when practical.
-- If an example differs from the raw conversion, add a note that states the rule ("`ipi` is omitted because the EDI has none"), not the history of the edit.
+- If an example differs from the raw conversion, add a note that states the rule ("`ipi` is `""` because the EDI has none"), not the history of the edit.
 
 ## 9. Checklist before finishing
 

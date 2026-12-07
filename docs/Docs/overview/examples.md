@@ -628,6 +628,7 @@ CWR-JSON output:
         {
           "role": "CA",
           "name": "PAUL GLEASON",
+          "ipi": "",
           "partyId": "721304",
           "controlled": "no",
           "territories": [
@@ -663,7 +664,11 @@ CWR-JSON output:
           "isrc": [
             "USLN61400222"
           ],
-          "releases": []
+          "releases": [
+            {
+              "releaseDate": ""
+            }
+          ]
         }
       ]
     }
@@ -676,11 +681,11 @@ What to notice:
 - The `ACK` row fills the flat ACK fields on `messages` (`type: "ack"`, `transactionStatus`, creation numbers, dates).
 - The `MSG` row becomes `messages.msgs[]`.
 - The nested `NWR` fills titles, identifiers, parties and recordings. The submitter work number `source` is the `HDR` sender of the ACK file (GEMA), not the original submitter.
-- `REC` release date `00000000` means the date is unknown, so `releaseDate` is omitted. This `REC` row has no other release data, so `releases` is empty.
+- `REC` release date `00000000` means the date is unknown, so `releaseDate` is `""`. This `REC` row has no other release data, so its release holds only `releaseDate`.
 - `BJ SHAVER MUSIC` and `PAUL GLEASON` have MR society `099` in the EDI, so their `mr` shares carry `"099"`, not the PR society.
 - `PER` (performer) is not mapped.
 
-> The `OWR` writer `PAUL GLEASON` has no IPI in the EDI, so `ipi` is omitted for that party. An empty optional field must be omitted; `"ipi": ""` fails the schema (`IPI_FORMAT`).
+> The `OWR` writer `PAUL GLEASON` has no IPI in the EDI, so that party has `"ipi": ""`. Zeros are not written for an unknown IPI.
 
 ---
 

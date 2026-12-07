@@ -5,7 +5,7 @@ import type { WorkIdentifierEntry } from '../../types/cwr';
 export type PartyNode = {
   role: string;
   name: string;
-  ipi?: string;
+  ipi: string;
   partyId: string;
   controlled: 'yes' | 'no';
   territories: any[];

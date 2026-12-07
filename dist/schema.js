@@ -283,7 +283,7 @@ var cwr_json_schema_v1_0_schema_default = {
         },
         ipi: {
           type: "string",
-          pattern: "^\\d{11}$"
+          pattern: "^(\\d{11})?$"
         },
         name: {
           type: "string"
@@ -481,7 +481,7 @@ var cwr_json_schema_v1_0_schema_default = {
         },
         releaseDate: {
           type: "string",
-          pattern: "^\\d{8}$"
+          pattern: "^(\\d{8})?$"
         },
         title: {
           type: "string"

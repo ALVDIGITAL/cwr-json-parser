@@ -182,7 +182,7 @@ describe('share societies', () => {
 });
 
 describe('zero-filled and blank values', () => {
-  it('omits ipi when the IPI name number is blank or all zeros', () => {
+  it('writes ipi as "" when the IPI name number is blank or all zeros', () => {
     const { result, work } = parseWork([
       publisherLine('SPU', '1', '01', 'P0001', 'ZERO IPI PUBLISHING', '00000000000'),
       writerLine('SWR', '2', 'W0001', 'ZEROS', '00000000000'),
@@ -195,24 +195,31 @@ describe('zero-filled and blank values', () => {
     const blank = parties.find((p) => p.partyId === 'W0002');
     const known = parties.find((p) => p.partyId === 'W0003');
 
-    assert.equal(zeros && 'ipi' in zeros, false);
-    assert.equal(zeros?.representedBy?.[0] && 'ipi' in zeros.representedBy[0], false);
-    assert.equal(blank && 'ipi' in blank, false);
+    assert.equal(zeros?.ipi, '');
+    assert.equal(zeros?.representedBy?.[0]?.ipi, '');
+    assert.equal(blank?.ipi, '');
     assert.equal(known?.ipi, '00000000505');
 
     const validation = validateParsedCwr(result);
     assert.equal(validation.valid, true, validation.errors.join('\n'));
   });
 
-  it('omits releaseDate when the REC release date is all zeros', () => {
-    const { work } = parseWork([
+  it('writes releaseDate as "" when the REC release date is all zeros or blank', () => {
+    const { result, work } = parseWork([
       recLine('1', '00000000', 'DEE862400146'),
-      recLine('2', '20240228', 'DEE862400147'),
+      recLine('2', '', 'DEE862400147'),
+      recLine('3', '20240228', 'DEE862400148'),
     ]);
     const recordings = work.recordings as { isrc?: string[]; releases?: { releaseDate?: string }[] }[];
 
     assert.deepEqual(recordings[0].isrc, ['DEE862400146']);
-    assert.deepEqual(recordings[0].releases, []);
-    assert.equal(recordings[1].releases?.[0].releaseDate, '20240228');
+    assert.equal(recordings[0].releases?.length, 1);
+    assert.equal(recordings[0].releases?.[0].releaseDate, '');
+    assert.equal(recordings[1].releases?.length, 1);
+    assert.equal(recordings[1].releases?.[0].releaseDate, '');
+    assert.equal(recordings[2].releases?.[0].releaseDate, '20240228');
+
+    const validation = validateParsedCwr(result);
+    assert.equal(validation.valid, true, validation.errors.join('\n'));
   });
 });

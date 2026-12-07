@@ -43,6 +43,18 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-12-07 — Unknown `ipi` and `releaseDate` are `""` (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. The schema accepts `""` for `ipi` and `releaseDate`; nothing else in the schema or lookup table changes. Every file that validated before still validates. Document revision `4`. Supersedes the `ipi` and `releaseDate` rules of the 2026-12-06 entry.
+
+- [Interested Parties](/docs/interested-parties): `ipi` is `""` when the CWR IPI Name Number is blank or zero-filled (`00000000000`). Zeros and the IPI Base Number are never written.
+- [Sound Recordings](/docs/sound-recordings): `releaseDate` is `""` when the CWR date is blank or `00000000`. Each `REC` row adds one release with `releaseDate`.
+- [Header Metadata](/docs/header-metadata): `ipi` and `releaseDate` are the two optional fields written as `""` when unknown. Other optional dates are omitted when unknown.
+- [Schema Validation](/docs/schema-validation): `ipi` matches `^(\d{11})?$` and `releaseDate` matches `^(\d{8})?$`.
+- [Examples](/docs/examples): in Example 3, `PAUL GLEASON` has `"ipi": ""` and the `REC` with date `00000000` gives `{ "releaseDate": "" }`.
+
+---
+
 ## 2026-12-06 — Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `3`.
