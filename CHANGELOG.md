@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.5.6] - 2026-12-08
+
 ### Added
 
 - Optional `header.conventions.strictEdi`: `"yes"` or `"no"`. `"yes"` declares that the file follows CWR EDI lengths and character sets. `"no"` declares that it keeps the source share picture, such as long work titles and any characters in titles and names. The schema does not enforce either. `writerControl` and `publisherShare` stay required. Not mapped from the CWR `HDR` record.
