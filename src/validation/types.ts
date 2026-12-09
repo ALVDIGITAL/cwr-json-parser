@@ -11,7 +11,7 @@ export interface ValidationOptions {
 export interface ValidationResult {
   valid: boolean;
   errors: string[];
-  /** Automatic fixes applied before validation (not failures). */
+  /** Automatic fixes applied before validation, and strictEdi limit findings (not failures). */
   warnings?: string[];
 }
 

@@ -297,6 +297,32 @@ describe('schema validation (deep)', () => {
     });
   }
 
+  it('warns, without failing, on values over their CWR EDI limit when strictEdi is "yes"', () => {
+    const longTitle = 'A'.repeat(61);
+    const work = {
+      ...validWork,
+      titles: [
+        { value: longTitle, type: 'TT' },
+        { value: '東'.repeat(61), type: 'NAT' },
+      ],
+      parties: [{ ...validWork.parties[0], name: 'JOSÉ PÉREZ' }],
+    };
+    const doc = (strictEdi: string) => ({
+      header: { conventions: { writerControl: 'swrOnly', publisherShare: 'summed', strictEdi } },
+      works: [work],
+    });
+
+    const yes = validateCwrJson(doc('yes'), 'strict', 'cwr-json-v1-0', { normalize: false });
+    assert.equal(yes.valid, true, yes.errors.join('\n'));
+    assert.deepEqual(yes.warnings, [
+      '/works/0/titles/0/value [STRICT_EDI_LENGTH]: 61 characters; NWR/REV.WorkTitle allows 60',
+      '/works/0/parties/0/name [STRICT_EDI_CHARSET]: non-ASCII characters; SWR/OWR.WriterFirstName + SWR/OWR.WriterLastName allows ASCII when header.characterSet is omitted',
+    ]);
+
+    const no = validateCwrJson(doc('no'), 'strict', 'cwr-json-v1-0', { normalize: false });
+    assert.equal(no.warnings, undefined);
+  });
+
   it('rejects an unknown strictEdi value', () => {
     const r = validateCwrJson(
       {

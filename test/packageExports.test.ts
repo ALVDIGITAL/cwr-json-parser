@@ -25,6 +25,7 @@ describe('published CJS build', () => {
     assert.ok(records.recordDefinitions?.HDR);
     assert.equal(typeof schema.getSchemaAsset, 'function');
     assert.ok(schema.schemaAssetMap['cwr-json-v1-0']);
+    assert.equal(schema.getEdiFieldLimits().id, 'cwr-edi-field-limits-v1.0');
   });
 });
 

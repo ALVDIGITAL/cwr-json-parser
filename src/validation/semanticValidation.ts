@@ -1,3 +1,4 @@
+import { collectEdiFieldValues, getEdiFieldLimits } from '../cwr-sdk/edi/ediFieldLimits';
 import {
   hasTisCode,
   isPublisherRole,
@@ -13,13 +14,15 @@ export type SemanticRuleId =
   | 'ID_UNIQUE_SUBMITTER'
   | 'TIS_UNKNOWN';
 
+export type StrictEdiRuleId = 'STRICT_EDI_LENGTH' | 'STRICT_EDI_CHARSET';
+
 type PartyContext = {
   workIndex: number;
   path: string;
   role: string;
 };
 
-function formatError(path: string, rule: SemanticRuleId, message: string): string {
+function formatError(path: string, rule: SemanticRuleId | StrictEdiRuleId, message: string): string {
   return `${path} [${rule}]: ${message}`;
 }
 
@@ -165,4 +168,42 @@ export function validateCwrJsonSemantic(payload: unknown): string[] {
   }
 
   return errors;
+}
+
+const MAX_STRICT_EDI_WARNINGS = 50;
+const PRINTABLE_ASCII = /^[\x20-\x7E]*$/;
+
+/**
+ * Values over their CWR EDI length (and non-ASCII text when `header.characterSet` is omitted)
+ * in a file that declares `header.conventions.strictEdi = "yes"`. Warnings, not errors.
+ */
+export function validateStrictEdiLimits(payload: unknown): string[] {
+  const header = (payload as { header?: { conventions?: { strictEdi?: string }; characterSet?: string } } | null)
+    ?.header;
+  if (header?.conventions?.strictEdi !== 'yes') return [];
+
+  const asciiOnly = header.characterSet === undefined;
+  const warnings: string[] = [];
+  for (const limit of getEdiFieldLimits().fields) {
+    const edi = limit.source.map((s) => `${s.records.join('/')}.${s.field}`).join(' + ');
+    for (const { pointer, value } of collectEdiFieldValues(payload, limit)) {
+      const length = [...value].length;
+      if (length > limit.maxLength) {
+        warnings.push(
+          formatError(pointer, 'STRICT_EDI_LENGTH', `${length} characters; ${edi} allows ${limit.maxLength}`)
+        );
+      }
+      if (asciiOnly && limit.charset !== 'any' && !PRINTABLE_ASCII.test(value)) {
+        warnings.push(
+          formatError(pointer, 'STRICT_EDI_CHARSET', `non-ASCII characters; ${edi} allows ASCII when header.characterSet is omitted`)
+        );
+      }
+    }
+  }
+
+  if (warnings.length <= MAX_STRICT_EDI_WARNINGS) return warnings;
+  return [
+    ...warnings.slice(0, MAX_STRICT_EDI_WARNINGS),
+    `…and ${warnings.length - MAX_STRICT_EDI_WARNINGS} more strictEdi warnings`,
+  ];
 }

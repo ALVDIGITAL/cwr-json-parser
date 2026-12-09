@@ -388,36 +388,37 @@ var recordDefinitions = {
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "Title", start: 20, length: 60, type: "A", mandatory: true },
-    { label: "TitleType", start: 80, length: 2, type: "A", mandatory: true },
-    { label: "LanguageCode", start: 82, length: 2, type: "A", mandatory: false }
+    { label: "Title", start: 20, length: 640, type: "A", mandatory: true },
+    { label: "TitleType", start: 660, length: 2, type: "L", mandatory: true },
+    { label: "LanguageCode", start: 662, length: 2, type: "A", mandatory: false }
   ],
   NWN: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "WriterLastName", start: 29, length: 45, type: "A", mandatory: true },
-    { label: "WriterFirstName", start: 74, length: 30, type: "A", mandatory: false },
-    { label: "LanguageCode", start: 104, length: 2, type: "A", mandatory: false }
+    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: false },
+    { label: "WriterLastName", start: 29, length: 160, type: "A", mandatory: true },
+    { label: "WriterFirstName", start: 189, length: 160, type: "A", mandatory: false },
+    { label: "LanguageCode", start: 349, length: 2, type: "A", mandatory: false }
   ],
+  // No Interested Party #: NOW names a writer of the EWT / VER / COM work.
   NOW: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "WriterLastName", start: 29, length: 45, type: "A", mandatory: true },
-    { label: "WriterFirstName", start: 74, length: 30, type: "A", mandatory: false },
-    { label: "LanguageCode", start: 104, length: 2, type: "A", mandatory: false }
+    { label: "WriterLastName", start: 20, length: 160, type: "A", mandatory: true },
+    { label: "WriterFirstName", start: 180, length: 160, type: "A", mandatory: true },
+    { label: "LanguageCode", start: 340, length: 2, type: "A", mandatory: false },
+    { label: "WriterPosition", start: 342, length: 1, type: "L", mandatory: false }
   ],
   NPN: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "PublisherSequence", start: 29, length: 2, type: "N", mandatory: true },
-    { label: "PublisherName", start: 31, length: 45, type: "A", mandatory: true },
-    { label: "LanguageCode", start: 76, length: 2, type: "A", mandatory: false }
+    { label: "PublisherSequence", start: 20, length: 2, type: "N", mandatory: true },
+    { label: "InterestedPartyNumber", start: 22, length: 9, type: "A", mandatory: true },
+    { label: "PublisherName", start: 31, length: 480, type: "A", mandatory: true },
+    { label: "LanguageCode", start: 511, length: 2, type: "A", mandatory: false }
   ],
   ACK: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },

@@ -43,6 +43,16 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-12-09 — Field limits for `strictEdi = "yes"` (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `6`.
+
+- [Header Metadata](/docs/header-metadata#strictedi): a file with `strictEdi = "yes"` keeps each free-text field within the length and character class of the CWR 2.2 Revision 3 EDI field it maps to. The page lists every field, including recording `version` (60), `submitterWorkId` (14), `partyId` (9) and agreement numbers (14).
+- Non-Roman text follows the non-Roman record sizes: `NAT` / `OT` titles 640, writer `nameDomestic` 160 + 160, publisher `nameDomestic` 480.
+- A writer `name` is first name (30) + space + last name (45). A party with role `PA` follows the publisher limit of 45.
+
+---
+
 ## 2026-12-07 — Optional `header.conventions.strictEdi` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. Additive optional field. Every file that validated before still validates. A validator that has not picked up this schema rejects files that include `strictEdi`. Document revision `5`.

@@ -104,6 +104,52 @@ Declares whether the free text in the file stays within CWR EDI limits. The sche
 - `"no"`: the file keeps the source share picture as it is. Work titles may be longer than 60 characters. Work titles and party names may use any characters. The same applies to every other free-text field that CWR EDI limits by length or character set (alternate titles, recording and album titles, display artist, sender name, and the rest). A recipient cannot write such a file back to CWR EDI without truncating or replacing characters.
 - Omitted: no claim. The recipient reads each field as it is.
 
+##### Field limits for `strictEdi = "yes"`
+
+With `"yes"`, every value below must stay within its maximum length and character class. Lengths count characters, not bytes. The CWR EDI field is the one the value maps to; its length is the field size in CWR 2.2 Revision 3.
+
+Character classes:
+
+- **Titles** / **Names**: the Titles or Names section of the CIS character set (SR06-1311) named in `header.characterSet`; ASCII when `characterSet` is omitted.
+- **CIS set**: any character of that character set.
+- **Any**: any UTF-8 text. Used for non-Roman text, which CWR EDI carries in `NAT`, `NWN` and `NPN` records.
+
+| JSON field | Applies to | CWR EDI field | Max | Characters |
+| --- | --- | --- | --- | --- |
+| `header.senderIdentifier` | | `HDR.SenderIdentifier` | 11 | CIS set |
+| `header.senderName` | | `HDR.SenderName` | 45 | CIS set |
+| `header.characterSet` | | `HDR.CharacterSet` | 15 | CIS set |
+| `header.softwarePackage` | | `HDR.SoftwarePackage` | 30 | CIS set |
+| `header.softwarePackageVersion` | | `HDR.SoftwarePackageVersion` | 30 | CIS set |
+| `titles[].value` | `type` `TT` | `NWR` / `REV.WorkTitle` | 60 | Titles |
+| `titles[].value` | `type` `NAT` or `OT` | `NAT.Title` | 640 | Any |
+| `titles[].value` | every other `type` | `ALT.AlternateTitle` | 60 | Titles |
+| `parties[].name` | writer roles | `SWR` / `OWR` First Name (30) + space + Last Name (45) | 76 | Names |
+| `parties[].name` | publisher roles (`E`, `SE`, `AM`, `PA`, `AQ`, `ES`, `OP`) | `SPU` / `OPU` / `PWR.PublisherName` | 45 | Names |
+| `parties[].nameDomestic` | writer roles | `NWN` First Name (160) + space + Last Name (160) | 321 | Any |
+| `parties[].nameDomestic` | publisher roles | `NPN.PublisherName` | 480 | Any |
+| `parties[].partyId` | | Interested Party # | 9 | CIS set |
+| `parties[].agreementNumber.value` | | `SPU` / `OPU.SubmitterAgreementNumber` | 14 | CIS set |
+| `parties[].territories[].agreementNumber.value` | | `SPU` / `OPU.SubmitterAgreementNumber` | 14 | CIS set |
+| `identifiers[].value` | `type` `submitterWorkId` | `NWR` / `REV.SubmitterWorkNumber` | 14 | CIS set |
+| `identifiers[].value` | every other `type` | `XRF.Identifier` | 14 | CIS set |
+| `identifiers[].source.name` | | `HDR.SenderName` | 45 | CIS set |
+| `recordings[].title` | | `REC.RecordingTitle` | 60 | Titles |
+| `recordings[].version` | | `REC.VersionTitle` | 60 | Titles |
+| `recordings[].isrc[]` | | `REC.ISRC` | 12 | CIS set |
+| `recordings[].releases[].title` | | `REC.AlbumTitle` | 60 | Titles |
+| `recordings[].releases[].label` | | `REC.RecordLabel` | 60 | CIS set |
+| `recordings[].releases[].catno` | | `REC.ReleaseCatalogNumber` | 18 | CIS set |
+| `recordings[].releases[].ean[]` | | `REC.EAN` | 13 | CIS set |
+| `messages.creationTitle` | acknowledgements | `ACK.CreationTitle` | 60 | Titles |
+| `messages.submitterCreationNumber` | acknowledgements | `ACK.SubmitterCreationNumber` | 20 | CIS set |
+| `messages.recipientCreationNumber` | acknowledgements | `ACK.RecipientCreationNumber` | 20 | CIS set |
+| `messages.msgs[].message` | acknowledgements | `MSG.MessageText` | 150 | CIS set |
+
+- The party rows apply at every depth of `representedBy`.
+- A writer `name` is the first name and the last name joined by one space. A converter that has the two parts separately must keep the first name within 30 and the last name within 45 characters, not only the total of 76.
+- `PA` is both a writer designation and a publisher type. A party with role `PA` follows the publisher limit of 45.
+
 ### `header.tags`
 
 Optional. Not mapped from the CWR `HDR` record. The sender sets them on the JSON file. Each tag is a `name` plus a `value` string array with at least one string. Parties who agree on a name can carry extra fields without a format change. A file-level example:

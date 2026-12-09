@@ -11,7 +11,7 @@ import {
   type ValidationIssue,
 } from './formatValidationErrors';
 import { normalizeCwrJson } from './normalizeCwrJson';
-import { validateCwrJsonSemantic } from './semanticValidation';
+import { validateCwrJsonSemantic, validateStrictEdiLimits } from './semanticValidation';
 import type { ValidationMode, ValidationOptions, ValidationResult } from './types';
 
 const DEFAULT_SCHEMA_ID: SchemaId = 'cwr-json-v1-0';
@@ -57,7 +57,7 @@ export function validateCwrJson(
     );
     const allIssues = dedupeIssues([...ajvIssues, ...semanticIssues]);
     const errors = issuesToStrings(allIssues);
-    const warnings = prefixNotes(notes);
+    const warnings = [...prefixNotes(notes), ...validateStrictEdiLimits(data)];
     const valid = schemaValid && semanticIssues.length === 0;
 
     if (mode === 'advisory') {

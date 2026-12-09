@@ -1,6 +1,52 @@
 import { S as SchemaId } from './schemaRegistry-DLefqc-E.cjs';
 
 /**
+ * `titles` / `names`: the Titles and Names sections of the CIS character set (SR06-1311) named in
+ * `header.characterSet`, ASCII by default. `ascii`: any other CWR EDI text, same character set.
+ * `any`: non-Roman records (NAT, NWN, NPN), any UTF-8 text.
+ */
+type EdiCharset = 'titles' | 'names' | 'ascii' | 'any';
+
+interface EdiFieldLimit {
+    id: string;
+    path: string;
+    where?: Record<string, string[]>;
+    whereNot?: Record<string, string[]>;
+    nested?: string;
+    maxLength: number;
+    parts?: number[];
+    charset: EdiCharset;
+    context?: 'ack';
+    source: {
+        records: string[];
+        field: string;
+        length: number;
+    }[];
+    note?: string;
+}
+interface EdiFieldLimitsDocument {
+    id: string;
+    schemaId: string;
+    cwrVersion: string;
+    cwrRevision: number;
+    description: string;
+    pathSyntax: string;
+    partsRule: string;
+    charsets: Record<EdiCharset, string>;
+    fields: EdiFieldLimit[];
+}
+/** CWR EDI length and character class of each CWR-JSON free-text field (`strictEdi`). */
+declare function getEdiFieldLimits(): EdiFieldLimitsDocument;
+declare function getEdiFieldLimit(id: string): EdiFieldLimit | undefined;
+interface EdiFieldValue {
+    /** JSON Pointer, e.g. `/works/0/titles/1/value`. */
+    pointer: string;
+    value: string;
+}
+/** Every string value in `document` that `limit` applies to. */
+declare function collectEdiFieldValues(document: unknown, limit: EdiFieldLimit): EdiFieldValue[];
+
+/**
  * Unified V1 schema asset (merged canonical + V1 output contract).
  */
 declare const schemaAssetMap: Record<SchemaId, Record<string, unknown>>;
@@ -2237,4 +2283,4 @@ declare function isSubPublisherRole(role: string): boolean;
 declare function isWriterRole(role: string): boolean;
 declare function hasSocietyCode(code: string): boolean;
 
-export { SchemaId, getLookupDataTypes, getLookupSet, getSchemaAsset, hasSocietyCode, hasTisCode, isPublisherRole, isRoleCode, isSubPublisherRole, isWriterRole, schemaAssetMap };
+export { type EdiCharset, type EdiFieldLimit, type EdiFieldLimitsDocument, type EdiFieldValue, SchemaId, collectEdiFieldValues, getEdiFieldLimit, getEdiFieldLimits, getLookupDataTypes, getLookupSet, getSchemaAsset, hasSocietyCode, hasTisCode, isPublisherRole, isRoleCode, isSubPublisherRole, isWriterRole, schemaAssetMap };

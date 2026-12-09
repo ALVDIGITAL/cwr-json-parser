@@ -1,5 +1,17 @@
 ## [Unreleased]
 
+### Added
+
+- `cwr-edi-field-limits-v1.0.json`: each CWR-JSON free-text path with the CWR EDI field it maps to, its maximum length and character class (`titles`, `names`, `ascii`, `any`). Lengths come from the record layouts; the table of JSON paths is `src/cwr-sdk/edi/ediFieldBindings.ts`. Regenerate with `npm run edi-limits:generate`; `schema:check` fails when the file is out of date.
+- `getEdiFieldLimits()`, `getEdiFieldLimit(id)` and `collectEdiFieldValues(document, limit)` on the `./schema` entry.
+- Validation warnings (`STRICT_EDI_LENGTH`, `STRICT_EDI_CHARSET`) when `header.conventions.strictEdi` is `"yes"` and a value is longer than its CWR EDI field or, without `header.characterSet`, contains non-ASCII characters. Warnings do not make a file invalid.
+
+### Fixed
+
+- `NAT`, `NWN`, `NOW` and `NPN` follow the CWR 2.2 Rev3 layouts: `NAT` title 640 with title type at 660 and language at 662; `NWN` last / first name 160 / 160 at 29 / 189, language at 349; `NOW` has no Interested Party #, name 160 at 20, first name 160 at 180, language at 340, writer position at 342; `NPN` publisher sequence at 20, Interested Party # at 22, name 480, language at 511. Non-Roman titles and names are no longer cut at Roman lengths, and `NPN` names reach `nameDomestic`.
+- `NOW` names (writers of the entire, original or component work) are no longer attached to parties of the work.
+- `ALT` records are written to `titles[]` as `{ value, type: "ALT" }`. They were dropped before.
+
 ## [1.5.6] - 2026-12-08
 
 ### Added

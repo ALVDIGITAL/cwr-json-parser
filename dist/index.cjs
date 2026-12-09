@@ -2771,36 +2771,37 @@ var recordDefinitions = {
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "Title", start: 20, length: 60, type: "A", mandatory: true },
-    { label: "TitleType", start: 80, length: 2, type: "A", mandatory: true },
-    { label: "LanguageCode", start: 82, length: 2, type: "A", mandatory: false }
+    { label: "Title", start: 20, length: 640, type: "A", mandatory: true },
+    { label: "TitleType", start: 660, length: 2, type: "L", mandatory: true },
+    { label: "LanguageCode", start: 662, length: 2, type: "A", mandatory: false }
   ],
   NWN: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "WriterLastName", start: 29, length: 45, type: "A", mandatory: true },
-    { label: "WriterFirstName", start: 74, length: 30, type: "A", mandatory: false },
-    { label: "LanguageCode", start: 104, length: 2, type: "A", mandatory: false }
+    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: false },
+    { label: "WriterLastName", start: 29, length: 160, type: "A", mandatory: true },
+    { label: "WriterFirstName", start: 189, length: 160, type: "A", mandatory: false },
+    { label: "LanguageCode", start: 349, length: 2, type: "A", mandatory: false }
   ],
+  // No Interested Party #: NOW names a writer of the EWT / VER / COM work.
   NOW: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "WriterLastName", start: 29, length: 45, type: "A", mandatory: true },
-    { label: "WriterFirstName", start: 74, length: 30, type: "A", mandatory: false },
-    { label: "LanguageCode", start: 104, length: 2, type: "A", mandatory: false }
+    { label: "WriterLastName", start: 20, length: 160, type: "A", mandatory: true },
+    { label: "WriterFirstName", start: 180, length: 160, type: "A", mandatory: true },
+    { label: "LanguageCode", start: 340, length: 2, type: "A", mandatory: false },
+    { label: "WriterPosition", start: 342, length: 1, type: "L", mandatory: false }
   ],
   NPN: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
     { label: "TransactionSeq", start: 4, length: 8, type: "N", mandatory: true },
     { label: "RecordSeq", start: 12, length: 8, type: "N", mandatory: true },
-    { label: "InterestedPartyNumber", start: 20, length: 9, type: "A", mandatory: true },
-    { label: "PublisherSequence", start: 29, length: 2, type: "N", mandatory: true },
-    { label: "PublisherName", start: 31, length: 45, type: "A", mandatory: true },
-    { label: "LanguageCode", start: 76, length: 2, type: "A", mandatory: false }
+    { label: "PublisherSequence", start: 20, length: 2, type: "N", mandatory: true },
+    { label: "InterestedPartyNumber", start: 22, length: 9, type: "A", mandatory: true },
+    { label: "PublisherName", start: 31, length: 480, type: "A", mandatory: true },
+    { label: "LanguageCode", start: 511, length: 2, type: "A", mandatory: false }
   ],
   ACK: [
     { label: "RecordType", start: 1, length: 3, type: "A", mandatory: true },
@@ -3380,7 +3381,7 @@ function buildWorkModel(lines) {
       if (model.messages.type !== "ack") {
         model.messages.type = type.toLowerCase();
       }
-      const mainTitle = (obj.Title || obj.WorkTitle || "").trim();
+      const mainTitle = (obj.WorkTitle || "").trim();
       if (mainTitle.length) model.titles.push({ value: mainTitle, type: "TT" });
       if (obj.ISWC) {
         pushIswc(model.identifiers, formatIswcForValidation(obj.ISWC) || obj.ISWC.trim());
@@ -3415,13 +3416,13 @@ function buildWorkModel(lines) {
       continue;
     }
     if (type === "ALT") {
-      if (obj.AltTitle?.trim()) {
-        model.titles.push({ value: obj.AltTitle.trim(), type: "ALT" });
+      if (obj.AlternateTitle?.trim()) {
+        model.titles.push({ value: obj.AlternateTitle.trim(), type: "ALT" });
       }
       continue;
     }
     if (type === "NAT") {
-      const natTitle = (obj.Title || obj.AltTitle || obj.WorkTitle || "").trim();
+      const natTitle = (obj.Title || "").trim();
       const natLang = (obj.LanguageCode || "").trim();
       if (natTitle.length) {
         model.titles.push({
@@ -3432,7 +3433,7 @@ function buildWorkModel(lines) {
       }
       continue;
     }
-    if (type === "NWN" || type === "NOW") {
+    if (type === "NWN") {
       const ip = (obj.InterestedPartyNumber || "").trim();
       const lastName = (obj.WriterLastName || "").trim();
       const firstName = (obj.WriterFirstName || "").trim();
@@ -6554,6 +6555,633 @@ var cwr_json_schema_v1_0_schema_default = {
   }
 };
 
+// src/cwr-sdk/json-schemas/cwr-edi-field-limits-v1.0.json
+var cwr_edi_field_limits_v1_0_default = {
+  id: "cwr-edi-field-limits-v1.0",
+  schemaId: "cwr-json-v1.0",
+  cwrVersion: "2.2",
+  cwrRevision: 3,
+  description: 'CWR EDI length and character class of each CWR-JSON free-text field. A file with header.conventions.strictEdi = "yes" keeps every value within these limits.',
+  pathSyntax: 'Dot path from the file root. "name[]" steps into every item of an array. "where" / "whereNot" match properties of the item of the last array step before the value. "nested" adds the items found under that key, at any depth, to every array step. Lengths count characters, not bytes.',
+  partsRule: 'When "parts" is present the JSON value is the EDI parts joined with one space (first name, then last name). maxLength is the sum of the parts plus the spaces.',
+  charsets: {
+    titles: "Titles section of the CIS character set (SR06-1311) named in header.characterSet; ASCII when omitted.",
+    names: "Names section of the CIS character set named in header.characterSet; ASCII when omitted.",
+    ascii: "The CIS character set named in header.characterSet; ASCII when omitted.",
+    any: "Any UTF-8 text (non-Roman records)."
+  },
+  fields: [
+    {
+      id: "senderIdentifier",
+      path: "header.senderIdentifier",
+      maxLength: 11,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "SenderIdentifier",
+          length: 11
+        }
+      ]
+    },
+    {
+      id: "senderName",
+      path: "header.senderName",
+      maxLength: 45,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "SenderName",
+          length: 45
+        }
+      ]
+    },
+    {
+      id: "characterSet",
+      path: "header.characterSet",
+      maxLength: 15,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "CharacterSet",
+          length: 15
+        }
+      ]
+    },
+    {
+      id: "softwarePackage",
+      path: "header.softwarePackage",
+      maxLength: 30,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "SoftwarePackage",
+          length: 30
+        }
+      ]
+    },
+    {
+      id: "softwarePackageVersion",
+      path: "header.softwarePackageVersion",
+      maxLength: 30,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "SoftwarePackageVersion",
+          length: 30
+        }
+      ]
+    },
+    {
+      id: "workTitle",
+      path: "works[].titles[].value",
+      where: {
+        type: [
+          "TT"
+        ]
+      },
+      maxLength: 60,
+      charset: "titles",
+      source: [
+        {
+          records: [
+            "NWR",
+            "REV"
+          ],
+          field: "WorkTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "alternateTitle",
+      path: "works[].titles[].value",
+      whereNot: {
+        type: [
+          "TT",
+          "NAT",
+          "OT"
+        ]
+      },
+      maxLength: 60,
+      charset: "titles",
+      source: [
+        {
+          records: [
+            "ALT"
+          ],
+          field: "AlternateTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "nonRomanTitle",
+      path: "works[].titles[].value",
+      where: {
+        type: [
+          "NAT",
+          "OT"
+        ]
+      },
+      maxLength: 640,
+      charset: "any",
+      source: [
+        {
+          records: [
+            "NAT"
+          ],
+          field: "Title",
+          length: 640
+        }
+      ],
+      note: "OT is written to CWR EDI as a NAT record with title type OT."
+    },
+    {
+      id: "writerName",
+      path: "works[].parties[].name",
+      where: {
+        role: [
+          "A",
+          "AD",
+          "AR",
+          "C",
+          "CA",
+          "PRF",
+          "SA",
+          "SR",
+          "TR",
+          "WR"
+        ]
+      },
+      nested: "representedBy",
+      maxLength: 76,
+      parts: [
+        30,
+        45
+      ],
+      charset: "names",
+      source: [
+        {
+          records: [
+            "SWR",
+            "OWR"
+          ],
+          field: "WriterFirstName",
+          length: 30
+        },
+        {
+          records: [
+            "SWR",
+            "OWR"
+          ],
+          field: "WriterLastName",
+          length: 45
+        }
+      ],
+      note: "First name and last name are separate EDI fields. A converter that still has both checks each part."
+    },
+    {
+      id: "publisherName",
+      path: "works[].parties[].name",
+      where: {
+        role: [
+          "AM",
+          "AQ",
+          "E",
+          "ES",
+          "OP",
+          "PA",
+          "SE"
+        ]
+      },
+      nested: "representedBy",
+      maxLength: 45,
+      charset: "names",
+      source: [
+        {
+          records: [
+            "SPU",
+            "OPU",
+            "PWR"
+          ],
+          field: "PublisherName",
+          length: 45
+        }
+      ],
+      note: "PA is both a writer designation and a publisher type; it is checked as a publisher."
+    },
+    {
+      id: "writerNameDomestic",
+      path: "works[].parties[].nameDomestic",
+      where: {
+        role: [
+          "A",
+          "AD",
+          "AR",
+          "C",
+          "CA",
+          "PRF",
+          "SA",
+          "SR",
+          "TR",
+          "WR"
+        ]
+      },
+      nested: "representedBy",
+      maxLength: 321,
+      parts: [
+        160,
+        160
+      ],
+      charset: "any",
+      source: [
+        {
+          records: [
+            "NWN"
+          ],
+          field: "WriterFirstName",
+          length: 160
+        },
+        {
+          records: [
+            "NWN"
+          ],
+          field: "WriterLastName",
+          length: 160
+        }
+      ]
+    },
+    {
+      id: "publisherNameDomestic",
+      path: "works[].parties[].nameDomestic",
+      where: {
+        role: [
+          "AM",
+          "AQ",
+          "E",
+          "ES",
+          "OP",
+          "PA",
+          "SE"
+        ]
+      },
+      nested: "representedBy",
+      maxLength: 480,
+      charset: "any",
+      source: [
+        {
+          records: [
+            "NPN"
+          ],
+          field: "PublisherName",
+          length: 480
+        }
+      ]
+    },
+    {
+      id: "partyId",
+      path: "works[].parties[].partyId",
+      nested: "representedBy",
+      maxLength: 9,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "SPU",
+            "OPU",
+            "SWR",
+            "OWR"
+          ],
+          field: "InterestedPartyNumber",
+          length: 9
+        }
+      ]
+    },
+    {
+      id: "partyAgreementNumber",
+      path: "works[].parties[].agreementNumber.value",
+      nested: "representedBy",
+      maxLength: 14,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "SPU",
+            "OPU"
+          ],
+          field: "SubmitterAgreementNumber",
+          length: 14
+        }
+      ],
+      note: "The society-assigned agreement number has the same length."
+    },
+    {
+      id: "territoryAgreementNumber",
+      path: "works[].parties[].territories[].agreementNumber.value",
+      nested: "representedBy",
+      maxLength: 14,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "SPU",
+            "OPU"
+          ],
+          field: "SubmitterAgreementNumber",
+          length: 14
+        }
+      ],
+      note: "The society-assigned agreement number has the same length."
+    },
+    {
+      id: "submitterWorkId",
+      path: "works[].identifiers[].value",
+      where: {
+        type: [
+          "submitterWorkId"
+        ]
+      },
+      maxLength: 14,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "NWR",
+            "REV"
+          ],
+          field: "SubmitterWorkNumber",
+          length: 14
+        }
+      ]
+    },
+    {
+      id: "workIdentifier",
+      path: "works[].identifiers[].value",
+      whereNot: {
+        type: [
+          "submitterWorkId"
+        ]
+      },
+      maxLength: 14,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "XRF"
+          ],
+          field: "Identifier",
+          length: 14
+        }
+      ]
+    },
+    {
+      id: "identifierSourceName",
+      path: "works[].identifiers[].source.name",
+      maxLength: 45,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "HDR"
+          ],
+          field: "SenderName",
+          length: 45
+        }
+      ]
+    },
+    {
+      id: "recordingTitle",
+      path: "works[].recordings[].title",
+      maxLength: 60,
+      charset: "titles",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "RecordingTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "recordingVersion",
+      path: "works[].recordings[].version",
+      maxLength: 60,
+      charset: "titles",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "VersionTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "isrc",
+      path: "works[].recordings[].isrc[]",
+      maxLength: 12,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "ISRC",
+          length: 12
+        }
+      ]
+    },
+    {
+      id: "releaseTitle",
+      path: "works[].recordings[].releases[].title",
+      maxLength: 60,
+      charset: "titles",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "AlbumTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "releaseLabel",
+      path: "works[].recordings[].releases[].label",
+      maxLength: 60,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "RecordLabel",
+          length: 60
+        }
+      ],
+      note: "Album Label has the same length."
+    },
+    {
+      id: "releaseCatno",
+      path: "works[].recordings[].releases[].catno",
+      maxLength: 18,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "ReleaseCatalogNumber",
+          length: 18
+        }
+      ]
+    },
+    {
+      id: "ean",
+      path: "works[].recordings[].releases[].ean[]",
+      maxLength: 13,
+      charset: "ascii",
+      source: [
+        {
+          records: [
+            "REC"
+          ],
+          field: "EAN",
+          length: 13
+        }
+      ]
+    },
+    {
+      id: "ackCreationTitle",
+      path: "works[].messages.creationTitle",
+      maxLength: 60,
+      charset: "titles",
+      context: "ack",
+      source: [
+        {
+          records: [
+            "ACK"
+          ],
+          field: "CreationTitle",
+          length: 60
+        }
+      ]
+    },
+    {
+      id: "ackSubmitterCreationNumber",
+      path: "works[].messages.submitterCreationNumber",
+      maxLength: 20,
+      charset: "ascii",
+      context: "ack",
+      source: [
+        {
+          records: [
+            "ACK"
+          ],
+          field: "SubmitterCreationNumber",
+          length: 20
+        }
+      ]
+    },
+    {
+      id: "ackRecipientCreationNumber",
+      path: "works[].messages.recipientCreationNumber",
+      maxLength: 20,
+      charset: "ascii",
+      context: "ack",
+      source: [
+        {
+          records: [
+            "ACK"
+          ],
+          field: "RecipientCreationNumber",
+          length: 20
+        }
+      ]
+    },
+    {
+      id: "messageText",
+      path: "works[].messages.msgs[].message",
+      maxLength: 150,
+      charset: "ascii",
+      context: "ack",
+      source: [
+        {
+          records: [
+            "MSG"
+          ],
+          field: "MessageText",
+          length: 150
+        }
+      ]
+    }
+  ]
+};
+
+// src/cwr-sdk/edi/ediFieldLimits.ts
+var document = cwr_edi_field_limits_v1_0_default;
+function getEdiFieldLimits() {
+  return document;
+}
+__name(getEdiFieldLimits, "getEdiFieldLimits");
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+__name(isObject, "isObject");
+function expandNested(item, pointer, key, out, owner) {
+  out.push({ node: item, pointer, item: isObject(item) ? item : owner.item });
+  if (!key || !isObject(item) || !Array.isArray(item[key])) return;
+  item[key].forEach((child, i) => expandNested(child, `${pointer}/${key}/${i}`, key, out, owner));
+}
+__name(expandNested, "expandNested");
+function matches(item, filter, wanted) {
+  return Object.entries(filter).every(([key, values]) => {
+    const value = item?.[key];
+    return (typeof value === "string" && values.includes(value)) === wanted;
+  });
+}
+__name(matches, "matches");
+function collectEdiFieldValues(document2, limit) {
+  let cursors = [{ node: document2, pointer: "", item: null }];
+  for (const step of limit.path.split(".")) {
+    const isArray = step.endsWith("[]");
+    const key = isArray ? step.slice(0, -2) : step;
+    const next = [];
+    for (const cursor of cursors) {
+      if (!isObject(cursor.node) || !(key in cursor.node)) continue;
+      const value = cursor.node[key];
+      const pointer = `${cursor.pointer}/${key}`;
+      if (!isArray) {
+        next.push({ node: value, pointer, item: cursor.item });
+      } else if (Array.isArray(value)) {
+        value.forEach((item, i) => expandNested(item, `${pointer}/${i}`, limit.nested, next, cursor));
+      }
+    }
+    cursors = next;
+  }
+  return cursors.filter((c) => typeof c.node === "string").filter((c) => !limit.where || matches(c.item, limit.where, true)).filter((c) => !limit.whereNot || matches(c.item, limit.whereNot, false)).map((c) => ({ pointer: c.pointer, value: c.node }));
+}
+__name(collectEdiFieldValues, "collectEdiFieldValues");
+
 // src/cwr-sdk/json-schemas/schemaAssetMap.ts
 var schemaAssetMap = {
   "cwr-json-v1-0": cwr_json_schema_v1_0_schema_default
@@ -7054,6 +7682,36 @@ function validateCwrJsonSemantic(payload) {
   return errors;
 }
 __name(validateCwrJsonSemantic, "validateCwrJsonSemantic");
+var MAX_STRICT_EDI_WARNINGS = 50;
+var PRINTABLE_ASCII = /^[\x20-\x7E]*$/;
+function validateStrictEdiLimits(payload) {
+  const header = payload?.header;
+  if (header?.conventions?.strictEdi !== "yes") return [];
+  const asciiOnly = header.characterSet === void 0;
+  const warnings = [];
+  for (const limit of getEdiFieldLimits().fields) {
+    const edi = limit.source.map((s) => `${s.records.join("/")}.${s.field}`).join(" + ");
+    for (const { pointer, value } of collectEdiFieldValues(payload, limit)) {
+      const length = [...value].length;
+      if (length > limit.maxLength) {
+        warnings.push(
+          formatError(pointer, "STRICT_EDI_LENGTH", `${length} characters; ${edi} allows ${limit.maxLength}`)
+        );
+      }
+      if (asciiOnly && limit.charset !== "any" && !PRINTABLE_ASCII.test(value)) {
+        warnings.push(
+          formatError(pointer, "STRICT_EDI_CHARSET", `non-ASCII characters; ${edi} allows ASCII when header.characterSet is omitted`)
+        );
+      }
+    }
+  }
+  if (warnings.length <= MAX_STRICT_EDI_WARNINGS) return warnings;
+  return [
+    ...warnings.slice(0, MAX_STRICT_EDI_WARNINGS),
+    `\u2026and ${warnings.length - MAX_STRICT_EDI_WARNINGS} more strictEdi warnings`
+  ];
+}
+__name(validateStrictEdiLimits, "validateStrictEdiLimits");
 
 // src/validation/schemaValidation.ts
 var DEFAULT_SCHEMA_ID = "cwr-json-v1-0";
@@ -7087,7 +7745,7 @@ function validateCwrJson(payload, mode = "strict", schemaId = DEFAULT_SCHEMA_ID,
     );
     const allIssues = dedupeIssues([...ajvIssues, ...semanticIssues]);
     const errors = issuesToStrings(allIssues);
-    const warnings = prefixNotes(notes);
+    const warnings = [...prefixNotes(notes), ...validateStrictEdiLimits(data)];
     const valid = schemaValid && semanticIssues.length === 0;
     if (mode === "advisory") {
       return { valid: true, errors, warnings: warnings.length ? warnings : void 0 };

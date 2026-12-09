@@ -2,6 +2,8 @@ import type { SchemaId } from '../mapper/schemaRegistry';
 
 import schemaV1Artifact from '../json-schemas/cwr-json-schema-v1.0.schema.json';
 
+export { getEdiFieldLimits } from '../edi/ediFieldLimits';
+
 /**
  * Unified V1 schema asset (merged canonical + V1 output contract).
  */

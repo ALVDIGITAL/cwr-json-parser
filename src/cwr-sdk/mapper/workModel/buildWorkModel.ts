@@ -371,7 +371,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
       if (model.messages.type !== 'ack') {
         model.messages.type = type.toLowerCase();
       }
-      const mainTitle = (obj.Title || obj.WorkTitle || '').trim();
+      const mainTitle = (obj.WorkTitle || '').trim();
       if (mainTitle.length) model.titles.push({ value: mainTitle, type: 'TT' });
       if (obj.ISWC) {
         pushIswc(model.identifiers, formatIswcForValidation(obj.ISWC) || obj.ISWC.trim());
@@ -409,14 +409,14 @@ export function buildWorkModel(lines: string[]): WorkModel {
     }
 
     if (type === 'ALT') {
-      if (obj.AltTitle?.trim()) {
-        model.titles.push({ value: obj.AltTitle.trim(), type: 'ALT' });
+      if (obj.AlternateTitle?.trim()) {
+        model.titles.push({ value: obj.AlternateTitle.trim(), type: 'ALT' });
       }
       continue;
     }
 
     if (type === 'NAT') {
-      const natTitle = (obj.Title || obj.AltTitle || obj.WorkTitle || '').trim();
+      const natTitle = (obj.Title || '').trim();
       const natLang = (obj.LanguageCode || '').trim();
       if (natTitle.length) {
         model.titles.push({
@@ -428,7 +428,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
       continue;
     }
 
-    if (type === 'NWN' || type === 'NOW') {
+    if (type === 'NWN') {
       const ip = (obj.InterestedPartyNumber || '').trim();
       const lastName = (obj.WriterLastName || '').trim();
       const firstName = (obj.WriterFirstName || '').trim();

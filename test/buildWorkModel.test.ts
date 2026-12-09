@@ -234,6 +234,25 @@ describe('buildWorkModel XRF', () => {
   });
 });
 
+describe('buildWorkModel ALT', () => {
+  it('adds each ALT title after the main title, without duplicates', () => {
+    const alt = (seq: string, title: string) =>
+      cwrLine('ALT', { 4: '00000001', 12: seq, 20: title.padEnd(60, ' '), 80: 'AT', 82: 'EN' }, 83);
+    const model = buildWorkModel([
+      ...minimalOneWorkCwr().split('\n'),
+      alt('00000001', 'OTHER NAME'),
+      alt('00000002', 'OTHER NAME'),
+      alt('00000003', 'TEST WORK'),
+    ]);
+
+    assert.deepEqual(model.titles, [
+      { value: 'TEST WORK', type: 'TT' },
+      { value: 'OTHER NAME', type: 'ALT' },
+      { value: 'TEST WORK', type: 'ALT' },
+    ]);
+  });
+});
+
 function iswcOf(identifiers: WorkIdentifierEntry[]) {
   return identifiers.find(isIswcIdentifier)?.iswc;
 }

@@ -59,8 +59,9 @@
   "scripts": {
     "build": "tsup",
     "lookup:build": "tsx scripts/build-lookup-data.ts",
-    "schema:generate": "tsx scripts/build-lookup-data.ts && tsx scripts/generate-schema.ts",
-    "schema:check": "npm run schema:generate && git diff --exit-code src/cwr-sdk/json-schemas/cwr-json-schema-v1.0.schema.json src/cwr-sdk/lookups/cwr_lookup_data_types_v1.0_r0.json",
+    "edi-limits:generate": "tsx scripts/generate-edi-limits.ts",
+    "schema:generate": "tsx scripts/build-lookup-data.ts && tsx scripts/generate-schema.ts && tsx scripts/generate-edi-limits.ts",
+    "schema:check": "npm run schema:generate && git diff --exit-code src/cwr-sdk/json-schemas/cwr-json-schema-v1.0.schema.json src/cwr-sdk/json-schemas/cwr-edi-field-limits-v1.0.json src/cwr-sdk/lookups/cwr_lookup_data_types_v1.0_r0.json",
     "typecheck": "tsc --noEmit",
     "prepare": "node scripts/prepare.cjs",
     "prepublishOnly": "npm run build",
