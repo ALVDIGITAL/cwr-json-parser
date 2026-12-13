@@ -37,6 +37,18 @@ Used in `parties[].role`.
 
 Codes without "CWR-JSON extension" come from the CISAC Writer Designation and Publisher Type lookups.
 
+## Choosing a writer role for adapted text and music
+
+| Code | Use for | Example |
+|---|---|---|
+| `AD` | A writer who adapts the text of an existing work | GEMA Spezialtextdichter |
+| `SA` | The author of a new local text, written for a sub-publishing territory | GEMA Subtextdichter |
+| `TR` | A writer who translates the text | |
+| `AR` | A writer who arranges the music of a work | GEMA Bearbeiter (music) |
+| `SR` | An arranger engaged for a sub-publishing territory | |
+
+A national role that has no exact equivalent maps to the closest CISAC code above. Senders should not use the generic `WR` when one of these codes applies.
+
 ---
 
 # Rights Types
@@ -81,6 +93,17 @@ The schema also accepts the CISAC Title Type codes and `UT`:
 | `UT` | CWR-JSON extension (not in the CISAC table) |
 
 > In format `1.0.1`, `ALT` and `NAT` titles carry the label `ALT` or `NAT`, not the `ALT.TitleType` / `NAT.TitleType` value from the EDI. The main title uses `TT`, while CISAC defines `TT` as "Original Title Translated". This is under review by the CWR-JSON subgroup.
+
+Files written without a CWR EDI source use the same labels:
+
+| Title | `type` |
+|---|---|
+| Main title of the work | `TT`, exactly one per work |
+| Alternate titles | `ALT` |
+| Non-Roman title | `NAT`, with `language` |
+| Title in the work's original language, when it differs from the main title | `OT`, with `language` |
+
+Do not write the main title as `OT`.
 
 ---
 

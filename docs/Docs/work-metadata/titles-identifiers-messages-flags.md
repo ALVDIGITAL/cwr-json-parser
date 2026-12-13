@@ -80,6 +80,23 @@ Map `XRF` rows with every `Validity` value (`Y`, `N`, `U`); `Validity` itself is
 
 Recordings may carry `identifiers[]` when an asset id is present. CWR EDI has no asset id field, so files converted from CWR do not carry them. The schema allows `{ "type": "assetId", "source": { "type": "dpid", "value": "..." } }`.
 
+### Which number goes where
+
+These rules apply to files converted from CWR EDI and to files written directly from a sender's own system.
+
+| Number | Write it as |
+| --- | --- |
+| The sender's own number for the work | `submitterWorkId`, `source` `{ "type": "cwrSubmitter", "value": <header.senderIdentifier> }`. Exactly one per work |
+| A number another publisher or administrator assigned to the work | `publisherWorkId`, with that organisation as `source`: `cwrSubmitter` with its CWR sender identifier, or `ipiNameNumber` with its IPI Name Number |
+| A society's work number | `societyWorkId`, `source` `cisacSociety` with the 3-digit society code |
+| A number whose assigner is unknown | `proprietary`, no `source` |
+
+`submitterWorkId` is the key a recipient uses to recognise a work in later files from the same sender, together with `source.value`. Senders should keep it the same for a work in every file, including after the work is edited. They must never reuse it for another work. Within one file, no two works may share a `submitterWorkId` (rule `ID_UNIQUE_SUBMITTER`, see [Schema Validation](/docs/schema-validation#structural-vs-semantic-validation)).
+
+A work that has numbers in several systems still has one `submitterWorkId`: the sender's. Write the other numbers as `publisherWorkId` or `societyWorkId`, never as a second `submitterWorkId`. A work that has no number in any other system needs only the `submitterWorkId`.
+
+Recipients do not match works on `proprietary` values.
+
 ## Example
 
 ```json
@@ -130,10 +147,21 @@ The `messages` object carries registration metadata, status flags, and ACK messa
 | `processingDate`           | string | O   | `ACK.ProcessingDate`          | Date recipient processed the transaction        |
 | `transactionStatus`        | string | O   | `ACK.TransactionStatus`       | Status code (`RA`, `AS`, `AC`, `RJ`, …)         |
 | `msgs`                     | array  | O   | `MSG` records                 | ACK validation messages (see below)             |
-| `schema`                   | string | M   | — (set by the converter)      | Free-text label of the CWR-JSON schema the work follows, e.g. `"CWR-JSON Schema v1.0"` |
-| `schemaDescription`        | string | M   | — (set by the converter)      | Free-text description of that schema            |
+| `schema`                   | string | M   | — (set by the converter)      | Free-text label of the CWR-JSON schema the work follows. Recommended for format `1.0.1`: `"CWR-JSON Schema v1.0"` |
+| `schemaDescription`        | string | M   | — (set by the converter)      | Free-text description of that schema. Recommended for format `1.0.1`: `"CWR-JSON format 1.0.1"`. Write a description rather than `""` |
 | `societySpecific`          | object | O   | _(reserved)_                  | Reserved for society-specific extension data    |
 | `tags`                     | array  | O   | —                             | `{ name, value[] }`. Not mapped from CWR EDI. Set on the JSON file. |
+
+`schema` and `schemaDescription` are labels, not work data. Recipients do not store them as titles or identifiers.
+
+### `nwr` and `rev`
+
+`type` keeps the CWR meaning, also in files written without a CWR EDI source:
+
+- `"nwr"`: the first registration of the work with this recipient.
+- `"rev"`: a later registration of a work the sender has sent to this recipient before. A `rev` contains the complete work (titles, identifiers, every party with its shares, recordings), not only the changes. Recipients treat it as the sender's current picture of the work.
+
+A sender that does not know whether a recipient already holds the work may send `"nwr"`. The recipient still finds the work through its `submitterWorkId` (see [Which number goes where](#which-number-goes-where)).
 
 ### `msgs[]` items
 

@@ -43,6 +43,25 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
+## 2026-12-13 — Documentation errata (no format bump)
+
+> Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `7`.
+
+- [Integrator FAQ](/docs/faq): new informative page with short answers for systems that write or read CWR-JSON, each linked to its rule.
+- [Header Metadata](/docs/header-metadata#sender-identifier): `senderIdentifier` is a publisher's or writer's 11-digit IPI Name Number, or `SO` / `AA` + `000000` + society code. One sender per file.
+- [Header Metadata](/docs/header-metadata#publishershare): with `summed`, an `E` repeated under several writers with the same `own` values is one share; with `perWriterChain`, each copy is a share. An `E` that appears once, including at the top level, has one share under either value.
+- [Header Metadata](/docs/header-metadata#strictedi): `strictEdi` describes one file. Recipients read it from each file.
+- [Titles, Identifiers, Messages, Flags](/docs/titles-identifiers-messages-flags#which-number-goes-where): a work has one `submitterWorkId`, the sender's own number, kept the same in every file and never reused. Other organisations' numbers are `publisherWorkId` or `societyWorkId`.
+- [Titles, Identifiers, Messages, Flags](/docs/titles-identifiers-messages-flags#nwr-and-rev): `nwr` is the first registration with a recipient, `rev` a later one; a `rev` contains the complete work. Recommended labels: `"CWR-JSON Schema v1.0"` and `"CWR-JSON format 1.0.1"`.
+- [Interested Parties](/docs/interested-parties#which-parties-to-list): a work lists every party that owns a share; `controlled` describes the sender's control. A writer without IPI and society has `"ipi": ""` and no `society`.
+- [Interested Parties](/docs/interested-parties#party-numbers): `partyId` is the sender's own number for the party. Recipients do not look it up as their own.
+- [Interested Parties](/docs/interested-parties#music-and-text-split): `roleSplitM` / `roleSplitT` carry the work's music and text split, with the same values on every `CA` writer.
+- [Territories & Shares](/docs/territories-shares#files-with-only-one-share-type): a file may carry only `own` or only `coll`; senders should include `own`. New example with different collection shares inside and outside one country.
+- [Role Codes, Rights & Title types](/docs/role-codes-rights-title-types): when to use `AD`, `SA`, `TR`, `AR` and `SR`. The main title is `TT`, exactly one per work, also in files written without a CWR EDI source.
+- [Sound Recordings](/docs/sound-recordings#what-a-recording-must-contain): a recording with only a title, only an ISRC or only a release is valid. Format `1.0.1` carries no performers.
+
+---
+
 ## 2026-12-09 — Field limits for `strictEdi = "yes"` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `6`.

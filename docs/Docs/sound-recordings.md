@@ -78,6 +78,28 @@ An `XRF` `R` ISRC that matches no recording becomes its own recording, `{ "isrc"
 
 ***
 
+## What a recording must contain
+
+`recordings` and `releases` are optional. Each field of a recording and of a release is optional too. A recording with only a `title`, only an `isrc`, or only a release is valid:
+
+```json
+"recordings": [
+  { "title": "BOHEMIAN RHAPSODY (LIVE AID)" },
+  { "isrc": ["GBEMI7500002"] },
+  { "releases": [{ "ean": ["5099996897027"] }] }
+]
+```
+
+These rules apply to files converted from CWR EDI and to files written directly from a sender's own system. A file written directly can list recordings that a CWR EDI file of the same works would not carry, for example a recording with a title but no ISRC. The number of recordings in the two files can therefore differ.
+
+Recipients match recordings by ISRC first. A recording with only a title and another with only an ISRC can describe the same recording.
+
+## Performers
+
+Format `1.0.1` has no performer field. CWR `PER` records are not carried in CWR-JSON, and `PRF` is not used in `parties[]`, which lists ownership only. A file without performers is no reason for a recipient to delete performers it already holds.
+
+***
+
 # Relinquishment
 
 The `relinquishment` object appears on a **publisher participant** when a `PWR` record signals that an original publisher (`E`) stops representing a writer for a specified scope. This is a CWR 2.2 Rev3 feature.

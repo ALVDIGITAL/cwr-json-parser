@@ -137,6 +137,10 @@ const schema = validateParsedCwr(json);
 if (!schema.valid) throw new Error(schema.errors.join('\n'));
 ```
 
+## AI integration prompts
+
+Copy-paste prompts for coding agents that build a native CWR-JSON exporter or importer in any system: [prompts/](prompts/README.md).
+
 ## Development
 
 ```bash

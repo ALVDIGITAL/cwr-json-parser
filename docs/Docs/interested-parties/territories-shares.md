@@ -69,6 +69,61 @@ TIS codes may be copied as they appear in the EDI field (usually 4 digits, zero-
 | `"own"`  | `SPU`, `OPU`, `SWR`, `OWR` | Declared **ownership** percentage (not territory-scoped in JSON) |
 | `"coll"` | `SPT`, `OPT`, `SWT`, `OWT` | **Collection** right in the TIS scope on that entry     |
 
+### Files with only one share type
+
+A file may carry `own` and `coll` shares, only `own`, or only `coll`. The schema accepts each. Senders should always include `own`: ownership is the core of a registration (every `SWR`, `OWR`, `SPU` and `OPU` record carries it), and a file without `own` shares cannot be written back to CWR EDI. `coll` entries are added where collection differs from ownership or must be stated per territory.
+
+A party without `coll` entries is not an error. A non-controlled publisher often has none.
+
+***
+
+## Example: different collection shares in one country
+
+A party collects one share in Germany (`0276`) and another everywhere else. Write two `coll` entries: World (`2136`) excluding Germany, and Germany alone. The entries don't overlap, and together they cover the world. The `own` entry stays without TIS codes.
+
+```json
+"territories": [
+  {
+    "territory": { "include": [], "exclude": [] },
+    "shareTypes": [
+      {
+        "type": "own",
+        "shares": [
+          { "rightsType": "pr", "value": 33.33, "society": "035" },
+          { "rightsType": "mr", "value": 33.33, "society": "035" }
+        ]
+      }
+    ]
+  },
+  {
+    "territory": { "include": ["2136"], "exclude": ["0276"] },
+    "shareTypes": [
+      {
+        "type": "coll",
+        "shares": [
+          { "rightsType": "pr", "value": 50 },
+          { "rightsType": "mr", "value": 50 }
+        ]
+      }
+    ]
+  },
+  {
+    "territory": { "include": ["0276"], "exclude": [] },
+    "shareTypes": [
+      {
+        "type": "coll",
+        "shares": [
+          { "rightsType": "pr", "value": 33.33 },
+          { "rightsType": "mr", "value": 33.33 }
+        ]
+      }
+    ]
+  }
+]
+```
+
+A recipient that imports collection shares for selected territories picks the entry whose `include` minus `exclude` covers them.
+
 ***
 
 ## Example (writer + E publisher + SE sub-publisher)

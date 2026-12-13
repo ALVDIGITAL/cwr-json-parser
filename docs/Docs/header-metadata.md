@@ -53,7 +53,7 @@ The `header` object is derived from the CWR `HDR` record. Converters map these f
 
 | Field              | Type   | Req | CWR Source         | Description                                                                                        |
 | ------------------ | ------ | --- | ------------------ | -------------------------------------------------------------------------------------------------- |
-| `senderIdentifier` | string | O   | `SenderIdentifier` | Transmitter Code of the sender                                                                     |
+| `senderIdentifier` | string | O   | `SenderIdentifier` | Who sends the file. See [Sender identifier](#sender-identifier)                                     |
 | `senderName`       | string | O   | `SenderName`       | Legal name of the sending entity                                                                   |
 | `creationDate`     | string | O   | `CreationDate`     | Format: `YYYYMMDD`                                                                                 |
 | `creationTime`     | string | O   | `CreationTime`     | Format: `HHMMSS`                                                                                   |
@@ -65,6 +65,22 @@ The `header` object is derived from the CWR `HDR` record. Converters map these f
 Write each `HDR` field only when it is present in the source `HDR`. A short (CWR 2.1-length) `HDR` has no `version` or `softwarePackage`, so those keys are absent.
 
 The schema also allows `transmissionDate`, `characterSet`, `revision` and `softwarePackageVersion`. They correspond to the `HDR` fields of the same names. Format `1.0.1` does not require them, and the examples on these pages do not include them.
+
+### Sender identifier
+
+`senderIdentifier` follows the CWR 2.2 Revision 3 `HDR.SenderIdentifier` (11 characters):
+
+| Sender | `senderIdentifier` |
+| --- | --- |
+| Publisher or writer | Its 11-digit IPI Name Number, with no prefix |
+| Society | `SO` + `000000` + 3-digit CISAC society code, e.g. `SO000000058` |
+| Administrative agency | The IPI Name Number of the publisher it submits for, or `AA` + `000000` + 3-digit society code |
+
+It is the sender's identity, not an account or customer number in a receiving system. A file written without a CWR EDI source follows the same rule.
+
+One file has one sender. A system that sends for several publishers writes one file per publisher. The same value is the `source.value` of every `submitterWorkId` in the file (see [Identifiers](/docs/titles-identifiers-messages-flags#identifiers)).
+
+`PB000000TST` in the examples is a test value from an older CWR layout, not a real sender.
 
 ### Mapped from CWR EDI vs supplied by the sender
 
@@ -96,9 +112,24 @@ Omit `conventions` when the file mixes representations, for example when some wo
 }
 ```
 
+#### `publisherShare`
+
+`publisherShare` describes an original publisher (`E`) that appears in the `representedBy[]` of more than one writer in the same work. It says how to count those copies:
+
+| Value | An `E` at `own` `pr` 49 under 8 writers means |
+| --- | --- |
+| `summed` | One share of 49% for the work. Each copy repeats the same total; count it once. |
+| `perWriterChain` | Eight shares, one per writer chain. Add them up. |
+
+With `summed`, the copies of one publisher must carry the same `own` values. Store the share once and link it to each writer that lists it.
+
+The value does not affect an `E` that appears only once in the work, under one writer or at the top level of `parties[]` (an original publisher no writer links to). Such a publisher has one share under either value. A file that declares `perWriterChain` may therefore list a publisher whose share is known only as a total, once, at the top level.
+
 #### `strictEdi`
 
 Declares whether the free text in the file stays within CWR EDI limits. The schema accepts the same values either way; it does not check lengths or character sets.
+
+The value describes one file. A sender may send `"yes"` in one file and `"no"` in another, for example for different recipients. Recipients read it from each file and do not assume a value per sender.
 
 - `"yes"`: the file follows CWR EDI. Free text stays within the EDI field lengths and the CIS character set (ASCII, or the set named in `header.characterSet`). Work titles fit the 60-character title fields. Party names fit writer first name (30), writer last name (45) and publisher name (45), and use the Names section of that character set. Non-Roman titles and names are in `NAT` titles and in `nameDomestic` / `nameScript`, not in the Roman title and `name` fields.
 - `"no"`: the file keeps the source share picture as it is. Work titles may be longer than 60 characters. Work titles and party names may use any characters. The same applies to every other free-text field that CWR EDI limits by length or character set (alternate titles, recording and album titles, display artist, sender name, and the rest). A recipient cannot write such a file back to CWR EDI without truncating or replacing characters.

@@ -4,7 +4,7 @@ Rules for anyone (people or agents) editing the specification pages in `docs/Doc
 
 ## 1. Audience and principle
 
-The docs are a **specification** for integrators who build their own CWR EDI to CWR-JSON converter from the published schema. They do not have our parser or this repository.
+The docs are a **specification** for integrators who build their own CWR EDI to CWR-JSON converter from the published schema, and for systems that write CWR-JSON directly from their own data or read it into their own data model. They do not have our parser or this repository. A rule that applies to converted files also applies to files written directly; say so where a reader could doubt it.
 
 Every page states rules about the JSON: what a valid file contains, and how CWR EDI fields map to it. No page describes what a particular tool does.
 
@@ -43,6 +43,12 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
 - Write each line as the resulting rule ("Root `$schema` is not allowed"). Do not log what text was removed, moved or previously wrong; readers only need the current rule.
 - Put text-only fixes in a dated "Documentation errata (no format bump)" entry. Add to the latest one if it is still unpublished.
 - Never bump the format number or mark a release Published without approval.
+
+## 5a. Integrator FAQ (`docs/Docs/overview/faq.md`)
+
+- The FAQ is informative. Rules live on the spec pages; each FAQ answer is two or three sentences and links to the section that states the rule.
+- When an integrator's question shows a gap, fix the spec page first, then add or update the FAQ entry.
+- Phrase questions generically, as the gap they close. Never name or hint at who asked: no company or product names, no "an integrator asked", no data from their files. Society terms (GEMA, PRS, …) are fine as examples.
 
 ## 6. Format facts to keep consistent
 

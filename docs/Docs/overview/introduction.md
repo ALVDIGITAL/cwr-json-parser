@@ -61,6 +61,10 @@ A CWR-JSON file contains:
 
 Territorial **collection** data from `SWT` / `OWT` / `SPT` / `OPT` records is represented inside `parties[].territories[]` as `shareTypes` with `type: "coll"`.
 
+Format `1.0.1` does not carry performers (CWR `PER` records); see [Sound Recordings](/docs/sound-recordings#performers).
+
+The format is the same whether a file is converted from CWR EDI or written directly from a sender's own system. Questions that come up when writing or reading files directly are answered in the [Integrator FAQ](/docs/faq).
+
 ---
 
 ## Relationship to Other Standards
@@ -82,7 +86,7 @@ Territorial **collection** data from `SWT` / `OWT` / `SPT` / `OPT` records is re
 | Technical format version | `1.0.1` |
 | Technical format status | Published (interchange format released in the [Changelog](/docs/changelog)) |
 | SPF formal approval status | Pending SPF confirmation |
-| Document revision | `6` |
+| Document revision | `7` |
 | JSON Schema file | [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) (filename unchanged for format `1.0.1`) |
 | Lookup table file | [`cwr_lookup_data_types_v1.0_r0.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/lookups/cwr_lookup_data_types_v1.0_r0.json) |
 | Prepared by | Society Publisher Forum (SPF) |
