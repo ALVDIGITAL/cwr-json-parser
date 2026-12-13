@@ -11,7 +11,7 @@ Both prompts are also published, ready to copy, on the
 | Prompt | Builds | Status |
 | --- | --- | --- |
 | [native-exporter-prompt.md](native-exporter-prompt.md) | An exporter that writes the system's works as CWR-JSON | Iteration 2, tested on one system |
-| [native-importer-prompt.md](native-importer-prompt.md) | An importer that reads CWR-JSON files into the system | Iteration 1, not yet tested end to end |
+| [native-importer-prompt.md](native-importer-prompt.md) | An importer that reads CWR-JSON files into the system | Iteration 2, tested on one system |
 
 ## How to use
 

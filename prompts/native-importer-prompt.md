@@ -1,7 +1,7 @@
 # Agent prompt: build a native CWR-JSON importer
 
-Status: iteration 1, 2026-12-11. Not yet run end to end. The rules come from the specification and from a CWR-JSON
-importer that runs in one publishing system.
+Status: iteration 2, 2026-12-14. Tested on one publishing system (PHP/MySQL) that already had a CWR-JSON import to
+upgrade; corrections from that run are included.
 
 **How to use.** Copy everything between `PROMPT START` and `PROMPT END` into a coding agent (Claude Code, Cursor,
 Codex, ...) that runs inside the repository of the system that should receive musical works. Optionally fill in the
@@ -327,6 +327,34 @@ These come from a CWR-JSON importer in production use and from questions integra
   and don't create a second recording when the ISRC already exists. The same ISRC can belong to several works.
 - A `rev` that omits recordings or alternative titles: apply the replace-or-merge decision from phase 4 the same
   way to every part of the work.
+
+## Corrections from the first execution
+
+These are gaps the first time this prompt was carried out. Apply them on every run.
+
+- Send the raw uploaded text to the validator, not a decoded and re-encoded copy. Re-encoding can turn an empty
+  object `{}` into an empty array `[]` (PHP does), and the validator then rejects a valid file.
+- The versions endpoint lists the schema id as `cwr-json-v1-0`; the schema filename and other places use `v1.0`.
+  Register the reader under both ids.
+- A sub-publisher repeated under a second `E` may have an empty `territories[]`, because its collection was already
+  merged into its first occurrence (Examples page, Example 2). Use that party's collection entries from elsewhere in
+  the same work. Don't give it a zero share and don't create a second row for it.
+- `PA` is both a writer and a publisher role. Decide by position: a top-level party with a writer role is a writer,
+  a party inside `representedBy[]` is a publisher.
+- Long `include` / `exclude` lists may not fit the system's territory column. Ask the human how to store them; never
+  cut them silently.
+- An existing import dialog may already decide the share basis, the target share set and the territory filter.
+  Reuse those options and ask before adding new ones.
+- An existing importer and its test fixtures may use an older identifier shape (for example
+  `{ "source": "iswc", "value": ... }`). Validate every existing fixture against the current schema before reusing
+  it, and convert it to the current shape.
+- Check whether the existing save path opens its own transaction before wrapping a work in one. A nested begin can
+  commit the outer transaction early (MySQL does).
+- A dry run writes nothing, not even new parties or import records. Report "would create" instead.
+- The file-age rule needs the last imported `creationDate` per sender and work. If the system has nowhere to keep
+  it, propose a small provenance table and ask before adding a migration.
+- Keep the existing entry point working for callers that don't know the dry-run step: a call without it still
+  imports in one go.
 
 ## Report
 
