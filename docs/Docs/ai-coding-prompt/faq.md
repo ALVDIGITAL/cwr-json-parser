@@ -8,16 +8,14 @@ content:
     Short answers for systems that write or read CWR-JSON, with links to the
     sections that define each rule.
 parent:
-  uri: overview
-position: 3
+  uri: ai-coding-prompt
+position: 0
 privacy:
   view: public
 slug: faq
 title: Integrator FAQ
 ---
-# Integrator FAQ
-
-Short answers to questions that come up when a system writes CWR-JSON from its own data or reads CWR-JSON into its own data model. This page is informative. Each answer links to the section that defines the rule; where the two differ, the linked section wins.
+This page is informative. Each answer links to the section that defines the rule; where the two differ, the linked section wins.
 
 ---
 

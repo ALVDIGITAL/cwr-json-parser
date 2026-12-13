@@ -44,11 +44,18 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
 - Put text-only fixes in a dated "Documentation errata (no format bump)" entry. Add to the latest one if it is still unpublished.
 - Never bump the format number or mark a release Published without approval.
 
-## 5a. Integrator FAQ (`docs/Docs/overview/faq.md`)
+## 5a. Integrator FAQ (`docs/Docs/ai-coding-prompt/faq.md`)
 
 - The FAQ is informative. Rules live on the spec pages; each FAQ answer is two or three sentences and links to the section that states the rule.
 - When an integrator's question shows a gap, fix the spec page first, then add or update the FAQ entry.
 - Phrase questions generically, as the gap they close. Never name or hint at who asked: no company or product names, no "an integrator asked", no data from their files. Society terms (GEMA, PRS, …) are fine as examples.
+- The FAQ is a child page of AI Coding Prompt for CWR-JSON (`parent.uri: ai-coding-prompt`). Its slug stays `faq`.
+
+## 5b. AI Coding Prompt page (`docs/Docs/ai-coding-prompt/index.md`)
+
+- The page is informative, like the FAQ. The prompts themselves live in `prompts/native-exporter-prompt.md` and `prompts/native-importer-prompt.md`; the page links to them on GitHub.
+- Each ` ```text ` block on the page must match the text between `<!-- PROMPT START -->` and `<!-- PROMPT END -->` in its prompt file exactly. Edit the prompt file first, then copy that text into the page.
+- A prompt may name tools and products (coding agents, the remote validator); the wording rules in section 2 apply to the page text around the blocks.
 
 ## 6. Format facts to keep consistent
 
@@ -88,6 +95,6 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
    rg -n -i "parser|emit|mapper|serialis|src/|buildWorkModel|projectCanonical|schemaV1|test/files" docs/Docs
    ```
 
-   Allowed hits: the informative section in `overview/introduction.md`, the phrase "read without a CWR parser", sentences about CWR EDI parsers in general, and data values such as `"CWR-JSON PLAYGROUND"`.
+   Allowed hits: the informative section in `overview/introduction.md`, the phrase "read without a CWR parser", sentences about CWR EDI parsers in general, data values such as `"CWR-JSON PLAYGROUND"`, and the GitHub repository URLs on the AI Coding Prompt page.
 4. Add a changelog errata line for any change in meaning.
 5. Do not commit, push or publish unless the user asks.

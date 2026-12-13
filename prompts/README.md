@@ -5,6 +5,9 @@ stores musical works. The agent reads the live [CWR-JSON specification](https://
 analyses the system it runs in, asks the questions only a person can answer, and then builds, tests and documents
 the code. Neither prompt depends on a language or framework.
 
+Both prompts are also published, ready to copy, on the
+[AI Coding Prompt for CWR-JSON](https://cwr-json.readme.io/docs/ai-coding-prompt) page of the specification.
+
 | Prompt | Builds | Status |
 | --- | --- | --- |
 | [native-exporter-prompt.md](native-exporter-prompt.md) | An exporter that writes the system's works as CWR-JSON | Iteration 2, tested on one system |
