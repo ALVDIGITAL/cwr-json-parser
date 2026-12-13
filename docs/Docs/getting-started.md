@@ -5,9 +5,10 @@ category:
   uri: Docs
 content:
   excerpt: >-
-    This guide takes you from a raw CWR EDI file to a CWR-JSON document in three
-    steps. Build your own converter from the schema, or try the **CWR-JSON
-    Playground** first.
+    Two ways to get to CWR-JSON: convert CWR EDI files in three steps, or have
+    an AI coding agent build a native export or import into your own system
+    with ready-made prompts. Try the **CWR-JSON Playground** first to see the
+    result.
   next:
     pages:
       - slug: schema-validation
@@ -16,12 +17,22 @@ content:
       - slug: work-metadata
         title: Work Metadata
         type: basic
+      - slug: ai-coding-prompt
+        title: AI Coding Prompt for CWR-JSON
+        type: basic
 position: 1
 privacy:
   view: public
 slug: getting-started
 title: Getting Started
 ---
+Pick the route that fits your system:
+
+- **Convert CWR EDI files** you already send or receive: follow Steps 1 to 3 below.
+- **Write or read CWR-JSON directly from your own system** (a native export or import, with no CWR EDI in between): see [Native export and import with AI](#native-export-and-import-with-ai).
+
+***
+
 ## Step 1. Know what maps
 
 CWR-JSON v1.0 covers:
@@ -50,6 +61,23 @@ To see the expected result for your own files before you build a converter, uplo
 Validate every file against the published JSON Schema and the semantic rules (see [Schema Validation](/docs/schema-validation)):
 
 [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json)
+
+***
+
+## Native export and import with AI
+
+A native export maps your system's own data model straight to CWR-JSON; a native import reads CWR-JSON straight into it. Neither goes through CWR EDI, so full-length titles, names in any script and the publisher-to-writer links are kept. The rules are the same as for files converted from CWR EDI.
+
+The [AI Coding Prompt for CWR-JSON](/docs/ai-coding-prompt) page has two ready-made prompts, one for the export and one for the import. Both are at iteration 2 and have been tested on one system. A coding agent (Claude Code, Cursor, Codex, …) runs the prompt inside your repository: it reads this specification, analyses your data model, asks the questions only you can answer, and then builds, tests and documents the code. Run the same prompt again to upgrade when the format changes.
+
+1. Copy the prompt from the page, or give the agent its raw GitHub link.
+2. Optionally fill in the "Decisions already made" block at the top of the prompt.
+3. Run it on a development copy of your data.
+4. Validate the exported files, or the files you import, as in [Step 3](#step-3-validate).
+
+Questions that come up when a system writes or reads CWR-JSON directly are answered in the [Integrator FAQ](/docs/faq).
+
+The prompts are informative and not part of the specification; where a prompt and the specification pages differ, the specification pages win.
 
 ***
 
