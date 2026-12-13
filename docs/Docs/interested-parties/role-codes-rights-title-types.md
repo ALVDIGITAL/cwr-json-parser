@@ -129,8 +129,8 @@ Used in `territories[].shareTypes[].type`.
 
 | Value | Description | Source records |
 |---|---|---|
-| `own` | Ownership share — declared ownership percentage of the work | `SPU`, `OPU`, `SWR`, `OWR` |
-| `coll` | Collection share — right to collect income in the territory | `SPT`, `OPT`, `SWT`, `OWT` |
+| `own` | Ownership share: declared ownership percentage of the work | `SPU`, `OPU`, `SWR`, `OWR` |
+| `coll` | Collection share: right to collect income in the territory | `SPT`, `OPT`, `SWT`, `OWT` |
 
 ---
 

@@ -9,7 +9,7 @@ privacy:
 slug: interested-parties
 title: Interested Parties
 ---
-The `parties` array is the **ownership and collection view** of a work. It lists interested parties — writers at the top level, with original publishers and sub-publishers nested via `representedBy`. **Ownership** (`own`) and **collection** (`coll`) shares both use `territories[]`, but only **collection** is tied to TIS codes; see [Territories & Shares](/docs/territories-shares#ownership-vs-collection-important).
+The `parties` array is the **ownership and collection view** of a work. It lists interested parties: writers at the top level, with original publishers and sub-publishers nested via `representedBy`. **Ownership** (`own`) and **collection** (`coll`) shares both use `territories[]`, but only **collection** is tied to TIS codes; see [Territories & Shares](/docs/territories-shares#ownership-vs-collection-important).
 
 ***
 
@@ -41,7 +41,7 @@ Used throughout `parties[]` and inside `representedBy[]`.
 
 | Field             | Type   | Req | Description                                                                                        |
 | ----------------- | ------ | --- | -------------------------------------------------------------------------------------------------- |
-| `role`            | string | M   | Role code — see [Role Codes](/docs/role-codes-rights-title-types#role-codes)                           |
+| `role`            | string | M   | Role code. See [Role Codes](/docs/role-codes-rights-title-types#role-codes)                           |
 | `roleName`        | string | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it |
 | `name`            | string | O   | Party name. Writers: `WriterFirstName` + space + `WriterLastName` (e.g. `"BILLY JOE SHAVER"`). Publishers: `PublisherName` |
 | `ipi`             | string | O   | IPI Name Number: exactly 11 digits, or `""` when unknown. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Write `""` when the CWR field is blank or zero-filled (`00000000000`); do not write zeros or an IPI Base Number |
@@ -49,11 +49,11 @@ Used throughout `parties[]` and inside `representedBy[]`.
 | `controlled`      | string | O   | `"yes"` if controlled by the **sender** of the file (SPU/SWR/SPT/SWT); `"no"` otherwise. See [Which parties to list](#which-parties-to-list) |
 | `nameDomestic`    | string | O   | Non-Roman alphabet name from `NWN` / `NOW` / `NPN` records                                         |
 | `nameScript`      | string | O   | Language/script code for `nameDomestic` (e.g., `"JA"`, `"ZH"`, `"KO"`)                             |
-| `territories`     | array  | O   | Share breakdown — `own` without TIS scope; `coll` per TIS — [Territories & Shares](/docs/territories-shares) |
-| `representedBy`   | array  | O   | Publishers/sub-publishers in the ownership chain — same Participant structure                      |
+| `territories`     | array  | O   | Share breakdown: `own` without TIS scope, `coll` per TIS. See [Territories & Shares](/docs/territories-shares) |
+| `representedBy`   | array  | O   | Publishers/sub-publishers in the ownership chain, using the same Participant structure                      |
 | `roleSplitM`      | number | O   | GEMA GW: music (composition) percentage of the work's music/text split (0–100). Only on `CA` writers. See [Music and text split](#music-and-text-split) |
 | `roleSplitT`      | number | O   | GEMA GW: text (lyrics) percentage of the work's music/text split (0–100). Only on `CA` writers.    |
-| `relinquishment`  | object | O   | CWR 2.2 Rev3 relinquishment from `PWR` — see [Sound Recordings](/docs/sound-recordings#relinquishment) |
+| `relinquishment`  | object | O   | CWR 2.2 Rev3 relinquishment from `PWR`. See [Sound Recordings](/docs/sound-recordings#relinquishment) |
 | `agreementNumber` | object | O   | Reserved at party level. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it and write agreement numbers on `territories[]` entries (see [Territories & Shares](/docs/territories-shares)) |
 | `shares`          | array  | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it and write shares under `territories[].shareTypes[]` |
 
@@ -111,9 +111,9 @@ A work with separate composers (`C`) and authors (`A`) has no split field; their
 
 | Party | `own` in `territories[]` | `coll` in `territories[]` |
 | ----- | ------------------------ | ------------------------- |
-| Writer (`SWR`/`OWR`) | Yes — `territory.include` / `exclude` are `[]` | Yes — TIS from `SWT`/`OWT` |
-| Original publisher (`E`) | Yes — empty TIS scope | Yes — TIS from `SPT`/`OPT` (if present) |
-| Sub-publisher (`SE`/`AM`/`PA`) | **No** | Yes — TIS from `SPT`/`OPT` (if present) |
+| Writer (`SWR`/`OWR`) | Yes, `territory.include` / `exclude` are `[]` | Yes, TIS from `SWT`/`OWT` |
+| Original publisher (`E`) | Yes, empty TIS scope | Yes, TIS from `SPT`/`OPT` (if present) |
+| Sub-publisher (`SE`/`AM`/`PA`) | **No** | Yes, TIS from `SPT`/`OPT` (if present) |
 
 There is **no** default World (`2136`) row for ownership. If there are no `SPT`/`OPT`/`SWT`/`OWT` records, a party may have only an **`own`** entry with empty TIS arrays.
 

@@ -20,7 +20,7 @@ Territory codes follow the **CISAC Territory Information System (TIS)**. They ap
 - `parties[].territories[].territory.include[]` / `exclude[]` (collection scope)
 - `parties[].relinquishment.scope.territories` (PWR relinquishment)
 
-**Ownership (`shareTypes[].type: "own"`)** must use empty `include` and `exclude` arrays — not TIS-scoped. See [Territories & Shares](/docs/territories-shares).
+**Ownership (`shareTypes[].type: "own"`)** must use empty `include` and `exclude` arrays. It is not TIS-scoped. See [Territories & Shares](/docs/territories-shares).
 
 ---
 
@@ -32,11 +32,11 @@ The machine-readable lookup table is published at:
 
 | Field | Value |
 |---|---|
-| Source | CISAC TIS database export — 241 territories |
+| Source | CISAC TIS database export (241 territories) |
 | Set key | `sets.tisNumericCodes` |
 | Schema | Enums injected into [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) |
 
-Example — check whether a code is in the published set:
+Example of checking whether a code is in the published set:
 
 ```js
 const lookupUrl =

@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Added
+
+- MIT licence (`LICENSE`, `"license": "MIT"` in `package.json`). The parser is free to use, including commercial use.
+- README: install straight from GitHub without a token, `npm install github:ALVDIGITAL/cwr-json-parser#semver:^1.5`.
+
 ## [1.6.0] - 2026-12-09
 
 ### Added

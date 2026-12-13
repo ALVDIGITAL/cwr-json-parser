@@ -21,7 +21,7 @@ title: Work Metadata
 | `flags`       | object | O   | Boolean indicators from the registration record                                                                                            |
 | `titles`      | array  | O   | All titles for the work (original, alternate, non-Roman)                                                                                   |
 | `identifiers` | array  | O   | One `{ iswc: string[] }` entry plus namespaced triples (submitter, society, publisher)                                                     |
-| `parties`     | array  | O   | **Ownership chain** — writers and publishers with hierarchical `representedBy` nesting and per-territory shares (ownership and collection) |
+| `parties`     | array  | O   | **Ownership chain**: writers and publishers with hierarchical `representedBy` nesting and per-territory shares (ownership and collection) |
 | `recordings`  | array  | O   | Commercial recordings (ISRC, album, label, release date)                                                                                   |
 
 ***
@@ -30,8 +30,8 @@ title: Work Metadata
 
 Shares are represented inside `parties[].territories[]`:
 
-- `shareTypes[].type: "own"` — ownership from `SPU`/`OPU`/`SWR`/`OWR` (empty TIS scope, not territory-coded)
-- `shareTypes[].type: "coll"` — collection percentages for that territory
+- `shareTypes[].type: "own"`: ownership from `SPU`/`OPU`/`SWR`/`OWR` (empty TIS scope, not territory-coded)
+- `shareTypes[].type: "coll"`: collection percentages for that territory
 
 See [Interested Parties](/docs/interested-parties) and [Territories & Shares](/docs/territories-shares).
 

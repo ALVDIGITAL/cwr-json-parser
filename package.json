@@ -2,6 +2,7 @@
   "name": "@alvdigital/cwr-json-parser",
   "version": "1.5.7",
   "description": "Framework-agnostic CWR to canonical JSON parser",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

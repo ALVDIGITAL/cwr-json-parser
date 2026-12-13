@@ -17,9 +17,9 @@ title: Changelog
 
 | Change type | Affects your integration? |
 |---|---|
-| **Format** (new `works[]` fields, renamed properties, new required fields) | **Yes** — plan migration; we will announce here in advance |
-| **Documentation** (terminology, pipeline description, examples) | **No** — same JSON output |
-| **Validation** (stricter JSON Schema, lookup tables, semantic rules) | **Maybe** — same field shapes; hand-edited JSON may fail where it previously passed |
+| **Format** (new `works[]` fields, renamed properties, new required fields) | **Yes**. Plan a migration; we will announce it here in advance. |
+| **Documentation** (terminology, pipeline description, examples) | **No**. The JSON output stays the same. |
+| **Validation** (stricter JSON Schema, lookup tables, semantic rules) | **Maybe**. Field shapes stay the same, but hand-edited JSON may fail where it previously passed. |
 
 Integrators (including downstream export pipelines) should treat this page as the source of truth for format and validation changes. Contact the SPF committee for advance notice of any planned format revision.
 
@@ -43,7 +43,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-12-13 — Documentation errata (no format bump)
+## 2026-12-13: Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `7`.
 
@@ -63,7 +63,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-12-09 — Field limits for `strictEdi = "yes"` (no format bump)
+## 2026-12-09: Field limits for `strictEdi = "yes"` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `6`.
 
@@ -73,7 +73,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-12-07 — Optional `header.conventions.strictEdi` (no format bump)
+## 2026-12-07: Optional `header.conventions.strictEdi` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. Additive optional field. Every file that validated before still validates. A validator that has not picked up this schema rejects files that include `strictEdi`. Document revision `5`.
 
@@ -85,7 +85,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-12-07 — Unknown `ipi` and `releaseDate` are `""` (no format bump)
+## 2026-12-07: Unknown `ipi` and `releaseDate` are `""` (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. The schema accepts `""` for `ipi` and `releaseDate`; nothing else in the schema or lookup table changes. Every file that validated before still validates. Document revision `4`. Supersedes the `ipi` and `releaseDate` rules of the 2026-12-06 entry.
 
@@ -97,7 +97,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-12-06 — Documentation errata (no format bump)
+## 2026-12-06: Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `3`.
 
@@ -113,7 +113,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-11-27 — Documentation errata (no format bump)
+## 2026-11-27: Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `2`.
 
@@ -121,7 +121,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-11-12 — Documentation errata (no format bump)
+## 2026-11-12: Documentation errata (no format bump)
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `1`.
 
@@ -158,7 +158,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-10-23 — Optional `tags` on header and messages
+## 2026-10-23: Optional `tags` on header and messages
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. Not mapped from CWR EDI. The sender sets the tags on the JSON file.
 
@@ -166,7 +166,7 @@ The format number is public when the changelog entry for that number is the rele
 - Each tag is `{ "name": "custom", "value": ["example"] }`. `name` is required. `value` is a string array with at least one string.
 - Same object already used on recordings and releases.
 
-## 2026-10-19 — Identifier placement clarification
+## 2026-10-19: Identifier placement clarification
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. Supersedes the `works[].iswc` and `works[].isrc` placement in the "Format 1.0.1 identifiers" entry below.
 
@@ -177,7 +177,7 @@ The format number is public when the changelog entry for that number is the rele
 - `P` with a 13-digit EAN is its own recording, `{ "releases": [{ "ean": ["..."] }] }`. It is not attached to other recordings.
 - `V` is not mapped.
 
-## 2026-10-19 — Format 1.0.1 identifiers
+## 2026-10-19: Format 1.0.1 identifiers
 
 > Format bump. Schema filename stays `cwr-json-schema-v1.0.schema.json`. ISWC and unmatched ISRC placement is superseded by the "Identifier placement clarification" entry above.
 
@@ -189,7 +189,7 @@ The format number is public when the changelog entry for that number is the rele
 - Schema accepts dotted `T-NNN.NNN.NNN-C`, compact `TNNNNNNNNNC`, and intermediate `T-NNNNNNNNN-C`. Converters should write dotted ISO.
 - Optional `tags` on recordings and releases: `{ "name": "mood", "value": ["happy", "fun"] }`. Not mapped from CWR EDI.
 
-## 2026-10-14 — Optional `header.conventions`
+## 2026-10-14: Optional `header.conventions`
 
 > Additive optional field on CWR-JSON v1.0. Files without `conventions` stay valid. A validator that has not picked up this schema rejects files that include it.
 
@@ -199,7 +199,7 @@ The format number is public when the changelog entry for that number is the rele
 - When `conventions` is present, both fields are required.
 - Not mapped from the CWR `HDR` record. The sender sets it on the JSON file.
 
-## 2026-07-26 — ACK support (format additive)
+## 2026-07-26: ACK support (format additive)
 
 > **Additive only.** Existing `nwr`/`rev` shapes unchanged. `MessageType` gains `"ack"`; optional ACK fields and richer `msgs[]` properties documented.
 
@@ -215,7 +215,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-30 — `XRF` identifiers (superseded)
+## 2026-06-30: `XRF` identifiers (superseded)
 
 > **No change to CWR-JSON format `1.0.0` object shapes.** `works[].identifiers[]` gains rows from `XRF` records; JSON Schema `identifierSources` enum widened.
 >
@@ -234,7 +234,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-22 — Collection territory merging rules (no format bump)
+## 2026-06-22: Collection territory merging rules (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` field shapes.** Rules for collection territories and sub-publisher chains.
 
@@ -244,7 +244,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-17 — Society code normalization (no format bump)
+## 2026-06-17: Society code normalization (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` field shapes.**
 
@@ -254,7 +254,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-15 — Validation 1.1.2 (no format bump)
+## 2026-06-15: Validation 1.1.2 (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` field shapes.**
 
@@ -264,7 +264,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-03 — Validation UX & normalization (no format bump)
+## 2026-06-03: Validation UX & normalization (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` field shapes.** Validation ergonomics and optional pre-validation cleanup.
 
@@ -276,7 +276,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-03 — Validation 1.1.0 (no format bump)
+## 2026-06-03: Validation 1.1.0 (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` field shapes.** Stricter JSON Schema and semantic validation only.
 
@@ -288,7 +288,7 @@ The format number is public when the changelog entry for that number is the rele
 
 ---
 
-## 2026-06-03 — Documentation errata (no format bump)
+## 2026-06-03: Documentation errata (no format bump)
 
 > **No change to CWR-JSON format `1.0.0` output.** Specification and validation documentation only.
 
@@ -298,12 +298,12 @@ The format number is public when the changelog entry for that number is the rele
 **Ownership vs collection territory placement** (see [Territories & Shares](/docs/territories-shares))
 - **`shareTypes[].type: "own"`** (from `SWR` / `OWR` / `SPU` / `OPU`) is **not** scoped to TIS codes. It is stored in a `territories[]` entry with `territory.include: []` and `territory.exclude: []`.
 - **`shareTypes[].type: "coll"`** (from `SWT` / `OWT` / `SPT` / `OPT`) **is** scoped to TIS include/exclude on the same or separate `territories[]` entries.
-- **Sub-publishers** (`SE`, `AM`, `PA`) do **not** carry ownership shares in JSON — only **original publishers** (`E`) carry `own`. Sub-publishers may have `coll` territories only.
+- **Sub-publishers** (`SE`, `AM`, `PA`) do **not** carry ownership shares in JSON. Only **original publishers** (`E`) carry `own`. Sub-publishers may have `coll` territories only.
 - Integrators must not assume `own` and `coll` share the same `territory.include` array, or that sub-publishers mirror `SPU` ownership percentages.
 
 ---
 
-## Format 1.0.0 — Initial Release
+## Format 1.0.0: Initial Release
 
 > First public specification release for CWR-JSON (format `1.0.0`).
 >
@@ -311,7 +311,7 @@ The format number is public when the changelog entry for that number is the rele
 
 **Format**
 - JSON encoding of **CWR 2.x** work-registration records (primary target: **CWR 2.2 Revision 3** EDI)
-- JSON Schema: [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) — published JSON Schema for format 1.0
+- JSON Schema: [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json), the published JSON Schema for format 1.0
 - Lookup table: [cwr_lookup_data_types_v1.0_r0.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/lookups/cwr_lookup_data_types_v1.0_r0.json)
 - Optional root `$schema` (since removed)
 

@@ -6,11 +6,19 @@ The package ships **dual ESM and CommonJS** builds with conditional `exports`, s
 
 ## Install
 
-From GitHub Packages (recommended for apps):
+From GitHub, no token or registry setup needed (installs the newest `1.x` release tag):
+
+```bash
+npm install github:ALVDIGITAL/cwr-json-parser#semver:^1.5
+```
+
+From GitHub Packages (needs a GitHub token with `read:packages` and the `@alvdigital` scope in `.npmrc`):
 
 ```bash
 npm install @alvdigital/cwr-json-parser
 ```
+
+Both install the package as `@alvdigital/cwr-json-parser`, so imports are the same.
 
 From a Git URL (e.g. `"github:ALVDIGITAL/cwr-json-parser"` in `package.json`): the published commit must include the compiled `dist/` folder. After changing `src/`, run `npm run build` and commit `dist/` before pushing.
 
@@ -156,3 +164,7 @@ Compiled output is written to `dist/`. Registry installs receive `dist/` and `sr
 ## Migrating from 1.1.x (Vue / Quasar Playground)
 
 See [MIGRATION-VUE.md](guides/MIGRATION-VUE.md) for removing Vite bridges, sourcemap strip scripts, and deep `dist/cwr-sdk` imports.
+
+## License
+
+[MIT](LICENSE). Free to use, including in commercial software.

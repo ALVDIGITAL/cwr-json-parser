@@ -57,7 +57,7 @@ The `header` object is derived from the CWR `HDR` record. Converters map these f
 | `senderName`       | string | O   | `SenderName`       | Legal name of the sending entity                                                                   |
 | `creationDate`     | string | O   | `CreationDate`     | Format: `YYYYMMDD`                                                                                 |
 | `creationTime`     | string | O   | `CreationTime`     | Format: `HHMMSS`                                                                                   |
-| `version`          | string | O   | `Version`          | **CWR EDI version** from the source file (e.g. `"2.1"`, `"2.2"`) — not the CWR-JSON format version |
+| `version`          | string | O   | `Version`          | **CWR EDI version** from the source file (e.g. `"2.1"`, `"2.2"`), not the CWR-JSON format version |
 | `softwarePackage`  | string | O   | `SoftwarePackage`  | Software that generated the source file                                                            |
 | `conventions`      | object | O   | —                  | File-level writer and publisher representation, and whether the file follows CWR EDI limits. Not mapped from `HDR`. Set on the JSON file. |
 | `tags`             | array  | O   | —                  | File-level tags. `{ name, value[] }`. Not mapped from `HDR`. Set on the JSON file.                 |
@@ -224,17 +224,17 @@ All field values follow these type rules:
 | D    | string    | Date format `YYYYMMDD`. An unknown `releaseDate` (CWR date blank or `00000000`) is `""`. Omit other optional dates when unknown. Write a mandatory unknown date as `"00000000"`. |
 | N    | number    | Decimal percentage, e.g., `50.00`. Omit if null and optional.                                                      |
 | T    | string    | Time/duration format `HHMMSS` (24-hour). Omit if null and optional.                                                |
-| L    | string    | Lookup value. Valid values from a code table — see [Role Codes & related tables](/docs/role-codes-rights-title-types). |
+| L    | string    | Lookup value. Valid values from a code table. See [Role Codes & related tables](/docs/role-codes-rights-title-types). |
 
 ### Optional fields
 
-Optional fields (Req = **O**) **must be omitted** from the JSON object if they have no value — do not include them as `null`. Two fields are the exception: a party's `ipi` and a release's `releaseDate` are written as `""` when the CWR value is blank or zero-filled.
+Optional fields (Req = **O**) **must be omitted** from the JSON object if they have no value. Do not include them as `null`. Two fields are the exception: a party's `ipi` and a release's `releaseDate` are written as `""` when the CWR value is blank or zero-filled.
 
 ```jsonc
-// ✅ Correct — omit optional fields with no value
+// ✅ Correct: omit optional fields with no value
 { "senderIdentifier": "EMI", "creationDate": "20260101" }
 
-// ❌ Wrong — do not include null optional fields
+// ❌ Wrong: do not include null optional fields
 { "senderIdentifier": "EMI", "creationDate": "20260101", "characterSet": null }
 ```
 

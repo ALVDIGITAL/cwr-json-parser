@@ -40,7 +40,7 @@ The **CWR-JSON Playground** solves this friction by providing a web-based, zero-
 ### 📁 Predefined CWR Business Cases
 
 **Interactive Blueprints:** If you do not have a CWR file on hand, you can explore a curated library of predefined industry business cases.
-**Real-World Scenarios:** Visually inspect how different publishing arrangements—such as original work registrations, modifications, complex share splits, co-publishing deals, and multi-territory administration agreements—are structured across different CWR record types (e.g., HDR, NWR, SPU, OPU).
+**Real-World Scenarios:** Visually inspect how different publishing arrangements (such as original work registrations, modifications, complex share splits, co-publishing deals, and multi-territory administration agreements) are structured across different CWR record types (e.g., HDR, NWR, SPU, OPU).
 **Educational Sandbox:** Learn the anatomy of CWR workflows without having to sort through hundreds of pages of dense documentation manuals.
 
 ### ✅ JSON Schema Validation

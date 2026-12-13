@@ -6,7 +6,7 @@ category:
 content:
   excerpt: >-
     **CWR-JSON** is a JSON encoding of the [Common Works Registration
-    (CWR)](https://www.cisac.org/formats) format — the global standard for
+    (CWR)](https://www.cisac.org/formats) format, the global standard for
     registering musical works between publishers and collecting societies (PROs
     / MROs).  It preserves the full semantics of CWR EDI while replacing
     fixed-width ASCII records with a structured, human-readable JSON document.

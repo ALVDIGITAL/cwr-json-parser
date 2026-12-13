@@ -19,12 +19,12 @@ Territory entries appear in `parties[].territories[]` (v1.0). **Collection** sha
 
 | `shareTypes[].type` | CWR source records | TIS on `territory` |
 | ------------------- | ------------------ | ------------------ |
-| `"own"`             | `SWR`, `OWR`, `SPU`, `OPU` | **None** — always `include: []`, `exclude: []` |
-| `"coll"`            | `SWT`, `OWT`, `SPT`, `OPT` | **Yes** — `include` / `exclude` from the territory record |
+| `"own"`             | `SWR`, `OWR`, `SPU`, `OPU` | **None**. Always `include: []`, `exclude: []` |
+| `"coll"`            | `SWT`, `OWT`, `SPT`, `OPT` | **Yes**. `include` / `exclude` from the territory record |
 
 Converters must keep these in **separate** `territories[]` entries when both exist. Do not merge `own` into a collection row that carries TIS codes such as `2136` (World).
 
-**Sub-publishers** (`SE`, `AM`, `PA`) carry only **`coll`** territories (from `SPT` / `OPT`). They must not carry `shareTypes[].type: "own"` in v1.0 — only **original publishers** (`role: "E"`) and **writers** carry ownership shares.
+**Sub-publishers** (`SE`, `AM`, `PA`) carry only **`coll`** territories (from `SPT` / `OPT`). They must not carry `shareTypes[].type: "own"` in v1.0. Only **original publishers** (`role: "E"`) and **writers** carry ownership shares.
 
 ***
 
@@ -156,7 +156,7 @@ A recipient that imports collection shares for selected territories picks the en
 ]
 ```
 
-Sub-publisher (`SE`) — collection only:
+Sub-publisher (`SE`), collection only:
 
 ```json
 "territories": [

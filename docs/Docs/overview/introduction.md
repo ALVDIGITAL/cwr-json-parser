@@ -20,7 +20,7 @@ title: Introduction
 
 # CWR-JSON
 
-**CWR-JSON** is a JSON encoding of the <Anchor target="_blank" href="https://www.alv-software.com/cwr/">Common Works Registration (CWR)</Anchor> format — the global standard for registering musical works between publishers and collecting societies (PROs / MROs).
+**CWR-JSON** is a JSON encoding of the <Anchor target="_blank" href="https://www.alv-software.com/cwr/">Common Works Registration (CWR)</Anchor> format, the global standard for registering musical works between publishers and collecting societies (PROs / MROs).
 
 It preserves the full semantics of CWR EDI while replacing fixed-width ASCII records with a structured, human-readable JSON document. The result is a format that can be validated with JSON Schema, consumed directly by REST APIs, and read without a CWR parser.
 
@@ -34,12 +34,12 @@ It preserves the full semantics of CWR EDI while replacing fixed-width ASCII rec
 
 CWR EDI has served the industry since the 1990s. Its fixed-width record format is proven but difficult to work with:
 
-- No native validation tooling — parsers must be hand-built per record type
+- No native validation tooling, so parsers must be hand-built per record type
 - Fixed column offsets are brittle and error-prone
 - Opaque to anyone without a CWR spec in hand
 - Incompatible with modern REST/JSON API infrastructure
 
-CWR-JSON solves all four problems while remaining a **lossless representation** of the source data — nothing is dropped, simplified, or inferred.
+CWR-JSON solves all four problems while remaining a **lossless representation** of the source data. Nothing is dropped, simplified, or inferred.
 
 ---
 
@@ -52,7 +52,7 @@ A CWR-JSON file contains:
 | `header` | File-level metadata from the CWR `HDR` record (sender, dates, CWR version, software) |
 | `header.conventions` | Optional. How the file represents writers and publisher shares, and whether it follows CWR EDI limits (`strictEdi`). Supplied by the sender, not mapped from CWR EDI |
 | `header.tags`, `works[].messages.tags`, `recordings[].tags`, `releases[].tags` | Optional `{ name, value[] }` labels. Supplied by the sender, not mapped from CWR EDI |
-| `works[].titles` | All titles — original, alternate, non-Roman |
+| `works[].titles` | All titles: original, alternate, non-Roman |
 | `works[].identifiers` | One `{ iswc: string[] }` entry, plus `{ type, value, source? }` entries for the submitter work number (`NWR`/`REV`) and `XRF` cross-references |
 | `works[].parties` | Ownership chain: writers → original publishers → sub-publishers; `own` shares without TIS scope, `coll` shares per TIS |
 | `works[].recordings` | Commercial recordings (ISRC, album, label, release date) |
@@ -71,8 +71,8 @@ The format is the same whether a file is converted from CWR EDI or written direc
 
 | Standard | Relationship |
 |---|---|
-| **CWR 2.x** (through **2.2 Rev3**) | Source EDI format — CWR-JSON is a JSON encoding of CWR registration data |
-| **CAF-JSON** | Sibling format — Common Agreement Format in JSON (agreements/shares between publishers and societies) |
+| **CWR 2.x** (through **2.2 Rev3**) | Source EDI format. CWR-JSON is a JSON encoding of CWR registration data |
+| **CAF-JSON** | Sibling format: Common Agreement Format in JSON (agreements/shares between publishers and societies) |
 | **ISWC (ISO 15707)** | Work identifier in `works[].identifiers[]` as `{ iswc: string[] }`, written as `T-NNN.NNN.NNN-C` |
 | **TIS Numeric Codes** | Territory identifier system used in `parties[].territories[]` |
 | **IPI Name/Base Numbers** | Interested Party identifier used in `parties[].ipi` |

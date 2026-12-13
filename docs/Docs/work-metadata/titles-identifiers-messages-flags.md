@@ -20,7 +20,7 @@ The `titles` array contains all title entries for the work. Each element comes f
 | Field      | Type   | Req | Description                                                                          |
 | ---------- | ------ | --- | ------------------------------------------------------------------------------------ |
 | `value`    | string | M   | The title text                                                                       |
-| `type`     | string | O   | CWR title type code — see [Title Types](/docs/role-codes-rights-title-types#title-types) |
+| `type`     | string | O   | CWR title type code. See [Title Types](/docs/role-codes-rights-title-types#title-types) |
 | `language` | string | O   | ISO language code (e.g., `"JA"`, `"ZH"`, `"KO"`). Present on `NAT` titles only.      |
 
 ## Sources

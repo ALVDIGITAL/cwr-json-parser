@@ -90,7 +90,7 @@ ISRC and EAN are not identifier entries. They are string arrays on `recordings[]
 
 ## What to validate
 
-Validate every complete CWR-JSON file (the full v1.0 envelope, including `messages.schema` and `messages.schemaDescription` on each work) against the [published JSON Schema](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json). For a complete check, also apply the semantic rules listed below — JSON Schema alone does not cover all business rules.
+Validate every complete CWR-JSON file (the full v1.0 envelope, including `messages.schema` and `messages.schemaDescription` on each work) against the [published JSON Schema](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json). For a complete check, also apply the semantic rules listed below. JSON Schema alone does not cover all business rules.
 
 ---
 
@@ -139,7 +139,7 @@ AJV-only validation does not run the semantic rules below (territory overlap, su
 
 ## Structural vs semantic validation
 
-**JSON Schema (structural + lookups)** — enforced via AJV against the published schema:
+**JSON Schema (structural + lookups)**, enforced via AJV against the published schema:
 
 - Required fields, types, closed objects (`additionalProperties: false` on the root, `header`, works, identifiers, shares, recordings, releases)
 - Required on every work: `messages`, with `messages.schema` and `messages.schemaDescription`
@@ -151,7 +151,7 @@ AJV-only validation does not run the semantic rules below (territory overlap, su
 - Share percentages `0`–`100`
 - **Conditional:** `own` territories must have empty TIS `include` / `exclude`
 
-**Semantic pass** — after JSON Schema, in strict mode:
+**Semantic pass**, after JSON Schema, in strict mode:
 
 | Rule ID | Rule |
 |---|---|
@@ -162,7 +162,7 @@ AJV-only validation does not run the semantic rules below (territory overlap, su
 | `ID_UNIQUE_SUBMITTER` | Across all `works[]` in one file, no two works may have a `works[].identifiers[]` entry with `type: "submitterWorkId"` and the same `value`. Only `value` is compared (`source` is ignored). Corresponds to the CWR EDI field `SubmitterWorkNumber` |
 | `TIS_UNKNOWN` | Unknown TIS (when not caught by schema enum) |
 
-**Optional normalization** — a receiver may apply these fixes before validating files from other senders. Strict checks on your own output should skip it:
+**Optional normalization**: a receiver may apply these fixes before validating files from other senders. Strict checks on your own output should skip it:
 
 - Recognized ISWC → dotted `T-NNN.NNN.NNN-C`
 - Split combined `own`/`coll` territory rows

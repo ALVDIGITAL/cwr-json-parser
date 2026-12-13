@@ -18,7 +18,7 @@ privacy:
 slug: two-way-conversion
 title: CWR two-way conversion
 ---
-# NWR / REV — Work Registration Header
+# NWR / REV: Work Registration Header
 
 The `NWR` and `REV` records are the root of every CWR transaction.
 
@@ -42,7 +42,7 @@ The `NWR` and `REV` records are the root of every CWR transaction.
 
 ---
 
-# XRF — Work ID Cross Reference
+# XRF: Work ID Cross Reference
 
 CWR 2.2 **`XRF`** records carry additional work identifiers (society work numbers, ISWC/ISRC cross-refs, submitter IDs).
 
