@@ -3090,6 +3090,7 @@ function buildWorkModel(lines) {
   const otherRegistry = new PublisherRegistry();
   let currentPublisherBlock = "submitter";
   let currentPublisherChain = null;
+  let currentPublisherParty = null;
   let currentWriterGroup = null;
   let currentWriterBlock = "controlled";
   const chainsForBlock = /* @__PURE__ */ __name((block) => block === "submitter" ? model.submitterPublisherChains : model.otherPublisherChains, "chainsForBlock");
@@ -3149,6 +3150,7 @@ function buildWorkModel(lines) {
       chains.push(chain2);
       registry.addChain(chain2);
       currentPublisherChain = chain2;
+      currentPublisherParty = party2;
       return;
     }
     if (["SE", "AM", "PA"].includes(role) && currentPublisherChain) {
@@ -3159,11 +3161,13 @@ function buildWorkModel(lines) {
       );
       if (existing) {
         registry.addChain(currentPublisherChain);
+        currentPublisherParty = existing;
         return;
       }
       const sub = createPublisherParty(obj, type, currentPublisherChain.sequence);
       currentPublisherChain.party.representedBy.push(sub);
       registry.addChain(currentPublisherChain);
+      currentPublisherParty = sub;
       return;
     }
     const party = createPublisherParty(obj, type, sequence);
@@ -3171,7 +3175,13 @@ function buildWorkModel(lines) {
     chains.push(chain);
     registry.addChain(chain);
     currentPublisherChain = chain;
+    currentPublisherParty = party;
   }, "handleSpuOpu");
+  const isCurrentPublisherParty = /* @__PURE__ */ __name((ip) => {
+    if (!currentPublisherParty || !ip.trim()) return false;
+    const key = ip.trim();
+    return currentPublisherParty.partyId === key || normalizePartyKey(currentPublisherParty.partyId) === normalizePartyKey(key);
+  }, "isCurrentPublisherParty");
   const applyPublisherTerritory = /* @__PURE__ */ __name((block, obj, recordType) => {
     const ip = obj.InterestedPartyNumber || "";
     const incl = obj.InclusionExclusionIndicator === "I";
@@ -3180,7 +3190,7 @@ function buildWorkModel(lines) {
     const defaultSociety = obj.PRAffiliationSociety || obj.MRAffiliationSociety || obj.SRAffiliationSociety;
     const collShares = parseShares(obj, "PRCollectionShare", "MRCollectionShare", "SRCollectionShare");
     const registry = registryForBlock(block);
-    let target = registry.resolveByKey(ip) || (currentPublisherChain ? registry.activePartyOnChain(currentPublisherChain) : null);
+    const target = (isCurrentPublisherParty(ip) ? currentPublisherParty : null) || registry.resolveByKey(ip) || (currentPublisherChain ? registry.activePartyOnChain(currentPublisherChain) : null);
     if (!target) return;
     upsertCollectionTerritory(target, {
       incl,

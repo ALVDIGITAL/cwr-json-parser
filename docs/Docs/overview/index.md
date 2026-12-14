@@ -18,12 +18,31 @@ privacy:
 slug: overview
 title: CWR-JSON Specification
 ---
-<Callout icon="📥" theme="info">
-  ### Latest schema
-  Format `1.0.1`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
-
-  This file is the current published schema. The filename stays `v1.0` for every `1.0.x` release. Same download on [CWR-JSON Schema](/docs/cwr-json-schema).
-</Callout>
+<HTMLBlock>{`
+<style>
+  .cwrj-home-buttons a { transition: transform .15s ease, box-shadow .15s ease; }
+  .cwrj-home-buttons a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, .12); }
+</style>
+<div class="cwrj-home-buttons" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 8px 0 24px;">
+  <a href="/docs/cwr-json-schema" target="_blank" rel="noopener noreferrer" style="display: block; flex: 0 1 calc(50% - 8px); min-width: 260px; border-radius: 14px;">
+    <img src="https://raw.githubusercontent.com/ALVDIGITAL/cwr-json-parser/main/docs/assets/home/schema-download.jpg" alt="CWR-JSON Schema download" style="display: block; width: 100%; height: auto; margin: 0; border: 0;" />
+  </a>
+  <a href="/docs/ai-coding-prompts" style="display: block; flex: 0 1 calc(50% - 8px); min-width: 260px; border-radius: 14px;">
+    <img src="https://raw.githubusercontent.com/ALVDIGITAL/cwr-json-parser/main/docs/assets/home/ai-prompts.jpg" alt="AI Prompts for Coding" style="display: block; width: 100%; height: auto; margin: 0; border: 0;" />
+  </a>
+  <a href="https://cwr.alvdev.com/#/" target="_blank" rel="noopener noreferrer" style="display: block; flex: 0 1 calc(50% - 8px); min-width: 260px; border-radius: 14px;">
+    <img src="https://raw.githubusercontent.com/ALVDIGITAL/cwr-json-parser/main/docs/assets/home/playground.jpg" alt="CWR-JSON Playground" style="display: block; width: 100%; height: auto; margin: 0; border: 0;" />
+  </a>
+  <a href="GOOGLE_SHEET_URL" target="_blank" rel="noopener noreferrer" style="display: block; flex: 0 1 calc(50% - 8px); min-width: 260px; border-radius: 14px;">
+    <img src="https://raw.githubusercontent.com/ALVDIGITAL/cwr-json-parser/main/docs/assets/home/google-sheet.jpg" alt="Google Sheet for CWR-JSON" style="display: block; width: 100%; height: auto; margin: 0; border: 0;" />
+  </a>
+  <!--
+  <a href="/reference" style="display: block; flex: 0 1 calc(50% - 8px); min-width: 260px; border-radius: 14px;">
+    <img src="https://raw.githubusercontent.com/ALVDIGITAL/cwr-json-parser/main/docs/assets/home/api.jpg" alt="CWR-JSON API" style="display: block; width: 100%; height: auto; margin: 0; border: 0;" />
+  </a>
+  -->
+</div>
+`}</HTMLBlock>
 
 Please click at the bottom right to follow-through to the Introduction or jump directly to the Work metadata, Interested Parties or Sound recording sections below.
 

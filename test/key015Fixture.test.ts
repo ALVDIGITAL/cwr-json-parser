@@ -92,4 +92,36 @@ describe('SPU sibling dedupe regressions', () => {
     const allE = collectParties(parties).filter((p) => p.partyId === 'P00000006');
     assert.equal(allE.length, 2);
   });
+
+  const collOf = (party: Party) =>
+    (party.territories || [])
+      .filter((t) => t.shareTypes?.some((st) => st.type === 'coll'))
+      .map((t) => ({
+        include: t.territory?.include,
+        shares: t.shareTypes
+          ?.find((st) => st.type === 'coll')
+          ?.shares?.map((s) => s.value),
+      }));
+
+  it('KEY008 gives the repeated sub-publisher its SPT in each chain', () => {
+    const result = parseCwr(readFixture('BC-key008.V22'));
+    const allB = collectParties(result.works[0].parties || []).filter(
+      (p) => p.partyId === 'P00000002'
+    );
+    assert.equal(allB.length, 2);
+    for (const b of allB) {
+      assert.deepEqual(collOf(b), [{ include: ['2136'], shares: [25, 50, 50] }]);
+    }
+  });
+
+  it('KEY044 gives the repeated sub-publisher its SPT in each chain', () => {
+    const result = parseCwr(readFixture('BC-key044.V22'));
+    const allE = collectParties(result.works[0].parties || []).filter(
+      (p) => p.partyId === 'P00000006'
+    );
+    assert.equal(allE.length, 2);
+    for (const e of allE) {
+      assert.deepEqual(collOf(e), [{ include: ['0056'], shares: [25, 50, 50] }]);
+    }
+  });
 });

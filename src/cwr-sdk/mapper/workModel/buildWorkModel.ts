@@ -45,6 +45,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
   const otherRegistry = new PublisherRegistry();
   let currentPublisherBlock: PublisherBlock = 'submitter';
   let currentPublisherChain: PublisherChain | null = null;
+  let currentPublisherParty: PartyNode | null = null;
   let currentWriterGroup: WriterGroup | null = null;
   let currentWriterBlock: 'controlled' | 'other' = 'controlled';
 
@@ -125,6 +126,7 @@ export function buildWorkModel(lines: string[]): WorkModel {
       chains.push(chain);
       registry.addChain(chain);
       currentPublisherChain = chain;
+      currentPublisherParty = party;
       return;
     }
 
@@ -137,11 +139,13 @@ export function buildWorkModel(lines: string[]): WorkModel {
       );
       if (existing) {
         registry.addChain(currentPublisherChain);
+        currentPublisherParty = existing;
         return;
       }
       const sub = createPublisherParty(obj, type, currentPublisherChain.sequence);
       currentPublisherChain.party.representedBy.push(sub);
       registry.addChain(currentPublisherChain);
+      currentPublisherParty = sub;
       return;
     }
 
@@ -150,6 +154,16 @@ export function buildWorkModel(lines: string[]): WorkModel {
     chains.push(chain);
     registry.addChain(chain);
     currentPublisherChain = chain;
+    currentPublisherParty = party;
+  };
+
+  const isCurrentPublisherParty = (ip: string) => {
+    if (!currentPublisherParty || !ip.trim()) return false;
+    const key = ip.trim();
+    return (
+      currentPublisherParty.partyId === key ||
+      normalizePartyKey(currentPublisherParty.partyId) === normalizePartyKey(key)
+    );
   };
 
   const applyPublisherTerritory = (
@@ -165,8 +179,10 @@ export function buildWorkModel(lines: string[]): WorkModel {
       obj.PRAffiliationSociety || obj.MRAffiliationSociety || obj.SRAffiliationSociety;
     const collShares = parseShares(obj, 'PRCollectionShare', 'MRCollectionShare', 'SRCollectionShare');
 
+    // The same IP may sit in several chains; an SPT/OPT belongs to the SPU/OPU just before it.
     const registry = registryForBlock(block);
-    let target =
+    const target =
+      (isCurrentPublisherParty(ip) ? currentPublisherParty : null) ||
       registry.resolveByKey(ip) ||
       (currentPublisherChain ? registry.activePartyOnChain(currentPublisherChain) : null);
 
