@@ -11,7 +11,7 @@ position: 10
 privacy:
   view: public
 slug: ai-coding-prompt
-title: AI Coding Prompt for CWR-JSON
+title: AI Coding Prompts
 ---
 This page is informative. The prompts tell a coding agent (Claude Code, Cursor, Codex, …) to read the live specification and build from it; where a prompt and the specification pages differ, the specification pages win.
 

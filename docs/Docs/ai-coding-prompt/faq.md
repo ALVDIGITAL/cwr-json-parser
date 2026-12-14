@@ -13,7 +13,7 @@ position: 0
 privacy:
   view: public
 slug: faq
-title: Integrator FAQ
+title: Developer FAQ
 ---
 This page is informative. Each answer links to the section that defines the rule; where the two differ, the linked section wins.
 
