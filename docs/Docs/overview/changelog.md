@@ -47,8 +47,8 @@ The format number is public when the changelog entry for that number is the rele
 
 > Format `1.0.1`. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table. Specification text only. Document revision `7`.
 
-- [Integrator FAQ](/docs/faq): new informative page with short answers for systems that write or read CWR-JSON, each linked to its rule.
-- [AI Coding Prompt for CWR-JSON](/docs/ai-coding-prompt): new informative page with copy-paste prompts for coding agents that build a native CWR-JSON exporter or importer.
+- [Developer FAQ](/docs/faq): new informative page with short answers for systems that write or read CWR-JSON, each linked to its rule.
+- [AI Coding Prompts](/docs/ai-coding-prompts): new informative page with copy-paste prompts for coding agents that build a native CWR-JSON exporter or importer.
 - [Getting Started](/docs/getting-started): a second route, a native export or import built by an AI coding agent from the ready-made prompts.
 - [Header Metadata](/docs/header-metadata#sender-identifier): `senderIdentifier` is a publisher's or writer's 11-digit IPI Name Number, or `SO` / `AA` + `000000` + society code. One sender per file.
 - [Header Metadata](/docs/header-metadata#publishershare): with `summed`, an `E` repeated under several writers with the same `own` values is one share; with `perWriterChain`, each copy is a share. An `E` that appears once, including at the top level, has one share under either value.

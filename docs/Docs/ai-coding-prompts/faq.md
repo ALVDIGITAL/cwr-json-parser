@@ -8,7 +8,7 @@ content:
     Short answers for systems that write or read CWR-JSON, with links to the
     sections that define each rule.
 parent:
-  uri: ai-coding-prompt
+  uri: ai-coding-prompts
 position: 0
 privacy:
   view: public

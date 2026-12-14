@@ -63,7 +63,7 @@ Territorial **collection** data from `SWT` / `OWT` / `SPT` / `OPT` records is re
 
 Format `1.0.1` does not carry performers (CWR `PER` records); see [Sound Recordings](/docs/sound-recordings#performers).
 
-The format is the same whether a file is converted from CWR EDI or written directly from a sender's own system. Questions that come up when writing or reading files directly are answered in the [Integrator FAQ](/docs/faq).
+The format is the same whether a file is converted from CWR EDI or written directly from a sender's own system. Questions that come up when writing or reading files directly are answered in the [Developer FAQ](/docs/faq).
 
 ---
 

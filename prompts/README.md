@@ -6,7 +6,7 @@ analyses the system it runs in, asks the questions only a person can answer, and
 the code. Neither prompt depends on a language or framework.
 
 Both prompts are also published, ready to copy, on the
-[AI Coding Prompt for CWR-JSON](https://cwr-json.readme.io/docs/ai-coding-prompt) page of the specification.
+[AI Coding Prompts](https://cwr-json.readme.io/docs/ai-coding-prompts) page of the specification.
 
 | Prompt | Builds | Status |
 | --- | --- | --- |

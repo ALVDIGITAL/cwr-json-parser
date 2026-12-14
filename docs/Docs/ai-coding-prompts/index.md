@@ -10,7 +10,7 @@ content:
 position: 10
 privacy:
   view: public
-slug: ai-coding-prompt
+slug: ai-coding-prompts
 title: AI Coding Prompts
 ---
 This page is informative. The prompts tell a coding agent (Claude Code, Cursor, Codex, …) to read the live specification and build from it; where a prompt and the specification pages differ, the specification pages win.
@@ -85,7 +85,7 @@ If a line is filled in, treat it as an answer and don't ask again. If it is empt
 2. Read these pages completely: Introduction, Changelog (including "Version governance"), Header Metadata,
    Work Metadata, Titles/Identifiers/Messages/Flags, Interested Parties, Territories & Shares, Role Codes/Rights/
    Title types, TIS Territory Codes, Sound Recordings, CWR two-way conversion, Schema Validation, Examples,
-   Integrator FAQ.
+   Developer FAQ.
 3. Find the **current** schema and lookup files on the "CWR-JSON Schema" page and through the API catalogue
    `GET <api host>/api/v1/schemas/versions`. At the time of writing they were:
    - schema: `https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json`
@@ -359,7 +359,7 @@ If a line is filled in, treat it as an answer and don't ask again. If it is empt
 2. Read these pages completely: Introduction, Changelog (including "Version governance"), Header Metadata,
    Work Metadata, Titles/Identifiers/Messages/Flags, Interested Parties, Territories & Shares, Role Codes/Rights/
    Title types, TIS Territory Codes, Sound Recordings, CWR two-way conversion, Schema Validation, Examples,
-   Integrator FAQ.
+   Developer FAQ.
 3. Find the **current** schema and lookup files on the "CWR-JSON Schema" page and through the API catalogue
    `GET <api host>/api/v1/schemas/versions`. At the time of writing they were:
    - schema: `https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json`
@@ -665,6 +665,6 @@ Both prompts write a manifest that pins the CWR-JSON schema they were built agai
 
 Each prompt ends with a report that includes feedback on the prompt itself. Please [open an issue on GitHub](https://github.com/ALVDIGITAL/cwr-json-parser/issues) with that feedback, so the next version of the prompt can include it.
 
-## Integrator FAQ
+## Developer FAQ
 
-Short answers to questions that come up when a system writes or reads CWR-JSON are on the [Integrator FAQ](/docs/faq) page.
+Short answers to questions that come up when a system writes or reads CWR-JSON are on the [Developer FAQ](/docs/faq) page.
