@@ -106,7 +106,7 @@ title: CWR-JSON Specification
       <span class="cwrj-tags"><span class="cwrj-tag cwrj-tag-pub">Publishers</span><span class="cwrj-tag cwrj-tag-soc">Societies</span></span>
     </span>
   </a>
-  <a class="cwrj-btn" href="GOOGLE_SHEET_URL" target="_blank" rel="noopener noreferrer">
+  <a class="cwrj-btn" href="https://docs.google.com/spreadsheets/d/1bqRCNafUSCka3eENqO-1M-54kfxanwcsuWaddakfUbw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#1e3354" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
       <rect x="4" y="30" width="58" height="46" rx="4" fill="#fff"/>
       <rect x="6" y="41" width="54" height="33" fill="#e3f3e8" stroke="none"/>
