@@ -1,9 +1,17 @@
-## [Unreleased]
+## [1.5.8] - 2026-12-16
+
+### Fixed
+
+- A sub-publisher that appears in more than one chain (the same `SPU`/`OPU` Interested Party # under different original publishers) keeps its `SPT`/`OPT` collection territories in every chain. Each `SPT`/`OPT` now applies to the `SPU`/`OPU` record just before it; before, the territory of a later chain was merged into the first chain's copy, and the later copy had no `territories`.
 
 ### Added
 
 - MIT licence (`LICENSE`, `"license": "MIT"` in `package.json`). The parser is free to use, including commercial use.
 - README: install straight from GitHub without a token, `npm install github:ALVDIGITAL/cwr-json-parser#semver:^1.5`.
+
+### Notes
+
+- **CWR-JSON format 1.0.1.** Schema filename stays `cwr-json-schema-v1.0.schema.json`.
 
 ## [1.6.0] - 2026-12-09
 
