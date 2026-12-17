@@ -39,8 +39,7 @@ export function addShareType(
   type: 'own' | 'coll',
   shares: ShareEntry[]
 ) {
-  const filtered = (shares || []).filter((s) => s.value > 0);
-  if (!filtered.length) return;
+  if (!shares?.length) return;
 
   let shareTypeEntry = territoryEntry.shareTypes.find((st: any) => st.type === type);
 
@@ -49,7 +48,7 @@ export function addShareType(
     territoryEntry.shareTypes.push(shareTypeEntry);
   }
 
-  shareTypeEntry.shares = filtered;
+  shareTypeEntry.shares = shares;
 }
 
 export function normalizeSharesKey(shares: ShareEntry[] = []) {
@@ -143,7 +142,7 @@ export function upsertCollectionTerritory(
       mergeTis(territoryEntry, incl, tis);
     }
 
-    addShareType(territoryEntry, 'coll', nonZeroShares);
+    addShareType(territoryEntry, 'coll', collShares);
     participant._activeCollTerritory = territoryEntry;
   } else if (isScopeOnly) {
     territoryEntry =
@@ -153,6 +152,7 @@ export function upsertCollectionTerritory(
 
     if (!territoryEntry) {
       territoryEntry = findOrCreateTerritoryEntry(participant, incl ? tis : [], !incl ? tis : []);
+      addShareType(territoryEntry, 'coll', collShares);
     } else {
       mergeTis(territoryEntry, incl, tis);
     }

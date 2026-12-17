@@ -96,7 +96,7 @@ Recipients match recordings by ISRC first. A recording with only a title and ano
 
 ## Performers
 
-Format `1.0.1` has no performer field. CWR `PER` records are not carried in CWR-JSON, and `PRF` is not used in `parties[]`, which lists ownership only. A file without performers is no reason for a recipient to delete performers it already holds.
+Format `1.0.2` has no performer field. CWR `PER` records are not carried in CWR-JSON, and `PRF` is not used in `parties[]`, which lists ownership only. A file without performers is no reason for a recipient to delete performers it already holds.
 
 ***
 

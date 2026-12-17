@@ -134,7 +134,7 @@ The `messages` object carries registration metadata, status flags, and ACK messa
 | `revocation`               | object | O   | `NWR.RevocationIndicator`     | Present whenever the indicator field is non-blank, including `"N"`. Check `indicator` to know whether the work is revoked |
 | `revocation.indicator`     | string | M   | `NWR.RevocationIndicator`     | Raw indicator value (`"Y"` = revoked)           |
 | `revocation.reason`        | string | O   | `NWR.RevocationReason`        | CISAC Revocation Reason code: `NE` non-existing work, `NM` non-musical work, `NC` existing work not claimed by sender, `AN` anomalous work |
-| `relinquishment`           | object | O   | —                             | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`; converters should omit it. CWR 2.2 carries the relinquishment indicator on `PWR`, which maps to `parties[].relinquishment` (see [Sound Recordings & Relinquishment](/docs/sound-recordings)) |
+| `relinquishment`           | object | O   | —                             | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.2`; converters should omit it. CWR 2.2 carries the relinquishment indicator on `PWR`, which maps to `parties[].relinquishment` (see [Sound Recordings & Relinquishment](/docs/sound-recordings)) |
 | `relinquishment.indicator` | string | M   | —                             | Raw indicator value                             |
 | `creationDate`             | string | O   | `ACK.CreationDate`            | Original file creation date (ACK)               |
 | `creationTime`             | string | O   | `ACK.CreationTime`            | Original file creation time (ACK)               |
@@ -147,8 +147,8 @@ The `messages` object carries registration metadata, status flags, and ACK messa
 | `processingDate`           | string | O   | `ACK.ProcessingDate`          | Date recipient processed the transaction        |
 | `transactionStatus`        | string | O   | `ACK.TransactionStatus`       | Status code (`RA`, `AS`, `AC`, `RJ`, …)         |
 | `msgs`                     | array  | O   | `MSG` records                 | ACK validation messages (see below)             |
-| `schema`                   | string | M   | — (set by the converter)      | Free-text label of the CWR-JSON schema the work follows. Recommended for format `1.0.1`: `"CWR-JSON Schema v1.0"` |
-| `schemaDescription`        | string | M   | — (set by the converter)      | Free-text description of that schema. Recommended for format `1.0.1`: `"CWR-JSON format 1.0.1"`. Write a description rather than `""` |
+| `schema`                   | string | M   | — (set by the converter)      | Free-text label of the CWR-JSON schema the work follows. Recommended for format `1.0.2`: `"CWR-JSON Schema v1.0"` |
+| `schemaDescription`        | string | M   | — (set by the converter)      | Free-text description of that schema. Recommended for format `1.0.2`: `"CWR-JSON format 1.0.2"`. Write a description rather than `""` |
 | `societySpecific`          | object | O   | _(reserved)_                  | Reserved for society-specific extension data    |
 | `tags`                     | array  | O   | —                             | `{ name, value[] }`. Not mapped from CWR EDI. Set on the JSON file. |
 
@@ -238,7 +238,7 @@ The `flags` object holds boolean and indicator fields extracted from the `NWR` /
 | `aiUsage`         | string  | O   | `NWR.AIIndicator`            | AI indicator from the CISAC CWR 2.2 Rev. 3 lookup: `"M"` (music), `"T"` (text), `"A"` (all: music and text). Raw EDI value is copied. |
 | `fraudulent`      | boolean | O   | _(reserved)_                 | Reserved for future use                                                             |
 
-> Senders should use only `M`, `T` or `A` for `aiUsage`. The published schema `1.0.1` also accepts `B`, `N`, `U` and `Y`, which are not in the CISAC lookup. Removing them is under review by the CWR-JSON subgroup.
+> Senders should use only `M`, `T` or `A` for `aiUsage`. The published schema `1.0.2` also accepts `B`, `N`, `U` and `Y`, which are not in the CISAC lookup. Removing them is under review by the CWR-JSON subgroup.
 
 ## Example
 

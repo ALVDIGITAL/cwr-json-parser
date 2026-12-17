@@ -13,7 +13,7 @@ privacy:
 slug: changelog
 title: Changelog
 ---
-**CWR-JSON format version `1.0.1` is the current interchange schema.** The schema file stays [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json). Further field-shape changes are frozen unless this changelog records an explicit **format** bump.
+**CWR-JSON format version `1.0.2` is the current interchange schema.** The schema file stays [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json). Further field-shape changes are frozen unless this changelog records an explicit **format** bump.
 
 | Change type | Affects your integration? |
 |---|---|
@@ -25,7 +25,7 @@ Integrators (including downstream export pipelines) should treat this page as th
 
 ### Version governance
 
-Societies implement the **format version** `MAJOR.MINOR.PATCH`. Current value: **1.0.1**, status **Published**. A changelog release entry on this page assigns the format number and the status **Published**.
+Societies implement the **format version** `MAJOR.MINOR.PATCH`. Current value: **1.0.2**, status **Published**. A changelog release entry on this page assigns the format number and the status **Published**.
 
 These rules apply to every release after format `1.0.1`. Format `1.0.1` stays as published.
 
@@ -40,6 +40,19 @@ Record the following on their own lines. They leave the format version unchanged
 - **Document revision** in the [Introduction](/docs/introduction) identity table tracks spec-text revision of the current format. Wording-only edits bump that revision. Format MAJOR, MINOR, and PATCH stay put.
 
 The format number is public when the changelog entry for that number is the release entry.
+
+---
+
+## 2026-12-17: Format 1.0.2, zero shares written
+
+> Format `1.0.2` (PATCH), status **Published**. Schema filename stays `cwr-json-schema-v1.0.schema.json`. No change to the schema or lookup table: `value` already accepts `0`. Every file that validated before still validates. Document revision `8`.
+
+- [Territories & Shares](/docs/territories-shares#zero-shares): every `own` and `coll` `shares` array lists `pr`, `mr` and `sr`, in that order. A right without a share has `value: 0`. A blank CWR share field is `0`.
+- [Territories & Shares](/docs/territories-shares#share-object): a zero `own` share keeps the `society` of its rights type, so a writer's affiliation is carried also where the writer holds no share of that right.
+- [Territories & Shares](/docs/territories-shares#zero-shares): readers treat a missing right as `0`. Files written to format `1.0.1` omit zero shares.
+- [Territories & Shares](/docs/territories-shares#territory-entry-object): a collection row with all shares `0` adds its TIS code to the party's latest collection entry. A party without a collection entry gets one with three zero shares.
+- [Examples](/docs/examples): Example 2 and Example 3 show zero shares. In Example 2 the sub-publisher under the second original publisher carries the collection entry from the `SPT` in its own chain.
+- [Developer FAQ](/docs/faq) and [AI Coding Prompts](/docs/ai-coding-prompts): zero-share rule added.
 
 ---
 

@@ -206,6 +206,16 @@ CWR-JSON output:
                       "rightsType": "pr",
                       "value": 25,
                       "society": "052"
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0,
+                      "society": "052"
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0,
+                      "society": "052"
                     }
                   ]
                 }
@@ -225,6 +235,14 @@ CWR-JSON output:
                     {
                       "rightsType": "pr",
                       "value": 25
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0
                     }
                   ]
                 }
@@ -330,6 +348,16 @@ CWR-JSON output:
                       "rightsType": "pr",
                       "value": 25,
                       "society": "008"
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0,
+                      "society": "008"
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0,
+                      "society": "008"
                     }
                   ]
                 }
@@ -349,6 +377,14 @@ CWR-JSON output:
                     {
                       "rightsType": "pr",
                       "value": 25
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0
                     }
                   ]
                 }
@@ -399,7 +435,35 @@ CWR-JSON output:
                   "ipi": "00900000006",
                   "partyId": "P00000002",
                   "controlled": "yes",
-                  "territories": [],
+                  "territories": [
+                    {
+                      "territory": {
+                        "include": [
+                          "2136"
+                        ],
+                        "exclude": []
+                      },
+                      "shareTypes": [
+                        {
+                          "type": "coll",
+                          "shares": [
+                            {
+                              "rightsType": "pr",
+                              "value": 25
+                            },
+                            {
+                              "rightsType": "mr",
+                              "value": 50
+                            },
+                            {
+                              "rightsType": "sr",
+                              "value": 50
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
                   "representedBy": []
                 }
               ]
@@ -417,8 +481,8 @@ What to notice:
 
 - `own` shares (from `SWR` / `SPU`) sit in a `territories[]` entry with empty `include` / `exclude`. `coll` shares (from `SWT` / `SPT`) sit in a separate entry scoped to TIS `2136`.
 - Writers are top-level `parties[]`. `PWR` links each writer to its original publisher (`E`) in `representedBy[]`. The sub-publisher (`SE`) is nested under the `E` it administers and has `coll` only.
-- The same sub-publisher under a second `E` chain is kept, with an empty `territories[]` because its `SPT` was already merged.
-- Share values of `0` are omitted, so a writer with only PR ownership shows only `pr`.
+- The same sub-publisher under a second `E` chain is kept, with the `coll` entry from the `SPT` that follows it in that chain.
+- Every share block lists `pr`, `mr` and `sr`. A writer with only PR ownership has `mr` and `sr` at `0`. A zero share keeps the society the EDI gives for that right.
 - Each share takes its `society` from the field for its own rights type. `TEST PUBLISHING A` has PR society `052` and MR / SR society `044`.
 - Writer `name` is first name, then last name (`SWR` first name `ALPHA` + last name `WRITER ONE`).
 
@@ -526,6 +590,16 @@ CWR-JSON output:
                       "rightsType": "pr",
                       "value": 25,
                       "society": "021"
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0,
+                      "society": "099"
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0,
+                      "society": "099"
                     }
                   ]
                 }
@@ -545,6 +619,14 @@ CWR-JSON output:
                     {
                       "rightsType": "pr",
                       "value": 25
+                    },
+                    {
+                      "rightsType": "mr",
+                      "value": 0
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0
                     }
                   ]
                 }
@@ -576,6 +658,11 @@ CWR-JSON output:
                         {
                           "rightsType": "mr",
                           "value": 50,
+                          "society": "099"
+                        },
+                        {
+                          "rightsType": "sr",
+                          "value": 0,
                           "society": "099"
                         }
                       ]
@@ -609,6 +696,10 @@ CWR-JSON output:
                             {
                               "rightsType": "mr",
                               "value": 50
+                            },
+                            {
+                              "rightsType": "sr",
+                              "value": 0
                             }
                           ]
                         }
@@ -649,6 +740,11 @@ CWR-JSON output:
                     {
                       "rightsType": "mr",
                       "value": 50,
+                      "society": "099"
+                    },
+                    {
+                      "rightsType": "sr",
+                      "value": 0,
                       "society": "099"
                     }
                   ]

@@ -16,7 +16,7 @@ type Party = {
   role?: string;
   territories?: {
     territory?: { include?: string[]; exclude?: string[] };
-    shareTypes?: { type?: string; shares?: { value?: number }[] }[];
+    shareTypes?: { type?: string; shares?: { rightsType?: string; value?: number }[] }[];
   }[];
   representedBy?: Party[];
 };
@@ -32,19 +32,16 @@ function collectParties(parties: Party[] = []): Party[] {
   return out;
 }
 
-function countZeroCollShares(parties: Party[]): number {
-  let count = 0;
-  for (const party of parties) {
+function shareRightsPerBlock(parties: Party[]): string[] {
+  const out: string[] = [];
+  for (const party of collectParties(parties)) {
     for (const territory of party.territories || []) {
       for (const shareType of territory.shareTypes || []) {
-        if (shareType.type !== 'coll') continue;
-        for (const share of shareType.shares || []) {
-          if (share.value === 0) count++;
-        }
+        out.push((shareType.shares || []).map((s) => s.rightsType).join(','));
       }
     }
   }
-  return count;
+  return out;
 }
 
 function findPartyById(parties: Party[], partyId: string): Party | undefined {
@@ -74,7 +71,23 @@ describe('KEY015 fixture', () => {
     assert.deepEqual(collTerritories[0].territory?.include, ['2136']);
     assert.deepEqual(collTerritories[0].territory?.exclude, ['0056']);
 
-    assert.equal(countZeroCollShares(parties), 0);
+    const rights = shareRightsPerBlock(parties);
+    assert.ok(rights.length > 0);
+    assert.ok(rights.every((r) => r === 'pr,mr,sr'), rights.join(' | '));
+  });
+
+  it('writes no own shares for sub-publishers', () => {
+    const result = parseCwr(readFixture('BC-key015.V22'));
+    const subs = collectParties(result.works[0].parties || []).filter((p) =>
+      ['SE', 'AM', 'PA'].includes(p.role || '')
+    );
+    assert.ok(subs.length > 0);
+    for (const sub of subs) {
+      assert.equal(
+        (sub.territories || []).some((t) => t.shareTypes?.some((st) => st.type === 'own')),
+        false
+      );
+    }
   });
 });
 

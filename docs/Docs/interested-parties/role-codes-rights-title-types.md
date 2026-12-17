@@ -67,7 +67,7 @@ Used in `shares[].rightsType`.
 
 Used in `titles[].type`.
 
-Format `1.0.1` uses three labels for titles converted from CWR EDI:
+Format `1.0.2` uses three labels for titles converted from CWR EDI:
 
 | Code | Meaning in CWR-JSON | CWR Source Record |
 |---|---|---|
@@ -92,7 +92,7 @@ The schema also accepts the CISAC Title Type codes and `UT`:
 | `AL` | Alternative Title with National Characters |
 | `UT` | CWR-JSON extension (not in the CISAC table) |
 
-> In format `1.0.1`, `ALT` and `NAT` titles carry the label `ALT` or `NAT`, not the `ALT.TitleType` / `NAT.TitleType` value from the EDI. The main title uses `TT`, while CISAC defines `TT` as "Original Title Translated". This is under review by the CWR-JSON subgroup.
+> In format `1.0.2`, `ALT` and `NAT` titles carry the label `ALT` or `NAT`, not the `ALT.TitleType` / `NAT.TitleType` value from the EDI. The main title uses `TT`, while CISAC defines `TT` as "Original Title Translated". This is under review by the CWR-JSON subgroup.
 
 Files written without a CWR EDI source use the same labels:
 

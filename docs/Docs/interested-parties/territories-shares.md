@@ -39,7 +39,7 @@ Converters must keep these in **separate** `territories[]` entries when both exi
 
 TIS codes may be copied as they appear in the EDI field (usually 4 digits, zero-padded, e.g. `"0276"`). The schema accepts both the padded and unpadded form (`"0276"` and `"276"`).
 
-**Merging collection rows.** Converters should combine `SPT` / `OPT` / `SWT` / `OWT` rows for the same party when they carry the same non-zero share values: the TIS codes accumulate in one entry's `include` / `exclude`. A territory row with all shares `0` should add its TIS code to the party's most recent collection entry instead of creating an entry with no shares.
+**Merging collection rows.** Converters should combine `SPT` / `OPT` / `SWT` / `OWT` rows for the same party when they carry the same share values: the TIS codes accumulate in one entry's `include` / `exclude`. A territory row with all shares `0` should add its TIS code to the party's most recent collection entry. Only when the party has no collection entry yet does it create one, with all three shares at `0`.
 
 ***
 
@@ -48,7 +48,11 @@ TIS codes may be copied as they appear in the EDI field (usually 4 digits, zero-
 | Field    | Type   | Req | Description                                     |
 | -------- | ------ | --- | ----------------------------------------------- |
 | `type`   | string | M   | `"own"` (ownership) or `"coll"` (collection)    |
-| `shares` | array  | M   | One entry per rights type with a non-zero value |
+| `shares` | array  | M   | One entry per rights type: `pr`, `mr`, `sr`, in that order. A right without a share has `value: 0` |
+
+### Zero shares
+
+Write all three rights in every `own` and `coll` block, also when the value is `0`. Most `sr` values are `0`; write them anyway. A zero `own` share keeps its `society`: a writer affiliated with a mechanical society but holding no mechanical share has `{ "rightsType": "mr", "value": 0, "society": "..." }`. Files written to format `1.0.1` omit zero shares, so readers must treat a missing right as `0`.
 
 ***
 
@@ -57,7 +61,7 @@ TIS codes may be copied as they appear in the EDI field (usually 4 digits, zero-
 | Field        | Type   | Req | Description                                                                                                          |
 | ------------ | ------ | --- | -------------------------------------------------------------------------------------------------------------------- |
 | `rightsType` | string | M   | `"pr"`, `"mr"`, or `"sr"`                                                                                            |
-| `value`      | number | M   | Share as a decimal percentage (0–100). Raw CWR share field divided by 100, e.g. CWR `05000` → `50`. Shares with value `0` are omitted |
+| `value`      | number | M   | Share as a decimal percentage (0–100). Raw CWR share field divided by 100, e.g. CWR `05000` → `50`. A blank CWR share field is `0`. Zero shares are written, not omitted |
 | `society`    | string | O   | Affiliation society code for this share (e.g., `"035"` = GEMA, `"052"` = PRS). Present on `own` shares from `SWR`/`OWR`/`SPU`/`OPU`; `coll` shares carry none because territory records have no society fields. Each share takes the field for its own rights type: `pr` from `PR Affiliation Society #`, `mr` from `MR Society`, `sr` from `SR Society`. Never fill it from another rights type's field. Blank and `000` are omitted; other codes, including `099`, are copied as they appear |
 
 ***
@@ -90,7 +94,8 @@ A party collects one share in Germany (`0276`) and another everywhere else. Writ
         "type": "own",
         "shares": [
           { "rightsType": "pr", "value": 33.33, "society": "035" },
-          { "rightsType": "mr", "value": 33.33, "society": "035" }
+          { "rightsType": "mr", "value": 33.33, "society": "035" },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ]
@@ -102,7 +107,8 @@ A party collects one share in Germany (`0276`) and another everywhere else. Writ
         "type": "coll",
         "shares": [
           { "rightsType": "pr", "value": 50 },
-          { "rightsType": "mr", "value": 50 }
+          { "rightsType": "mr", "value": 50 },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ]
@@ -114,7 +120,8 @@ A party collects one share in Germany (`0276`) and another everywhere else. Writ
         "type": "coll",
         "shares": [
           { "rightsType": "pr", "value": 33.33 },
-          { "rightsType": "mr", "value": 33.33 }
+          { "rightsType": "mr", "value": 33.33 },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ]
@@ -136,7 +143,9 @@ A recipient that imports collection shares for selected territories picks the en
       {
         "type": "own",
         "shares": [
-          { "rightsType": "pr", "value": 50, "society": "010" }
+          { "rightsType": "pr", "value": 50, "society": "010" },
+          { "rightsType": "mr", "value": 0 },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ]
@@ -147,7 +156,9 @@ A recipient that imports collection shares for selected territories picks the en
       {
         "type": "coll",
         "shares": [
-          { "rightsType": "pr", "value": 50 }
+          { "rightsType": "pr", "value": 50 },
+          { "rightsType": "mr", "value": 0 },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ],
@@ -166,7 +177,9 @@ Sub-publisher (`SE`), collection only:
       {
         "type": "coll",
         "shares": [
-          { "rightsType": "pr", "value": 50 }
+          { "rightsType": "pr", "value": 50 },
+          { "rightsType": "mr", "value": 0 },
+          { "rightsType": "sr", "value": 0 }
         ]
       }
     ]

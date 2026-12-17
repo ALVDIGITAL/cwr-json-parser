@@ -97,7 +97,7 @@ If a line is filled in, treat it as an answer and don't ask again. If it is empt
      INVALID and log the errors. Only a network failure or a response without `data` / `details` is "not validated".
 4. Download the schema and inspect its `definitions` yourself. The root object allows only `header` and `works`.
 5. Write a **manifest** into the repository (format up to you, e.g. JSON next to the exporter code) with: format
-   version (e.g. `1.0.1`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
+   version (e.g. `1.0.2`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
    the date of the newest changelog entry you read, and the fetch date. Phase 8 compares against it.
 
 ## Phase 2: Discover the system
@@ -150,8 +150,8 @@ into the domain concept it stands for. Then map that concept to this system's da
 | Original publisher | `SPU` / `OPU` with type `E` | inside `representedBy[]` of **each writer it represents** | Only an `E` that represents no writer may sit at the top level of `parties[]`. `name` = the publisher's own registered name (the one the system writes in `SPU`/`OPU`), not a group, management company or stage name it is filed under. |
 | Sub-publisher, administrator, income participant | `SPU` / `OPU` with type `SE` / `AM` / `PA` | inside `representedBy[]` of **its original publisher** | Never at the top level. The same sub-publisher appears once per chain. |
 | Which publisher represents which writer | `PWR` | the `representedBy` nesting | Use the system's explicit link. EDI sequence numbers don't exist in a native export. A writer may have several publishers; a controlled writer may be represented by a non-controlled publisher and vice versa. |
-| Ownership shares | share fields of `SWR`/`OWR`/`SPU`/`OPU` | `territories[]` entry `{ territory: { include: [], exclude: [] }, shareTypes: [{ type: "own", shares: [...] }] }` | Only writers and `E` carry `own`. `value` = percentage 0-100 as a number (`50`, not `"05000"`). One share per right with a non-zero value. `society` = the affiliation society **of that right** (PR society on `pr`, MR society on `mr`, SR society on `sr`), omitted when blank or `000`, copied as-is otherwise (also `099`). An `own` entry holds exactly one share type and empty territory arrays. |
-| Collection shares per territory | `SWT` / `OWT` / `SPT` / `OPT` | separate `territories[]` entries `{ territory: { include: [TIS...], exclude: [TIS...] }, shareTypes: [{ type: "coll", shares: [...] }] }` | TIS numeric codes (`2136` = World). `coll` shares carry no `society`. Sub-publishers carry only `coll`. Territories with the same non-zero shares merge into one entry. A territory with all-zero shares adds its code to the party's latest collection entry instead of creating one. Never put a code in both `include` and `exclude`. |
+| Ownership shares | share fields of `SWR`/`OWR`/`SPU`/`OPU` | `territories[]` entry `{ territory: { include: [], exclude: [] }, shareTypes: [{ type: "own", shares: [...] }] }` | Only writers and `E` carry `own`. `value` = percentage 0-100 as a number (`50`, not `"05000"`). Always three shares, `pr`, `mr`, `sr` in that order, with `value: 0` for a right without a share. `society` = the affiliation society **of that right** (PR society on `pr`, MR society on `mr`, SR society on `sr`), also on a zero share, omitted when blank or `000`, copied as-is otherwise (also `099`). An `own` entry holds exactly one share type and empty territory arrays. |
+| Collection shares per territory | `SWT` / `OWT` / `SPT` / `OPT` | separate `territories[]` entries `{ territory: { include: [TIS...], exclude: [TIS...] }, shareTypes: [{ type: "coll", shares: [...] }] }` | TIS numeric codes (`2136` = World). `coll` shares are always `pr`, `mr`, `sr`, zeros included, and carry no `society`. Sub-publishers carry only `coll`. Territories with the same shares merge into one entry. A territory with all-zero shares adds its code to the party's latest collection entry; only a party without one gets a new entry with three zero shares. Never put a code in both `include` and `exclude`. |
 | Agreement numbers | agreement fields of `SPU`/`OPU`/`SPT`/`OPT` | `territories[].agreementNumber` `{ source?, value }` | On the territory entry, not on the party. `source` = the society that assigned it, when known. |
 | Publisher stops representing a writer | `PWR` relinquishment (CWR 2.2 Rev3) | `relinquishment` on the publisher | Only if the system records it. |
 | Recordings and releases | `REC` | `recordings[]` `{ title, version, isrc: [...], releases: [{ title, label, releaseDate, ean: [...], catno }] }` | One recording per ISRC (merge releases of the same ISRC). `releaseDate` `YYYYMMDD`, written as `""` when unknown. ISRC and EAN must match the schema patterns; leave invalid codes out and log them. |
@@ -161,7 +161,7 @@ into the domain concept it stands for. Then map that concept to this system's da
 | Sender-supplied extras | none | `header.conventions`, `tags` on header, messages, recordings, releases | Not mapped from EDI. `conventions` only when **every** work in the file uses the same representation (see Header Metadata). |
 
 Data with **no place in the schema** (for example duration, work type, genre, instrumentation, performers in
-format 1.0.1) must not be invented as new properties: the schema rejects unknown properties. List those fields in
+format 1.0.2) must not be invented as new properties: the schema rejects unknown properties. List those fields in
 the mapping table as "no CWR-JSON field" and ask the human whether to drop them or carry them as `tags`.
 
 ## Phase 4: Mapping table and questions
@@ -216,7 +216,7 @@ Output rules (check every one):
 - Every work has `messages.type`, `messages.schema` and `messages.schemaDescription`.
 - Dates `YYYYMMDD`, times `HHMMSS`, IPI exactly 11 digits (or `""`), ISWC dotted `T-NNN.NNN.NNN-C`, ISRC
   `^[A-Z]{2}[A-Z0-9]{3}\d{7}$`, EAN 13 digits, TIS codes from the lookup, society codes from the lookup.
-- Percentages as numbers in 0-100; shares with value 0 omitted.
+- Percentages as numbers in 0-100; every share block lists `pr`, `mr`, `sr`, zeros included.
 - `own` and `coll` never in the same territory entry; sub-publishers and non-`E` publishers never carry `own`.
 - Deterministic output: same data, same file (stable ordering of works, parties, titles, identifiers, recordings).
 - Every database query scoped to the current tenant/account.
@@ -232,7 +232,7 @@ Output rules (check every one):
    (ownership and collection) at application level and log suspicious works.
 3. **Tests:** unit tests for the mapping (nesting of publishers under writers and sub-publishers under original
    publishers, unlinked original publishers at the top level, controlled/non-controlled mixes, `own`/`coll`
-   separation, zero shares omitted, long titles and non-Roman names preserved, identifier formats, omitted
+   separation, zero shares written for every right, long titles and non-Roman names preserved, identifier formats, omitted
    optionals). Golden fixtures for a few representative works.
 4. **Comparison:** if an older export exists (EDI or EDI-converted JSON), export the same works both ways and diff
    them work by work. Classify every difference as an expected improvement (e.g. full titles, correct publisher
@@ -372,7 +372,7 @@ If a line is filled in, treat it as an answer and don't ask again. If it is empt
 4. Download the schema and inspect its `definitions` yourself. The root object allows only `header` and `works`.
 5. Keep the complete documents from the Examples page. They are valid CWR-JSON and become test fixtures in phase 7.
 6. Write a **manifest** into the repository (format up to you, e.g. JSON next to the importer code) with: format
-   version (e.g. `1.0.1`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
+   version (e.g. `1.0.2`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
    the date of the newest changelog entry you read, and the fetch date. Phase 8 compares against it.
 
 ## Phase 2: Discover the system
@@ -432,7 +432,7 @@ into the domain concept it stands for. Then map that concept to this system's da
 | A writer's `representedBy[]` with role `E` | Original publisher, and its link to that writer | One publisher-writer link per `E` under the writer. A writer may have several publishers. A controlled writer may be represented by a non-controlled publisher and the reverse. |
 | An `E`'s `representedBy[]` with role `SE` / `AM` / `PA` | Sub-publisher, administrator or income participant of that original publisher | Attach to the original publisher, never to the writer. Appears once per chain. Carries collection shares only. |
 | Top-level `parties[]` with role `E` | Original publisher linked to no writer | Import it without a writer link. Don't invent one. |
-| `territories[]` with `shareTypes[].type: "own"` | Ownership share per right | Empty `include` / `exclude`. `rightsType` `pr`, `mr` or `sr`; `value` a number 0-100; a right that is missing is 0. `society` is the affiliation of that right; missing means not stated. Only writers and `E` carry `own`. |
+| `territories[]` with `shareTypes[].type: "own"` | Ownership share per right | Empty `include` / `exclude`. `rightsType` `pr`, `mr` or `sr`; `value` a number 0-100; files list all three rights, also at 0, and a right that is missing (older files) is 0. `society` is the affiliation of that right; missing means not stated. A zero share with a society states an affiliation, not a share. Only writers and `E` carry `own`. |
 | `territories[]` with `shareTypes[].type: "coll"` | Collection share per territory | TIS numeric codes, `include` minus `exclude`; `2136` = World. Codes come padded or unpadded (`"0276"` / `"276"`). `coll` shares carry no `society`. |
 | `territories[].agreementNumber` | Agreement behind that territory entry | `source` = the society that assigned it, when present. |
 | `relinquishment` on a publisher | The publisher stopped representing the writer | Import only if the system records it. |
@@ -611,7 +611,7 @@ These come from a CWR-JSON importer in production use and from questions integra
   them to original publishers silently.
 - Collection shares written into ownership rows, or the reverse, corrupt both.
 - `strictEdi: "yes"` text (cut, upper case, transliterated) overwriting full titles and names already stored.
-- Performers are not in format `1.0.1`. A file without performers is no reason to delete performers the system
+- Performers are not in format `1.0.2`. A file without performers is no reason to delete performers the system
   already holds.
 - Recordings: one with only a title and one with only an ISRC can describe the same recording. Match by ISRC first,
   and don't create a second recording when the ISRC already exists. The same ISRC can belong to several works.

@@ -38,15 +38,14 @@ export function parseShares(
 ): ShareEntry[] {
   const shares: ShareEntry[] = [];
   const toVal = (v?: string) => {
-    if (!v || !v.trim()) return undefined;
+    if (!v || !v.trim()) return 0;
     const num = parseFloat(v) / 100;
-    return parseFloat(num.toFixed(2));
+    return Number.isNaN(num) ? 0 : parseFloat(num.toFixed(2));
   };
-  const pushShare = (rightsType: 'pr' | 'mr' | 'sr', val?: number) => {
-    if (val !== undefined && !Number.isNaN(val)) {
-      const society = presentSocietyCode(societies[rightsType]);
-      shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
-    }
+  // Every share block lists pr, mr and sr; a right without a share is 0.
+  const pushShare = (rightsType: 'pr' | 'mr' | 'sr', val: number) => {
+    const society = presentSocietyCode(societies[rightsType]);
+    shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
   };
   pushShare('pr', toVal(obj[prKey]));
   pushShare('mr', toVal(obj[mrKey]));

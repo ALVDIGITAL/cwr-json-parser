@@ -30,7 +30,7 @@ Every CWR-JSON file is a single JSON object (outline, not valid JSON):
 | `header`  | object | O   | File-level metadata from the CWR `HDR` record, plus optional sender-supplied fields |
 | `works`   | array  | M   | One object per `NWR` / `REV` / `ACK` transaction                             |
 
-No other root properties are allowed. In format `1.0.1` this includes `$schema`: a file with a root `$schema` fails validation (see [Schema Validation](/docs/schema-validation#declaring-the-schema-version)).
+No other root properties are allowed. In format `1.0.2` this includes `$schema`: a file with a root `$schema` fails validation (see [Schema Validation](/docs/schema-validation#declaring-the-schema-version)).
 
 ***
 
@@ -64,7 +64,7 @@ The `header` object is derived from the CWR `HDR` record. Converters map these f
 
 Write each `HDR` field only when it is present in the source `HDR`. A short (CWR 2.1-length) `HDR` has no `version` or `softwarePackage`, so those keys are absent.
 
-The schema also allows `transmissionDate`, `characterSet`, `revision` and `softwarePackageVersion`. They correspond to the `HDR` fields of the same names. Format `1.0.1` does not require them, and the examples on these pages do not include them.
+The schema also allows `transmissionDate`, `characterSet`, `revision` and `softwarePackageVersion`. They correspond to the `HDR` fields of the same names. Format `1.0.2` does not require them, and the examples on these pages do not include them.
 
 ### Sender identifier
 

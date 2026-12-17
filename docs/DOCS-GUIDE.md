@@ -14,7 +14,7 @@ Every page states rules about the JSON: what a valid file contains, and how CWR 
 |---|---|
 | "The parser emits / writes X" | "A CWR-JSON file contains X" or "Converters must / should write X" |
 | "Parser source: `FIELD`" | "From CWR: `RECORD.FIELD`" |
-| "Allowed by the schema; the parser does not emit it" | "Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it." |
+| "Allowed by the schema; the parser does not emit it" | "Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.2`. Converters should omit it." |
 | "The current parser outputs zeros here (bug)" | The intended rule, e.g. "Write `ipi` as `""` when the CWR field is blank or zero-filled" |
 | "Parser output (passes the schema)" | "CWR-JSON (passes the schema)" or "Example document" |
 
@@ -59,13 +59,14 @@ You may link the CWR-JSON Playground (`https://cwr.alvdev.com/#/`) as an optiona
 
 ## 6. Format facts to keep consistent
 
-- Format `1.0.1`, status Published. SPF formal approval: pending until the user says otherwise.
+- Format `1.0.2`, status Published. SPF formal approval: pending until the user says otherwise.
 - Schema filename keeps `v1.0` for every `1.0.x`. The lookup file is named `_r0`, but its content reports `"revision": "r1"`.
 - A root `$schema` property is **not allowed** in data files (root allows only `header` and `works`).
 - "draft-07" in the schema file is the name of the JSON Schema language version. It does not mean CWR-JSON is a draft. Say so whenever you mention it.
 - `flags.aiUsage`: document `M` / `T` / `A` (CISAC). The schema also accepts `B`/`N`/`U`/`Y`, which are under review.
 - `own` territory entries have empty `include` / `exclude` and exactly one share type. Only writers and `E` publishers carry `own`.
-- Empty optional fields are omitted, never written as `null` or `""`. Exceptions: a party's `ipi` and a release's `releaseDate` are `""` when unknown (CWR blank or zero-filled), never zeros.
+- Every `own` and `coll` `shares` array lists `pr`, `mr`, `sr` in that order; a right without a share has `value: 0`. A zero `own` share keeps its `society`. Readers treat a missing right as `0` (format `1.0.1` files omit zeros). Every JSON example follows this.
+- Empty optional fields are omitted, never written as `null` or `""`. Exceptions: a party's `ipi` and a release's `releaseDate` are `""` when unknown (CWR blank or zero-filled), never zeros; zero shares (above).
 - `messages.schema` and `messages.schemaDescription` are required on every work. Both are free-text labels.
 
 ## 7. ReadMe conventions

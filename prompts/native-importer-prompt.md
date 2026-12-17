@@ -82,7 +82,7 @@ If a line is filled in, treat it as an answer and don't ask again. If it is empt
 4. Download the schema and inspect its `definitions` yourself. The root object allows only `header` and `works`.
 5. Keep the complete documents from the Examples page. They are valid CWR-JSON and become test fixtures in phase 7.
 6. Write a **manifest** into the repository (format up to you, e.g. JSON next to the importer code) with: format
-   version (e.g. `1.0.1`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
+   version (e.g. `1.0.2`), schema filename and URL, SHA-256 of the schema file, lookup filename and revision,
    the date of the newest changelog entry you read, and the fetch date. Phase 8 compares against it.
 
 ## Phase 2: Discover the system
@@ -142,7 +142,7 @@ into the domain concept it stands for. Then map that concept to this system's da
 | A writer's `representedBy[]` with role `E` | Original publisher, and its link to that writer | One publisher-writer link per `E` under the writer. A writer may have several publishers. A controlled writer may be represented by a non-controlled publisher and the reverse. |
 | An `E`'s `representedBy[]` with role `SE` / `AM` / `PA` | Sub-publisher, administrator or income participant of that original publisher | Attach to the original publisher, never to the writer. Appears once per chain. Carries collection shares only. |
 | Top-level `parties[]` with role `E` | Original publisher linked to no writer | Import it without a writer link. Don't invent one. |
-| `territories[]` with `shareTypes[].type: "own"` | Ownership share per right | Empty `include` / `exclude`. `rightsType` `pr`, `mr` or `sr`; `value` a number 0-100; a right that is missing is 0. `society` is the affiliation of that right; missing means not stated. Only writers and `E` carry `own`. |
+| `territories[]` with `shareTypes[].type: "own"` | Ownership share per right | Empty `include` / `exclude`. `rightsType` `pr`, `mr` or `sr`; `value` a number 0-100; files list all three rights, also at 0, and a right that is missing (older files) is 0. `society` is the affiliation of that right; missing means not stated. A zero share with a society states an affiliation, not a share. Only writers and `E` carry `own`. |
 | `territories[]` with `shareTypes[].type: "coll"` | Collection share per territory | TIS numeric codes, `include` minus `exclude`; `2136` = World. Codes come padded or unpadded (`"0276"` / `"276"`). `coll` shares carry no `society`. |
 | `territories[].agreementNumber` | Agreement behind that territory entry | `source` = the society that assigned it, when present. |
 | `relinquishment` on a publisher | The publisher stopped representing the writer | Import only if the system records it. |
@@ -321,7 +321,7 @@ These come from a CWR-JSON importer in production use and from questions integra
   them to original publishers silently.
 - Collection shares written into ownership rows, or the reverse, corrupt both.
 - `strictEdi: "yes"` text (cut, upper case, transliterated) overwriting full titles and names already stored.
-- Performers are not in format `1.0.1`. A file without performers is no reason to delete performers the system
+- Performers are not in format `1.0.2`. A file without performers is no reason to delete performers the system
   already holds.
 - Recordings: one with only a title and one with only an ISRC can describe the same recording. Match by ISRC first,
   and don't create a second recording when the ISRC already exists. The same ISRC can belong to several works.

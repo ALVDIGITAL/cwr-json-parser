@@ -35,7 +35,7 @@ No. It describes one file, and a sender may send different values in different f
 
 ### What should `messages.schema` and `messages.schemaDescription` contain?
 
-Both are required free-text labels. For format `1.0.1` we recommend `"CWR-JSON Schema v1.0"` and `"CWR-JSON format 1.0.1"`. See [Messages](/docs/titles-identifiers-messages-flags#messages).
+Both are required free-text labels. For format `1.0.2` we recommend `"CWR-JSON Schema v1.0"` and `"CWR-JSON format 1.0.2"`. See [Messages](/docs/titles-identifiers-messages-flags#messages).
 
 ### When is a work `nwr` and when `rev`?
 
@@ -63,7 +63,7 @@ Only your own number, as `submitterWorkId`. `proprietary` is for numbers whose a
 
 ### Whose number goes in `partyId`?
 
-The sender's own number for the party, kept the same in every file. A recipient keeps it as the sender's number and does not look it up among its own. Numbers from other systems have no field in format `1.0.1`; the IPI Name Number is the shared identifier. See [Party numbers](/docs/interested-parties#party-numbers).
+The sender's own number for the party, kept the same in every file. A recipient keeps it as the sender's number and does not look it up among its own. Numbers from other systems have no field in format `1.0.2`; the IPI Name Number is the shared identifier. See [Party numbers](/docs/interested-parties#party-numbers).
 
 ---
 
@@ -83,7 +83,7 @@ Use the closest CISAC code. A writer who adapts the text of an existing work, su
 
 ### What do `roleSplitM` and `roleSplitT` mean, and where do they go?
 
-They carry the work's music and text split under the GEMA rules, for example 64 / 36. They appear only on `CA` writers, with the same values on each, and add up to 100. Format `1.0.1` has no field for a party's percentage within its role. See [Music and text split](/docs/interested-parties#music-and-text-split).
+They carry the work's music and text split under the GEMA rules, for example 64 / 36. They appear only on `CA` writers, with the same values on each, and add up to 100. Format `1.0.2` has no field for a party's percentage within its role. See [Music and text split](/docs/interested-parties#music-and-text-split).
 
 ### Is there a sample with a sub-publishing chain?
 
@@ -113,6 +113,10 @@ Send two `coll` entries for the party: World `2136` with that country excluded, 
 
 Yes, on `own` shares: the 3-digit CISAC code (for example `"035"`), with the performing-rights society on `pr` and the mechanical-rights society on `mr`. `coll` shares never carry one. Leave the field out when the society is unknown. See [Share Object](/docs/territories-shares#share-object).
 
+### Do I write a share whose value is 0?
+
+Yes. Every `own` and `coll` block lists `pr`, `mr` and `sr`, with `value: 0` for a right without a share, and a zero `own` share keeps its society. Files written to format `1.0.1` leave zeros out, so read a missing right as `0`. See [Zero shares](/docs/territories-shares#zero-shares).
+
 ---
 
 ## Recordings
@@ -123,7 +127,7 @@ Yes. Recordings, releases and all their fields are optional. A file written dire
 
 ### Where are performers?
 
-Format `1.0.1` has no performer field. A file without performers is no reason to delete performers a recipient already holds. See [Performers](/docs/sound-recordings#performers).
+Format `1.0.2` has no performer field. A file without performers is no reason to delete performers a recipient already holds. See [Performers](/docs/sound-recordings#performers).
 
 ---
 

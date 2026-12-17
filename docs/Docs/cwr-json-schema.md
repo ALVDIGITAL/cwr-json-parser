@@ -5,7 +5,7 @@ category:
   uri: Docs
 content:
   excerpt: >-
-    Download the current CWR-JSON schema. Format 1.0.1, file
+    Download the current CWR-JSON schema. Format 1.0.2, file
     cwr-json-schema-v1.0.schema.json.
 position: 9
 privacy:
@@ -15,7 +15,7 @@ title: CWR-JSON Schema
 ---
 <Callout icon="📥" theme="info">
   ### Latest schema
-  Format `1.0.1`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
+  Format `1.0.2`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
 
   This file is the current published schema. The filename stays `v1.0` for every `1.0.x` release.
 </Callout>

@@ -34,9 +34,61 @@ describe('upsertCollectionTerritory', () => {
     assert.deepEqual(participant.territories[0].territory.include, ['2136']);
     assert.deepEqual(participant.territories[0].territory.exclude, ['0056']);
 
-    const shares = participant.territories[0].shareTypes[0].shares;
-    assert.equal(shares.length, 3);
-    assert.ok(shares.every((s: { value: number }) => s.value > 0));
+    assert.deepEqual(participant.territories[0].shareTypes[0].shares, [
+      { rightsType: 'pr', value: 50 },
+      { rightsType: 'mr', value: 100 },
+      { rightsType: 'sr', value: 100 },
+    ]);
+  });
+
+  it('gives an all-zero row without an earlier entry one entry with zero shares', () => {
+    const participant = makeParticipant();
+    const zeros = [
+      { rightsType: 'pr' as const, value: 0 },
+      { rightsType: 'mr' as const, value: 0 },
+      { rightsType: 'sr' as const, value: 0 },
+    ];
+
+    upsertCollectionTerritory(participant, { incl: true, tis: ['0276'], collShares: zeros });
+
+    assert.equal(participant.territories.length, 1);
+    assert.deepEqual(participant.territories[0].territory, { include: ['0276'], exclude: [] });
+    assert.deepEqual(participant.territories[0].shareTypes, [{ type: 'coll', shares: zeros }]);
+  });
+
+  it('lets a later non-zero row take over the all-zero entry', () => {
+    const participant = makeParticipant();
+
+    upsertCollectionTerritory(participant, {
+      incl: false,
+      tis: ['0276'],
+      collShares: [
+        { rightsType: 'pr', value: 0 },
+        { rightsType: 'mr', value: 0 },
+        { rightsType: 'sr', value: 0 },
+      ],
+    });
+
+    upsertCollectionTerritory(participant, {
+      incl: true,
+      tis: ['2136'],
+      collShares: [
+        { rightsType: 'pr', value: 50 },
+        { rightsType: 'mr', value: 0 },
+        { rightsType: 'sr', value: 0 },
+      ],
+    });
+
+    assert.equal(participant.territories.length, 1);
+    assert.deepEqual(participant.territories[0].territory, {
+      include: ['2136'],
+      exclude: ['0276'],
+    });
+    assert.deepEqual(participant.territories[0].shareTypes[0].shares, [
+      { rightsType: 'pr', value: 50 },
+      { rightsType: 'mr', value: 0 },
+      { rightsType: 'sr', value: 0 },
+    ]);
   });
 
   it('accumulates multiple exclude scope-only records (KEY005D pattern)', () => {

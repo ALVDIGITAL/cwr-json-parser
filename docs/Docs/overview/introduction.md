@@ -13,7 +13,7 @@ title: Introduction
 ---
 <Callout icon="📥" theme="info">
   ### Latest schema
-  Format `1.0.1`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
+  Format `1.0.2`. Download [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json).
 
   This file is the current published schema. The filename stays `v1.0` for every `1.0.x` release. Same download on [CWR-JSON Schema](/docs/cwr-json-schema).
 </Callout>
@@ -61,7 +61,7 @@ A CWR-JSON file contains:
 
 Territorial **collection** data from `SWT` / `OWT` / `SPT` / `OPT` records is represented inside `parties[].territories[]` as `shareTypes` with `type: "coll"`.
 
-Format `1.0.1` does not carry performers (CWR `PER` records); see [Sound Recordings](/docs/sound-recordings#performers).
+Format `1.0.2` does not carry performers (CWR `PER` records); see [Sound Recordings](/docs/sound-recordings#performers).
 
 The format is the same whether a file is converted from CWR EDI or written directly from a sender's own system. Questions that come up when writing or reading files directly are answered in the [Developer FAQ](/docs/faq).
 
@@ -83,15 +83,15 @@ The format is the same whether a file is converted from CWR EDI or written direc
 
 | Property | Value |
 |---|---|
-| Technical format version | `1.0.1` |
+| Technical format version | `1.0.2` |
 | Technical format status | Published (interchange format released in the [Changelog](/docs/changelog)) |
 | SPF formal approval status | Pending SPF confirmation |
-| Document revision | `7` |
-| JSON Schema file | [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) (filename unchanged for format `1.0.1`) |
+| Document revision | `8` |
+| JSON Schema file | [`cwr-json-schema-v1.0.schema.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) (filename unchanged for format `1.0.2`) |
 | Lookup table file | [`cwr_lookup_data_types_v1.0_r0.json`](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/lookups/cwr_lookup_data_types_v1.0_r0.json) |
 | Prepared by | Society Publisher Forum (SPF) |
 
-**Technical format status** says whether the JSON shape is released for interchange. Format `1.0.1` is Published: implementers can generate and validate it today. **SPF formal approval status** is the governance approval of this specification text by the SPF. The two are tracked separately. When each version level changes: [Version governance](/docs/changelog#version-governance).
+**Technical format status** says whether the JSON shape is released for interchange. Format `1.0.2` is Published: implementers can generate and validate it today. **SPF formal approval status** is the governance approval of this specification text by the SPF. The two are tracked separately. When each version level changes: [Version governance](/docs/changelog#version-governance).
 
 ---
 

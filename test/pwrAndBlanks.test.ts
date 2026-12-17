@@ -158,6 +158,7 @@ describe('share societies', () => {
     assert.deepEqual(ownShares(writer), [
       { rightsType: 'pr', value: 50, society: '010' },
       { rightsType: 'mr', value: 50, society: '099' },
+      { rightsType: 'sr', value: 0, society: '099' },
     ]);
     const validation = validateParsedCwr(result);
     assert.equal(validation.valid, true, validation.errors.join('\n'));
@@ -177,7 +178,32 @@ describe('share societies', () => {
     assert.deepEqual(ownShares(publisher), [
       { rightsType: 'pr', value: 25 },
       { rightsType: 'mr', value: 25 },
+      { rightsType: 'sr', value: 0, society: '099' },
     ]);
+  });
+});
+
+describe('zero shares', () => {
+  it('writes pr, mr and sr with 0 and keeps the society of a zero share', () => {
+    const { result, work } = parseWork([
+      writerLine('OWR', '1', 'W0001', 'ZERO', '00000000101', {
+        127: '052',
+        130: '00000',
+        135: '052',
+        138: '00000',
+        143: '   ',
+        146: '00000',
+      }),
+    ]);
+    const writer = (work.parties as Party[]).find((p) => p.partyId === 'W0001');
+
+    assert.deepEqual(ownShares(writer), [
+      { rightsType: 'pr', value: 0, society: '052' },
+      { rightsType: 'mr', value: 0, society: '052' },
+      { rightsType: 'sr', value: 0 },
+    ]);
+    const validation = validateParsedCwr(result);
+    assert.equal(validation.valid, true, validation.errors.join('\n'));
   });
 });
 

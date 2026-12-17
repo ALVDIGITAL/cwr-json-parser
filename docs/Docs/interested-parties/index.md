@@ -42,7 +42,7 @@ Used throughout `parties[]` and inside `representedBy[]`.
 | Field             | Type   | Req | Description                                                                                        |
 | ----------------- | ------ | --- | -------------------------------------------------------------------------------------------------- |
 | `role`            | string | M   | Role code. See [Role Codes](/docs/role-codes-rights-title-types#role-codes)                           |
-| `roleName`        | string | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it |
+| `roleName`        | string | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.2`. Converters should omit it |
 | `name`            | string | O   | Party name. Writers: `WriterFirstName` + space + `WriterLastName` (e.g. `"BILLY JOE SHAVER"`). Publishers: `PublisherName` |
 | `ipi`             | string | O   | IPI Name Number: exactly 11 digits, or `""` when unknown. From CWR: `SWR`/`OWR.IPINameNumber` or `SPU`/`OPU.IPInameNumber`. Write `""` when the CWR field is blank or zero-filled (`00000000000`); do not write zeros or an IPI Base Number |
 | `partyId`         | string | O   | Interested Party Number from the source CWR record: the **sender's** own number for the party. See [Party numbers](#party-numbers) |
@@ -54,8 +54,8 @@ Used throughout `parties[]` and inside `representedBy[]`.
 | `roleSplitM`      | number | O   | GEMA GW: music (composition) percentage of the work's music/text split (0–100). Only on `CA` writers. See [Music and text split](#music-and-text-split) |
 | `roleSplitT`      | number | O   | GEMA GW: text (lyrics) percentage of the work's music/text split (0–100). Only on `CA` writers.    |
 | `relinquishment`  | object | O   | CWR 2.2 Rev3 relinquishment from `PWR`. See [Sound Recordings](/docs/sound-recordings#relinquishment) |
-| `agreementNumber` | object | O   | Reserved at party level. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it and write agreement numbers on `territories[]` entries (see [Territories & Shares](/docs/territories-shares)) |
-| `shares`          | array  | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.1`. Converters should omit it and write shares under `territories[].shareTypes[]` |
+| `agreementNumber` | object | O   | Reserved at party level. Allowed by the schema but has no CWR EDI source in format `1.0.2`. Converters should omit it and write agreement numbers on `territories[]` entries (see [Territories & Shares](/docs/territories-shares)) |
+| `shares`          | array  | O   | Reserved. Allowed by the schema but has no CWR EDI source in format `1.0.2`. Converters should omit it and write shares under `territories[].shareTypes[]` |
 
 ***
 
@@ -97,13 +97,13 @@ A writer with no IPI Name Number and no society, for example a public-domain wri
 
 ## Party numbers
 
-`partyId` is the sender's own number for the party (in CWR: the Interested Party Number). Senders should keep it the same for a party in every file. Recipients must not look it up as one of their own party numbers; they keep it as the sender's number for that party. Numbers that other systems gave the party have no field in format `1.0.1`. The IPI Name Number is the identifier that all systems share.
+`partyId` is the sender's own number for the party (in CWR: the Interested Party Number). Senders should keep it the same for a party in every file. Recipients must not look it up as one of their own party numbers; they keep it as the sender's number for that party. Numbers that other systems gave the party have no field in format `1.0.2`. The IPI Name Number is the identifier that all systems share.
 
 ## Music and text split
 
 `roleSplitM` and `roleSplitT` carry the split of the work between music and text under the GEMA rules, for example `64` / `36` or `50` / `50`. They appear only on `CA` writers. When a work has several `CA` writers, each carries the same values. The two values add up to 100.
 
-A work with separate composers (`C`) and authors (`A`) has no split field; their ownership shares already show it. Format `1.0.1` has no field for a party's percentage within its role. Each party's share of the work is in its `own` shares (see [Territories & Shares](/docs/territories-shares)).
+A work with separate composers (`C`) and authors (`A`) has no split field; their ownership shares already show it. Format `1.0.2` has no field for a party's percentage within its role. Each party's share of the work is in its `own` shares (see [Territories & Shares](/docs/territories-shares)).
 
 ***
 
@@ -137,7 +137,8 @@ There is **no** default World (`2136`) row for ownership. If there are no `SPT`/
             "type": "own",
             "shares": [
               { "rightsType": "pr", "value": 50.00, "society": "021" },
-              { "rightsType": "mr", "value": 50.00, "society": "044" }
+              { "rightsType": "mr", "value": 50.00, "society": "044" },
+              { "rightsType": "sr", "value": 0 }
             ]
           }
         ]
@@ -149,7 +150,8 @@ There is **no** default World (`2136`) row for ownership. If there are no `SPT`/
             "type": "coll",
             "shares": [
               { "rightsType": "pr", "value": 50.00 },
-              { "rightsType": "mr", "value": 50.00 }
+              { "rightsType": "mr", "value": 50.00 },
+              { "rightsType": "sr", "value": 0 }
             ]
           }
         ]
@@ -168,7 +170,9 @@ There is **no** default World (`2136`) row for ownership. If there are no `SPT`/
               {
                 "type": "own",
                 "shares": [
-                  { "rightsType": "pr", "value": 50.00, "society": "052" }
+                  { "rightsType": "pr", "value": 50.00, "society": "052" },
+                  { "rightsType": "mr", "value": 0 },
+                  { "rightsType": "sr", "value": 0 }
                 ]
               }
             ]
@@ -187,7 +191,9 @@ There is **no** default World (`2136`) row for ownership. If there are no `SPT`/
                   {
                     "type": "coll",
                     "shares": [
-                      { "rightsType": "pr", "value": 50.00 }
+                      { "rightsType": "pr", "value": 50.00 },
+                      { "rightsType": "mr", "value": 0 },
+                      { "rightsType": "sr", "value": 0 }
                     ]
                   }
                 ],

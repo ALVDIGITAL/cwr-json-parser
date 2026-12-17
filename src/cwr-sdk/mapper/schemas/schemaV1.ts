@@ -5,7 +5,7 @@ export const schemaV1: CwrJsonSchema<SchemaV1Output> = {
   id: 'cwr-json-v1-0',
   label: 'CWR-JSON Schema v1.0',
   description: 'Complete canonical representation with both ownership and collection data. This schema preserves all CWR semantics including hierarchical ownership chains and territorial collection splits.',
-  version: '1.0.1',
+  version: '1.0.2',
   jsonSchema: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://example.org/cwr-json/schema-v1.0.json',

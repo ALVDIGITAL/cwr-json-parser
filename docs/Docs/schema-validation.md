@@ -13,11 +13,11 @@ privacy:
 slug: schema-validation
 title: Schema Validation
 ---
-## Published assets (format 1.0.1)
+## Published assets (format 1.0.2)
 
 | Asset | File | Notes |
 |---|---|---|
-| JSON Schema | [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) | Validates format `1.0.1`. Written in JSON Schema language version draft-07, which Ajv 8 supports by default. The filename keeps `v1.0` for every `1.0.x` format (see [Version governance](/docs/changelog#version-governance)) |
+| JSON Schema | [cwr-json-schema-v1.0.schema.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/schemas/cwr-json-schema-v1.0.schema.json) | Validates format `1.0.2`. Written in JSON Schema language version draft-07, which Ajv 8 supports by default. The filename keeps `v1.0` for every `1.0.x` format (see [Version governance](/docs/changelog#version-governance)) |
 | Lookup table | [cwr_lookup_data_types_v1.0_r0.json](https://d7ap24707c.execute-api.eu-west-1.amazonaws.com/staging/api/v1/lookups/cwr_lookup_data_types_v1.0_r0.json) | Allowed value sets (role codes, TIS, title types, …). The file content reports `"revision": "r1"` (CISAC society, character set, language, revocation and anomalous-work sets added in Validation 1.1.2) |
 
 The schema embeds lookup enums and field patterns derived from the lookup table, so you only need the schema file to validate. CISAC CWR 2.x lookup tables (`CWR08-3615R2`, 2026-03-31) are the source for most enum sets; TIS codes come from the CISAC TIS export.
@@ -33,7 +33,7 @@ The schema embeds lookup enums and field patterns derived from the lookup table,
 | `shareTypes` | `shareTypes[].type` (`own`, `coll`) |
 | `controlled` | `parties[].controlled` |
 | `titleTypes` | `titles[].type` |
-| `identifierSources` | Not used by format `1.0.1` validation. Kept in the lookup file for older tooling. Format `1.0.1` validates `identifiers[].type` and `identifiers[].source.type` with closed enums in the schema (see below) |
+| `identifierSources` | Not used by format `1.0.2` validation. Kept in the lookup file for older tooling. Format `1.0.2` validates `identifiers[].type` and `identifiers[].source.type` with closed enums in the schema (see below) |
 | `messageTypes` | `messages.type` |
 | `aiUsageIndicators` | `flags.aiUsage` |
 | `characterSets` | `header.characterSet` |
@@ -47,7 +47,7 @@ The schema embeds lookup enums and field patterns derived from the lookup table,
 
 `header.conventions` is not a lookup set. When the object is present, `writerControl` must be `swrOnly` or `swrOwr`, and `publisherShare` must be `summed` or `perWriterChain`. `strictEdi` is optional; when present it must be `yes` or `no`.
 
-Additional CISAC reference sets (instruments, work types, transaction types, etc.) are bundled in the lookup JSON for reference. Format `1.0.1` has no fields that use them, so the schema does not enforce them.
+Additional CISAC reference sets (instruments, work types, transaction types, etc.) are bundled in the lookup JSON for reference. Format `1.0.2` has no fields that use them, so the schema does not enforce them.
 
 See also [TIS Territory Codes](/docs/tis-territory-codes).
 
@@ -82,7 +82,7 @@ Each ISWC must be dotted `T-NNN.NNN.NNN-C`, compact `TNNNNNNNNNC`, or intermedia
 }
 ```
 
-`identifiers[].source` is an object. The older string form (`"source": "iswc"`) is not valid in format `1.0.1`.
+`identifiers[].source` is an object. The older string form (`"source": "iswc"`) is not valid in format `1.0.2`.
 
 ISRC and EAN are not identifier entries. They are string arrays on `recordings[].isrc` (pattern `^[A-Z]{2}[A-Z0-9]{3}\d{7}$`) and `recordings[].releases[].ean` (13 digits). Recordings and releases may carry their own `identifiers[]` with the `WorkIdentifier` shape.
 
@@ -188,6 +188,6 @@ cwr-json-schema-v{MAJOR}.{MINOR}.schema.json
 cwr_lookup_data_types_v{MAJOR}.{MINOR}_r{N}.json
 ```
 
-Format `1.0.1` uses `cwr-json-schema-v1.0.schema.json` and `cwr_lookup_data_types_v1.0_r0.json`.
+Format `1.0.2` uses `cwr-json-schema-v1.0.schema.json` and `cwr_lookup_data_types_v1.0_r0.json`.
 
 No more than **two versions** should be in active circulation at any time. When a new version is released, the oldest active version is deprecated (but may remain on the server for backward compatibility).

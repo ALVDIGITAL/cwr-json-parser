@@ -66,14 +66,13 @@ function findOrCreateTerritoryEntry(participant, include, exclude) {
 }
 __name(findOrCreateTerritoryEntry, "findOrCreateTerritoryEntry");
 function addShareType(territoryEntry, type, shares) {
-  const filtered = (shares || []).filter((s) => s.value > 0);
-  if (!filtered.length) return;
+  if (!shares?.length) return;
   let shareTypeEntry = territoryEntry.shareTypes.find((st) => st.type === type);
   if (!shareTypeEntry) {
     shareTypeEntry = { type, shares: [] };
     territoryEntry.shareTypes.push(shareTypeEntry);
   }
-  shareTypeEntry.shares = filtered;
+  shareTypeEntry.shares = shares;
 }
 __name(addShareType, "addShareType");
 function normalizeSharesKey(shares = []) {
@@ -143,12 +142,13 @@ function upsertCollectionTerritory(participant, options) {
     } else {
       mergeTis(territoryEntry, incl, tis);
     }
-    addShareType(territoryEntry, "coll", nonZeroShares);
+    addShareType(territoryEntry, "coll", collShares);
     participant._activeCollTerritory = territoryEntry;
   } else if (isScopeOnly) {
     territoryEntry = participant._activeCollTerritory || findLastCollTerritoryWithShares(participant) || findPendingCollTerritory(participant);
     if (!territoryEntry) {
       territoryEntry = findOrCreateTerritoryEntry(participant, incl ? tis : [], !incl ? tis : []);
+      addShareType(territoryEntry, "coll", collShares);
     } else {
       mergeTis(territoryEntry, incl, tis);
     }
@@ -2918,15 +2918,13 @@ __name(affiliationSocieties, "affiliationSocieties");
 function parseShares(obj, prKey, mrKey, srKey, societies = {}) {
   const shares = [];
   const toVal = /* @__PURE__ */ __name((v) => {
-    if (!v || !v.trim()) return void 0;
+    if (!v || !v.trim()) return 0;
     const num = parseFloat(v) / 100;
-    return parseFloat(num.toFixed(2));
+    return Number.isNaN(num) ? 0 : parseFloat(num.toFixed(2));
   }, "toVal");
   const pushShare = /* @__PURE__ */ __name((rightsType, val) => {
-    if (val !== void 0 && !Number.isNaN(val)) {
-      const society = presentSocietyCode(societies[rightsType]);
-      shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
-    }
+    const society = presentSocietyCode(societies[rightsType]);
+    shares.push(society ? { rightsType, value: val, society } : { rightsType, value: val });
   }, "pushShare");
   pushShare("pr", toVal(obj[prKey]));
   pushShare("mr", toVal(obj[mrKey]));
@@ -3696,7 +3694,7 @@ var schemaV1 = {
   id: "cwr-json-v1-0",
   label: "CWR-JSON Schema v1.0",
   description: "Complete canonical representation with both ownership and collection data. This schema preserves all CWR semantics including hierarchical ownership chains and territorial collection splits.",
-  version: "1.0.1",
+  version: "1.0.2",
   jsonSchema: {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: "https://example.org/cwr-json/schema-v1.0.json",

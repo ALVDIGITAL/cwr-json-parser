@@ -1,3 +1,17 @@
+## [1.5.9] - 2026-12-17
+
+### Changed
+
+- **CWR-JSON format 1.0.2: zero shares written explicitly.** Every `own` and `coll` `shares` array lists `pr`, `mr` and `sr`, in that order. A right without a share has `value: 0`; a blank CWR share field is `0`.
+- A zero `own` share keeps the affiliation `society` of its rights type. Before, the share and its society were dropped (215 writer societies in the GEMA acknowledgement fixture `151708_CW260050035_MDW.V22`).
+- Writers and `E` publishers whose ownership shares are all `0` get an `own` entry with three zero shares instead of none.
+- A collection row (`SWT`/`OWT`/`SPT`/`OPT`) with all shares `0` still adds its TIS code to the party's latest collection entry. When the party has none yet, the new entry carries three zero shares instead of `shareTypes: []`.
+- `schemaV1.version` is `1.0.2`. Docs: zero-share rule, regenerated Examples 2 and 3, FAQ entry, prompts.
+
+### Notes
+
+- **CWR-JSON format 1.0.2** (PATCH). Schema and lookup files unchanged; schema filename stays `cwr-json-schema-v1.0.schema.json`. Every 1.0.1 file still validates. Readers should treat a missing right as `0`.
+
 ## [1.5.8] - 2026-12-16
 
 ### Fixed

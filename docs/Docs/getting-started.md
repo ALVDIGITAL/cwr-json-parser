@@ -134,6 +134,6 @@ CWR-JSON (passes the published JSON Schema and the semantic rules in strict mode
 
 More complete documents (parties, territories, recordings, ACK) are on the [Examples](/docs/examples) page.
 
-> Do not add a root `$schema` property. The format `1.0.1` schema does not allow extra root properties, so a file with `$schema` fails validation (`EXTRA_PROPERTY`). See [Schema Validation](/docs/schema-validation#declaring-the-schema-version).
+> Do not add a root `$schema` property. The format `1.0.2` schema does not allow extra root properties, so a file with `$schema` fails validation (`EXTRA_PROPERTY`). See [Schema Validation](/docs/schema-validation#declaring-the-schema-version).
 
 <br />
